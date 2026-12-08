@@ -43,7 +43,28 @@ updates:
       - "/llm-fine-tuning/example"
       - "/llm-fine-tuning/template"
       - "/llm-local-inference/homework"
-      - "/llm-workflow-pipelines/workflow"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 2
+    groups:
+      all-uv-minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+  # Файлы requirements.txt функций Workflow выгружаются из uv.lock командой
+  # `mise run requirements`, и test:requirements сверяет их с локом. Dependabot
+  # правит их напрямую как манифесты pip, без разрешения зависимостей, и
+  # предлагает несовместимые версии: в декабре 2026 года это были protobuf 7
+  # и grpcio-tools 1.86 при protobuf<7 у ydb и yandexcloud. Поэтому каталог
+  # вынесен в отдельную запись, где exclude-paths оставляет Dependabot только
+  # pyproject.toml и uv.lock (пути в exclude-paths считаются от directory).
+  # В PR Dependabot, который меняет этот uv.lock, файлы выгружаются заново
+  # командой `mise run requirements` и коммитятся в ветку PR вручную.
+  - package-ecosystem: "uv"
+    cooldown:
+      default-days: 7
+    directory: "/llm-workflow-pipelines/workflow"
+    exclude-paths:
+      - "*/requirements.txt"
     schedule:
       interval: "monthly"
     open-pull-requests-limit: 2
