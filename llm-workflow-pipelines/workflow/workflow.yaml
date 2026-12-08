@@ -39,7 +39,7 @@ steps:
   notify_operator:
     httpCall:
       method: GET
-      url: '\("https://api.telegram.org/bot8919756379:AAGUIPlW9ErbFeYNVF9KstXAtNJjzpA7jU8/sendMessage?chat_id=498107470&text=" + (.digest | @uri))'
+      url: '\("https://api.telegram.org/bot<bot-token>/sendMessage?chat_id=<chat-id>&text=" + (.digest | @uri))'
       output: '\({})'
       next: finish_ok
 
