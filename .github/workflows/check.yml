@@ -47,7 +47,13 @@ jobs:
           commitlint --from "$FROM" --to "$TO"
 
       - name: Secrets
-        run: betterleaks git --log-opts="$FROM..$TO" --no-banner .
+        # На первом пуше before нулевой, тогда проверяется вся история.
+        run: |
+          if [ "$FROM" = "0000000000000000000000000000000000000000" ]; then
+            betterleaks git --no-banner .
+          else
+            betterleaks git --log-opts="$FROM..$TO" --no-banner .
+          fi
         env:
           FROM: ${{ github.event.pull_request.base.sha || github.event.before }}
           TO: ${{ github.event.pull_request.head.sha || github.sha }}

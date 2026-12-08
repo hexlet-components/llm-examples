@@ -69,5 +69,14 @@ description = "в заготовках остались TODO, решение в 
 run = "scripts/check-templates.sh"
 
 [tasks.test]
-description = "Все проверки кода"
-depends = ["test:*"]
+description = "Все проверки кода, кроме сервиса политик"
+# test:policies не входит: в раздаче нет трейсов data/traces/*.log.
+depends = [
+  "test:api-architecture",
+  "test:action-tools-py",
+  "test:action-tools-ts",
+  "test:action-permissions",
+  "test:fine-tuning",
+  "test:reranker",
+  "test:templates",
+]

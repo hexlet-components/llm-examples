@@ -29,7 +29,7 @@
 ## Подготовка перед вебинаром (5 минут)
 
 ```bash
-cd live-coding/template
+cd template
 rm -f audit.jsonl             # чистый журнал для демо
 npm run chat                  # шаг 0 живьём: «какой у меня тариф?» — работает
 ```

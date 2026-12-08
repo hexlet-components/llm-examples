@@ -35,7 +35,7 @@ MCP-сервера, где субъект читается из claims (`servers
 ## Подготовка перед вебинаром (5 минут)
 
 ```bash
-cd live-coding/template
+cd template
 rm -f audit.jsonl tickets.jsonl    # чистые журналы для демо
 
 # терминал 1 — контур

@@ -3,5 +3,5 @@ __pycache__/
 .env
 audit.jsonl
 data/bank.yaml
-пример/audit.jsonl
-пример/data/bank.yaml
+solution/audit.jsonl
+solution/data/bank.yaml
