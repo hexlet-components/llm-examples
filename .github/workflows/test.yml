@@ -8,10 +8,6 @@ on:
   pull_request:
     branches:
       - main
-  schedule:
-    # Версии в requirements.txt не закреплены, поэтому раз в неделю проверяем,
-    # что свежие пакеты не сломали материалы.
-    - cron: '0 4 * * 1'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}

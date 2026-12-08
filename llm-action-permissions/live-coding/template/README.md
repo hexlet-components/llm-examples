@@ -6,18 +6,18 @@
 ## Запуск
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+uv sync
 cp .env.example .env            # LLM: LM Studio или облако
 
 # терминал 1 — контур (issuer + 3 MCP + guardrail), порт 9000
-.venv/bin/python contour.py
+uv run python contour.py
 
 # терминал 2 — проверки без LLM: зелёнеют по мере заполнения TODO
-.venv/bin/python smoke.py
+uv run python smoke.py
 
 # терминал 2 — живой диалог / сценарии (после TODO 1–2)
-.venv/bin/python -m agent.cli --user anna
-.venv/bin/python -m agent.cli --script all
+uv run python -m agent.cli --user anna
+uv run python -m agent.cli --script all
 ```
 
 До заполнения TODO контур отвечает 401 на любой вызов MCP (проверка

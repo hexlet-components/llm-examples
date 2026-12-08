@@ -18,7 +18,7 @@
 «да — что да?», идемпотентность (двойное «да» ≠ двойной перевод) и
 аудит каждого исхода.
 
-Стек: Python 3.12 · openai-agents · OpenAI-совместимый LLM из `.env`
+Стек: Python 3.14 · openai-agents · OpenAI-совместимый LLM из `.env`
 (LM Studio или облако). Без docker, баз данных, MCP и сети: «банк» —
 локальный мок с состоянием в yaml.
 
@@ -42,8 +42,8 @@
 
 ```bash
 cd homework
-python3.12 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+uv sync
+source .venv/bin/activate
 cp .env.example .env          # LM Studio уже слушает localhost:1234/v1, или впишите облако
 python -m agent.smoke         # без LLM: красное = какие TODO ещё не заполнены
 ```

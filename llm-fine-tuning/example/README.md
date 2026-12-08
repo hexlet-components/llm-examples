@@ -21,8 +21,8 @@
 ## Команды (трек Mac / Apple Silicon)
 
 ```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements-mlx.txt
+uv sync --group mlx
+source .venv/bin/activate
 
 python3 prepare_data.py                 # (1) чистка: 626 → 554, train 499 / valid 55
 python3 eval.py --model mlx-community/Qwen3-1.7B-4bit --out eval_report.json
@@ -33,7 +33,7 @@ python3 gate.py                         # (4) deploy / hold
 python3 smoke.py                        # 12 проверок
 ```
 
-Трек NVIDIA / AMD — то же с `pip install -r requirements-torch.txt` и
+Трек NVIDIA / AMD — то же с `uv sync --group torch` и
 `train_hf.py`; бекенд eval выбирается автоматически (или `--backend hf`).
 
 ## Проверено на железе
@@ -96,7 +96,7 @@ python3 smoke.py                        # 12 проверок
   отложенном срезе не гарантирует края распределения.
 
 ```bash
-pip install -r requirements-laya.txt
+uv sync --group laya
 python3 laya_eval.py                       # zero-shot (Router multilingual)
 python3 train_laya.py                      # дообучение: ~7 мин на mps, 647 МБ (в git не входит)
 python3 laya_eval.py --agent adapters/laya-tuned --out laya_report_tuned.json

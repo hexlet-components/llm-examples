@@ -1,0 +1,10 @@
+[project]
+name = "api-rag-example"
+version = "0.1.0"
+description = "Агент для карточки товара, готовые шаги"
+requires-python = ">=3.14"
+dependencies = [
+    "openai-agents",
+    "pydantic>=2.0",
+    "pydantic-settings",
+]

@@ -10,7 +10,6 @@
 Тесты reranker запускаются без облака.
 
 ```bash
-cd workflow/reranker
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt pytest
-cd .. && reranker/.venv/bin/python -m pytest reranker/tests
+cd workflow
+uv run python -m pytest reranker/tests
 ```

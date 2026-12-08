@@ -2,7 +2,7 @@
 
 **Цель:** собрать одну и ту же мини-задачу — «по тексту описания поставщика сгенерировать черновик карточки товара» — на Python через OpenAI Agents SDK, и через неё почувствовать, что такое code-подход. В конце урока у студента в руках рабочий мини-агент, который можно сравнить с тем, как та же задача решалась в Dify / n8n / LangChain.
 
-**Стек практики:** Python 3.12 · `openai-agents` · LM Studio как локальный OpenAI-compatible endpoint · Pydantic v2 для structured output.
+**Стек практики:** Python 3.14 · `openai-agents` · LM Studio как локальный OpenAI-compatible endpoint · Pydantic v2 для structured output.
 
 **Что вынесем на демо:** (1) агент — это Python-класс, (2) модель подключается через `base_url`, (3) structured output — это Pydantic-схема, (4) tools — обычные функции с типами.
 
@@ -10,10 +10,10 @@
 
 ## 0. Что нужно заранее
 
-- Python 3.12 (`python3.12 --version`).
+- Python 3.14 (`uv python find 3.14`).
 - [LM Studio](https://lmstudio.ai/) установлен и запущен.
 - В LM Studio скачана любая chat-модель с поддержкой tool calling. Рекомендация на старт: `gemma-4-e4b-it` (GGUF, Q4_K_M) — маленькая, RU-говорящая, адекватно вызывает инструменты.
-- Виртуальное окружение: `python3.12 -m venv .venv && source .venv/bin/activate`.
+- [uv](https://docs.astral.sh/uv/) установлен. Проект и окружение создаёт `uv init`, пакеты ставит `uv add`.
 
 ---
 
@@ -45,7 +45,7 @@ curl http://localhost:1234/v1/models
 ## 2. Установить SDK и зависимости
 
 ```bash
-pip install openai-agents pydantic
+uv add openai-agents pydantic
 ```
 
 `openai-agents` тянет `openai` SDK под капотом — им пользуется для HTTP-вызовов.
@@ -299,7 +299,7 @@ if __name__ == "__main__":
 **1. Ставим зависимость:**
 
 ```bash
-pip install pydantic-settings
+uv add pydantic-settings
 ```
 
 **2. Конфиг через `BaseSettings`:**

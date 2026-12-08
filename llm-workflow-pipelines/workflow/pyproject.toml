@@ -1,0 +1,17 @@
+# Окружение для локальной разработки и тестов. Cloud Functions собирают
+# зависимости из requirements.txt в reranker/ и ydb_tickets/, поэтому эти
+# файлы остаются рядом с кодом функций.
+[project]
+name = "workflow-pipelines"
+version = "0.1.0"
+description = "Telegram-бот, reranker и функции заявок для workflow в AI Studio"
+requires-python = ">=3.14"
+dependencies = [
+    "yandex-ai-studio-sdk>=0.22.0",
+    "ydb>=3.30",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9",
+]

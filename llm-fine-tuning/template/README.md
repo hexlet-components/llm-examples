@@ -7,12 +7,14 @@
 ## Установка
 
 ```bash
-python -m venv .venv && source .venv/bin/activate
 # Mac (Apple Silicon):
-pip install -r requirements-mlx.txt
-# NVIDIA: pip install torch --index-url https://download.pytorch.org/whl/cu126
-# AMD:    pip install torch --index-url https://download.pytorch.org/whl/rocm6.4
-# затем:   pip install -r requirements-torch.txt
+uv sync --group mlx
+# NVIDIA, колёса torch из PyPI уже собраны с CUDA:
+uv sync --group torch
+# AMD, после sync torch заменяется сборкой ROCm:
+uv sync --group torch && uv pip install torch --index-url https://download.pytorch.org/whl/rocm6.4
+
+source .venv/bin/activate
 ```
 
 ## Порядок работы

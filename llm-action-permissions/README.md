@@ -14,8 +14,8 @@ Smoke-проверка работает без модели, но ей нуже�
 
 ```bash
 cd live-coding/example
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+uv sync
 cp .env.example .env
-.venv/bin/python contour.py &
-.venv/bin/python smoke.py
+uv run python contour.py &
+uv run python smoke.py
 ```

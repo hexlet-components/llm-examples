@@ -14,9 +14,8 @@
 Окружение и команды те же, что в `../example/README.md`. Кратко:
 
 ```bash
-python3.12 -m venv .venv
+uv sync
 source .venv/bin/activate
-pip install -r requirements.txt
 
 # LM Studio должен быть запущен на :1234, MODEL_ID вписан в common.py
 python step1_basic.py

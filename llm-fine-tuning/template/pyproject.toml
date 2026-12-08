@@ -1,0 +1,19 @@
+[project]
+name = "fine-tuning-template"
+version = "0.1.0"
+description = "Петля дообучения, заготовка"
+requires-python = ">=3.14"
+dependencies = []
+
+[dependency-groups]
+mlx = [
+    "mlx-lm>=0.31,<0.32",
+    "huggingface-hub>=0.30",
+]
+torch = [
+    "torch>=2.6",
+    "transformers>=4.55",
+    "peft>=0.17",
+    "accelerate>=1.0",
+    "huggingface-hub>=0.30",
+]

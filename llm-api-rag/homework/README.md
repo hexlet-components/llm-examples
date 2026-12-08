@@ -16,7 +16,7 @@
 
 ## Подготовка
 
-1. Python 3.12, LM Studio запущен на `:1234`, модель загружена:
+1. Python 3.14, LM Studio запущен на `:1234`, модель загружена:
 
 ```bash
 curl http://localhost:1234/v1/models   # скопируй id модели
@@ -25,9 +25,8 @@ curl http://localhost:1234/v1/models   # скопируй id модели
 2. Окружение:
 
 ```bash
-python3.12 -m venv .venv
+uv sync
 source .venv/bin/activate
-pip install -r requirements.txt
 ```
 
 3. Впиши `MODEL_ID` в `common.py`.

@@ -27,3 +27,27 @@ updates:
       all-npm-minor-patch:
         patterns: ["*"]
         update-types: ["minor", "patch"]
+  - package-ecosystem: "uv"
+    cooldown:
+      default-days: 7
+    directories:
+      - "/llm-action-permissions/live-coding/example"
+      - "/llm-action-permissions/live-coding/template"
+      - "/llm-action-permissions/policies"
+      - "/llm-action-tools/homework"
+      - "/llm-api-architecture/example"
+      - "/llm-api-architecture/template"
+      - "/llm-api-rag/example"
+      - "/llm-api-rag/homework"
+      - "/llm-api-rag/template"
+      - "/llm-fine-tuning/example"
+      - "/llm-fine-tuning/template"
+      - "/llm-local-inference/homework"
+      - "/llm-workflow-pipelines/workflow"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 2
+    groups:
+      all-uv-minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]

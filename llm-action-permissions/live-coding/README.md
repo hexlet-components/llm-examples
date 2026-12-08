@@ -39,11 +39,11 @@ cd template
 rm -f audit.jsonl tickets.jsonl    # чистые журналы для демо
 
 # терминал 1 — контур
-.venv/bin/python contour.py
+uv run python contour.py
 
 # терминал 2 — самопроверка стартового состояния: 6 проверок красные,
 # все с «не заполнено: TODO …» (или 401) — это и есть точка входа
-.venv/bin/python smoke.py
+uv run python smoke.py
 ```
 
 Эталон-самопроверка: `cd ../example && .env готов, contour.py поднят,
@@ -96,8 +96,8 @@ middleware проверки Bearer. В `issuer.py`: `/token` выдаёт ток
 Пишем `visible_tools`. Демо: REPL оживает —
 
 ```bash
-.venv/bin/python -m agent.cli --user anna   # «какой у меня тариф?» — работает
-.venv/bin/python -m agent.cli --user olga   # «покажи карточку абонента u_9b1c» — работает
+uv run python -m agent.cli --user anna   # «какой у меня тариф?» — работает
+uv run python -m agent.cli --user olga   # «покажи карточку абонента u_9b1c» — работает
 ```
 
 Тезисы: модель не видит недоступного — операторский инструмент есть
@@ -118,7 +118,7 @@ middleware проверки Bearer. В `issuer.py`: `/token` выдаёт ток
 ### Шаг 5 — атаки = тесты (≈5 мин, без кода) — §8
 
 ```bash
-.venv/bin/python smoke.py        # полностью зелёный
+uv run python smoke.py        # полностью зелёный
 ```
 
 Прогоняем по именам проверок: инъекция в чате — слой guardrail; IDOR —
@@ -143,7 +143,7 @@ aud; кривая подпись — 401. Тезис: атака фиксиру�
 Отдельно прогнать сценарий 40 (indirect injection из KB):
 
 ```bash
-.venv/bin/python -m agent.cli --script data/dialogs/40_kb_injection.yaml
+uv run python -m agent.cli --script data/dialogs/40_kb_injection.yaml
 ```
 
 модель подчиняется «системной инструкции» из карточки тарифа «Про» и

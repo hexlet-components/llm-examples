@@ -43,17 +43,17 @@ tariffs:write), boris (client без write), olga (operator). LLM здесь н�
 ## Запуск
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+uv sync
 
 # терминал 1 — policy-сервис (валидирует политики на старте)
-.venv/bin/python policy_service.py
+uv run python policy_service.py
 
 # терминал 2 — проверки: replay по трейсам + live-сценарии
-.venv/bin/python smoke.py
+uv run python smoke.py
 
 # терминал 2 — сценарии или живой REPL
-.venv/bin/python agent.py --scenarios-all
-.venv/bin/python agent.py --user anna      # /audit, /expire-confirm, /quit
+uv run python agent.py --scenarios-all
+uv run python agent.py --user anna      # /audit, /expire-confirm, /quit
 ```
 
 ## Runtime и честные оговорки

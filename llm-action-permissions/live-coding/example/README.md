@@ -7,20 +7,20 @@ guardrail-сервис. Права выражены кодом на трёх у�
 ## Запуск
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+uv sync
 cp .env.example .env            # LLM: LM Studio или облако
 
 # терминал 1 — контур (issuer + 3 MCP + guardrail), порт 9000
-.venv/bin/python contour.py
+uv run python contour.py
 
 # терминал 2 — проверки без LLM (права, токены, барьеры, атаки)
-.venv/bin/python smoke.py
+uv run python smoke.py
 
 # терминал 2 — сценарии с LLM (10 штук, сводная таблица)
-.venv/bin/python -m agent.cli --script all
+uv run python -m agent.cli --script all
 
 # терминал 2 — живой диалог
-.venv/bin/python -m agent.cli --user anna
+uv run python -m agent.cli --user anna
 ```
 
 ## Пользователи стенда

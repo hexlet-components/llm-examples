@@ -17,7 +17,7 @@
 
 ## Запуск
 
-1. **Python 3.12:** `python3.12 --version`.
+1. **Python 3.14:** `uv python find 3.14`.
 2. **LM Studio:** скачать модель (рекомендация — `gemma-4-e4b-it`, GGUF Q4_K_M), вкладка **Developer → Start Server**, порт `:1234`.
 3. **Проверить сервер:**
    ```bash
@@ -26,9 +26,8 @@
    Скопировать `id` модели в `common.py` → `MODEL_ID`.
 4. **Окружение:**
    ```bash
-   python3.12 -m venv .venv
+   uv sync
    source .venv/bin/activate
-   pip install -r requirements.txt
    ```
 5. **Любой шаг:**
    ```bash

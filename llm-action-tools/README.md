@@ -14,6 +14,6 @@ Smoke-проверки работают без модели.
 
 ```bash
 cd homework/solution
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m agent.smoke
+uv sync
+uv run python -m agent.smoke
 ```

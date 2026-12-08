@@ -7,12 +7,8 @@ node = "26"
 "npm:@commitlint/cli" = "latest"
 "npm:@commitlint/config-conventional" = "latest"
 pkl = "latest"
-python = "3.13"
 ruff = "latest"
 uv = "latest"
-
-[env]
-UV_PYTHON = "3.13"
 
 [tasks.setup]
 description = "Поставить git-хуки"
@@ -29,12 +25,12 @@ run = "hk fix --all"
 [tasks."test:api-architecture"]
 description = "pytest приложения из example/, агенты подменены"
 dir = "llm-api-architecture/example"
-run = "uv run --no-project --with-requirements requirements-dev.txt python -m pytest -q"
+run = "uv run --frozen python -m pytest -q"
 
 [tasks."test:action-tools-py"]
 description = "smoke решения практики на Python"
 dir = "llm-action-tools/homework/solution"
-run = "uv run --no-project --with-requirements requirements.txt python -m agent.smoke"
+run = "uv run --frozen python -m agent.smoke"
 
 [tasks."test:action-tools-ts"]
 description = "typecheck шаблона и примера, smoke примера"
@@ -53,7 +49,7 @@ run = "scripts/smoke-permissions.sh llm-action-permissions/live-coding/example"
 [tasks."test:policies"]
 description = "replay-проверки сервиса политик"
 dir = "llm-action-permissions/policies"
-run = "uv run --no-project --with-requirements requirements.txt python smoke.py"
+run = "uv run --frozen python smoke.py"
 
 [tasks."test:fine-tuning"]
 description = "smoke примера дообучения без проверки весов адаптера"
@@ -62,21 +58,23 @@ run = "scripts/smoke-fine-tuning.sh llm-fine-tuning/example"
 [tasks."test:reranker"]
 description = "pytest reranker"
 dir = "llm-workflow-pipelines/workflow"
-run = "uv run --no-project --with-requirements reranker/requirements.txt --with pytest python -m pytest -q reranker/tests"
+run = "uv run --frozen python -m pytest -q reranker/tests"
 
 [tasks."test:templates"]
 description = "в заготовках остались TODO, решение в них не попало"
 run = "scripts/check-templates.sh"
 
 [tasks.test]
-description = "Все проверки кода, кроме сервиса политик"
+description = "Все проверки кода по очереди, кроме сервиса политик"
+# По очереди, потому что smoke контура прав выпускает токены на одну секунду и
+# под нагрузкой параллельного прогона не успевает переподключиться.
 # test:policies не входит: в раздаче нет трейсов data/traces/*.log.
-depends = [
-  "test:api-architecture",
-  "test:action-tools-py",
-  "test:action-tools-ts",
-  "test:action-permissions",
-  "test:fine-tuning",
-  "test:reranker",
-  "test:templates",
+run = [
+  "mise run test:api-architecture",
+  "mise run test:action-tools-py",
+  "mise run test:action-tools-ts",
+  "mise run test:action-permissions",
+  "mise run test:fine-tuning",
+  "mise run test:reranker",
+  "mise run test:templates",
 ]

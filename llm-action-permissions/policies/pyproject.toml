@@ -1,0 +1,13 @@
+[project]
+name = "action-permissions-policies"
+version = "0.1.0"
+description = "Сервис политик на Dogwood"
+requires-python = ">=3.14"
+dependencies = [
+    "dogwood-py>=0.0.12",
+    "uvicorn>=0.32",
+    "starlette>=0.41",
+    "python-dotenv>=1.0",
+    "pyyaml>=6",
+    "httpx>=0.27",
+]

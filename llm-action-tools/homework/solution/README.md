@@ -12,8 +12,8 @@
 
 ```bash
 cd homework
-python3.12 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+uv sync
+source .venv/bin/activate
 cp .env.example .env
 cd solution
 python -m agent.smoke               # 6/6 ✓

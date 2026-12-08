@@ -1,3 +1,0 @@
-# Эксперимент laya_eval.py: decision-модель (не LLM) на том же holdout
-laya>=0.3.21
-# тянет torch/transformers сам; на Mac работает на CPU

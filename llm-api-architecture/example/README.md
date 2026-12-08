@@ -35,8 +35,8 @@
 ### 0. Окружение (один раз)
 
 ```bash
-python3.12 -m venv .venv && source .venv/bin/activate
-pip install -r requirements-dev.txt
+uv sync
+source .venv/bin/activate
 cp .env.example .env
 ```
 

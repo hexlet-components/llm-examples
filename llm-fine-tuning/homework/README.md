@@ -40,9 +40,9 @@ PII плейсхолдерами, удалить дубликаты, сдела�
 
 | Железо | Скрипт | Окружение |
 |---|---|---|
-| Mac (Apple Silicon) | `train_mlx.py` | `pip install -r requirements-mlx.txt` |
-| NVIDIA | `train_hf.py` | `pip install -r requirements-torch.txt` (torch CUDA) |
-| AMD (ROCm) | `train_hf.py` | `pip install -r requirements-torch.txt` (torch ROCm) |
+| Mac (Apple Silicon) | `train_mlx.py` | `uv sync --group mlx` |
+| NVIDIA | `train_hf.py` | `uv sync --group torch` (torch CUDA) |
+| AMD (ROCm) | `train_hf.py` | `uv sync --group torch` (torch ROCm) |
 
 Параметры по умолчанию (300 итераций, LoRA на 16 слоях, mask-prompt) — рабочая
 точка: на Mac тренировка занимает ~15 минут. Следить за валидационным loss:
