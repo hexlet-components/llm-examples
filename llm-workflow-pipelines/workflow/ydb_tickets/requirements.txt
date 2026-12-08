@@ -26,7 +26,7 @@ propcache==0.5.4
     # via
     #   aiohttp
     #   yarl
-protobuf==6.33.6
+protobuf==7.36.2
     # via ydb
 typing-extensions==4.16.0
     # via
