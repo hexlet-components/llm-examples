@@ -64,6 +64,22 @@ run = "uv run --frozen python -m pytest -q reranker/tests"
 description = "в заготовках остались TODO, решение в них не попало"
 run = "scripts/check-templates.sh"
 
+[tasks.requirements]
+description = "Выгрузить requirements.txt функций Workflow из uv.lock"
+dir = "llm-workflow-pipelines/workflow"
+run = [
+  "uv export -q --frozen --only-group reranker --no-hashes --no-emit-project -o reranker/requirements.txt",
+  "uv export -q --frozen --only-group tickets --no-hashes --no-emit-project -o ydb_tickets/requirements.txt",
+]
+
+[tasks."test:requirements"]
+description = "requirements.txt функций совпадают с uv.lock"
+run = """
+mise run requirements
+git diff --exit-code -- llm-workflow-pipelines/workflow/reranker/requirements.txt llm-workflow-pipelines/workflow/ydb_tickets/requirements.txt \
+  || { echo 'requirements.txt отстал от uv.lock, запустите mise run requirements' >&2; exit 1; }
+"""
+
 [tasks.test]
 description = "Все проверки кода по очереди, кроме сервиса политик"
 # По очереди, потому что smoke контура прав выпускает токены на одну секунду и
@@ -77,4 +93,5 @@ run = [
   "mise run test:fine-tuning",
   "mise run test:reranker",
   "mise run test:templates",
+  "mise run test:requirements",
 ]
