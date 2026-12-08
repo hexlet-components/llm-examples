@@ -1,0 +1,11 @@
+# Учебные логины card:card к Postgres и RabbitMQ курса про архитектуру, сервисы
+# поднимаются только на localhost. Исключения привязаны к коммиту и строке.
+9a5c441cdae20e6e3ea667d22c890d388293fd73:llm-api-architecture/template/app/core/config.py:generic-credential-uri:11
+9a5c441cdae20e6e3ea667d22c890d388293fd73:llm-api-architecture/template/app/core/config.py:generic-credential-uri:12
+9a5c441cdae20e6e3ea667d22c890d388293fd73:llm-api-architecture/example/app/core/config.py:generic-credential-uri:11
+9a5c441cdae20e6e3ea667d22c890d388293fd73:llm-api-architecture/example/app/core/config.py:generic-credential-uri:12
+9a5c441cdae20e6e3ea667d22c890d388293fd73:llm-api-architecture/template/.env.example:generic-credential-uri:5
+9a5c441cdae20e6e3ea667d22c890d388293fd73:llm-api-architecture/template/.env.example:generic-credential-uri:6
+9a5c441cdae20e6e3ea667d22c890d388293fd73:llm-api-architecture/example/.env.example:generic-credential-uri:11
+9a5c441cdae20e6e3ea667d22c890d388293fd73:llm-api-architecture/example/.env.example:generic-credential-uri:12
+9a5c441cdae20e6e3ea667d22c890d388293fd73:llm-api-architecture/example/README.md:generic-credential-uri:66
