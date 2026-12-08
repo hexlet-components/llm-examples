@@ -28,7 +28,7 @@ grpcio==1.86.0
     #   grpcio-tools
     #   yandex-ai-studio-sdk
     #   yandexcloud
-grpcio-tools==1.81.2
+grpcio-tools==1.86.0
     # via yandexcloud
 h11==0.16.0
     # via httpcore
