@@ -81,9 +81,7 @@ git diff --exit-code -- llm-workflow-pipelines/workflow/reranker/requirements.tx
 """
 
 [tasks.test]
-description = "Все проверки кода по очереди, кроме сервиса политик"
-# По очереди, потому что smoke контура прав выпускает токены на одну секунду и
-# под нагрузкой параллельного прогона не успевает переподключиться.
+description = "Все проверки кода, кроме сервиса политик"
 # test:policies не входит: в раздаче нет трейсов data/traces/*.log.
 run = [
   "mise run test:api-architecture",

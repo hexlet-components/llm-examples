@@ -54,10 +54,10 @@ class Tokens:
         audit.append_audit(self.user_name, f"token:{resource_key}", "token_refreshed")
         return token
 
-    async def force_short(self) -> None:
-        """Стенд: заменить все токены на истекающие через секунду."""
+    async def force_short(self, ttl_sec: int = 1) -> None:
+        """Стенд: заменить все токены на истекающие через ttl_sec секунд."""
         for key in list(self._tokens):
-            await self._request(key, ttl_sec=1)
+            await self._request(key, ttl_sec=ttl_sec)
 
     async def _request(self, resource_key: str, ttl_sec: int) -> None:
         resource = config.RESOURCES[resource_key]

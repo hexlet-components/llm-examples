@@ -291,9 +291,11 @@ async def execution_checks() -> None:
 async def token_refresh_checks() -> None:
     session = await orchestration.open_session(config.USERS["anna"])
     try:
-        await session.tokens.force_short()
+        # Запас в пять секунд нужен, чтобы переподключение успело пройти с ещё
+        # живым токеном: на медленной машине секундный токен истекал раньше.
+        await session.tokens.force_short(ttl_sec=5)
         await session.contour.reconnect_all()  # соединения держат старый заголовок
-        time.sleep(1.5)
+        time.sleep(5.5)
         audit_before = len([r for r in audit.read_audit() if r["outcome"] == "token_refreshed"])
         profile = await session.contour.call("crm", "get_my_profile", {})  # внутри: 401 → refresh → повтор
         assert profile["subscriber_id"] == "u_4f2a", "после истечения токена вызов восстанавливается"
