@@ -1,11 +1,12 @@
 # Context Compression (Сжатие контекста)
 
 ## Определение
+
 Context Compression — это техника сжатия найденного контекста перед передачей в LLM для уменьшения использования токенов и улучшения скорости обработки.
 
 ## Методы сжатия
 
-```
+```text
 1. Summarization
    Найденные документы -> Краткое резюме
    Результат: Ключевая информация в меньше токенов
@@ -24,7 +25,7 @@ Context Compression — это техника сжатия найденного 
 
 ## Пример
 
-```
+```text
 Оригинальный контекст:
 "Кошка - домашнее млекопитающее. Они живут долго.
  Кошки любят спать. Они едят мясо. Черные кошки...
@@ -61,7 +62,7 @@ docs = compression_retriever.get_relevant_documents(query)
 
 ## Преимущества
 
-```
+```text
 ✓ Меньше токенов
 ✓ Быстрее обработка
 ✓ Дешевле API запросы
@@ -70,7 +71,7 @@ docs = compression_retriever.get_relevant_documents(query)
 
 ## Недостатки
 
-```
+```text
 ✗ Дополнительный проход через LLM
 ✗ Может потерять некоторую информацию
 ✗ Медленнее для простых запросов
@@ -78,7 +79,7 @@ docs = compression_retriever.get_relevant_documents(query)
 
 ## Когда использовать
 
-```
+```text
 Используйте если:
 ✓ Много документов найдено
 ✓ Большой контекст используется
@@ -90,4 +91,5 @@ docs = compression_retriever.get_relevant_documents(query)
 ```
 
 ## Ресурсы
+
 [LangChain Context Compression](https://python.langchain.com)

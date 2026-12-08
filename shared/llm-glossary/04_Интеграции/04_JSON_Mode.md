@@ -1,11 +1,12 @@
 # JSON Mode (Режим JSON)
 
 ## Определение
+
 JSON Mode — это специальный режим генерации, при котором модель гарантированно генерирует валидный JSON формат.
 
 ## Как это работает
 
-```
+```text
 Обычный режим:
 User: "Дай информацию как JSON"
 Model: "Конечно!
@@ -45,7 +46,7 @@ json_response = json.loads(response.choices[0].message.content)
 
 ## Преимущества
 
-```
+```text
 ✓ Гарантированно валидный JSON
 ✓ Нет парсинга ошибок
 ✓ Можно использовать в коде без проверок
@@ -54,7 +55,7 @@ json_response = json.loads(response.choices[0].message.content)
 
 ## Ограничения
 
-```
+```text
 ✗ Требует temperature > 0
 ✗ Не может гарантировать содержание
 ✗ Может быть медленнее обычного режима
@@ -62,7 +63,7 @@ json_response = json.loads(response.choices[0].message.content)
 
 ## Примеры
 
-```
+```text
 Извлечение информации:
 {
   "entities": [
@@ -88,4 +89,5 @@ json_response = json.loads(response.choices[0].message.content)
 ```
 
 ## Ресурсы
+
 [OpenAI JSON Mode](https://platform.openai.com/docs)

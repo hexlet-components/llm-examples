@@ -7,7 +7,7 @@
 
 ## Пайплайн
 
-```
+```text
 [Workflow httpCall POST]
        │
        ▼
@@ -30,7 +30,7 @@ handle(event)                            # index.py
 
 ## Структура
 
-```
+```text
 src/reranker/
 ├── index.py           # handle() — точка входа
 ├── discovery.py       # список индексов по labels (sdk.search_indexes.list)
@@ -94,7 +94,7 @@ for idx in sdk.search_indexes.list():
 
 YC CF требует `requirements.txt` **в корне `--source-path`**. Так как в `src/` уже лежит `requirements-bot.txt` для другого CF, деплоим из отдельной staged-директории `.deploy/reranker_pkg/`:
 
-```
+```text
 .deploy/reranker_pkg/
 ├── requirements.txt       # = src/reranker/requirements.txt
 └── reranker/
@@ -154,6 +154,7 @@ yc serverless function invoke reranker \
 ```
 
 Ожидаемый ответ (реальный прогон):
+
 ```json
 {
   "results": [
@@ -168,13 +169,13 @@ yc serverless function invoke reranker \
 }
 ```
 
-Поля `score` / `filename` / `file_id` приходят из `file_search.results[]` (retrieval). Judge меняет только порядок, не	score.
+Поля `score` / `filename` / `file_id` приходят из `file_search.results[]` (retrieval). Judge меняет только порядок, не    score.
 
 ## Интеграция с Help Desk
 
 В проекте есть отдельный **KB-дайджест workflow** (`src/kb_digest_workflow.yaml`), который использует reranker для ежедневной рассылки оператору. Конвейер:
 
-```
+```text
 YDB (open tickets за 24ч)
    ↓
 httpCall → CF reranker (топ-5 KB статей релевантных тикетам)
@@ -191,6 +192,7 @@ httpCall → Telegram sendMessage (GET, обход блокировки POST)
 2. **AI Search индексы** должны иметь метку `reranker=true` — см. «Метки на индексы».
 
 3. **FUNCTION_ID уже подставлен** в `src/kb_digest_workflow.yaml`:
+
    ```yaml
    retrieve_kb:
      httpCall:
@@ -198,6 +200,7 @@ httpCall → Telegram sendMessage (GET, обход блокировки POST)
    ```
 
 4. **Деплой workflow**:
+
    ```bash
    yc serverless workflow create --name kb-digest-daily \
      --spec src/kb_digest_workflow.yaml
@@ -210,6 +213,7 @@ httpCall → Telegram sendMessage (GET, обход блокировки POST)
    - `serverless.workflows.viewer` — без неё (при наличии executor): `400 ... doesn't have get permission for workflow <id>` (API делает GET перед запуском)
 
    Обе с `grpcCode: 3`. Роль через точку; вариант с подчёркиваниями `serverless-workflows.workflow.executor` НЕ существует.
+
    ```bash
    yc serverless workflow add-access-binding \
      --name kb-digest-daily \
@@ -223,6 +227,7 @@ httpCall → Telegram sendMessage (GET, обход блокировки POST)
    ```
 
 6. **Timer (каждый день в 10:00 MSK)**:
+
    ```bash
    yc serverless trigger create timer \
      --cron "0 7 ? * *" \
@@ -231,6 +236,7 @@ httpCall → Telegram sendMessage (GET, обход блокировки POST)
    ```
 
 7. **Тест вручную** (без ожидания таймера):
+
    ```bash
    yc serverless workflow execution start --name kb-digest-daily \
      --input '{}'

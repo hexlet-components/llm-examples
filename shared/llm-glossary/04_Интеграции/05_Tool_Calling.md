@@ -1,11 +1,12 @@
 # Tool Calling (Вызов инструментов)
 
 ## Определение
+
 Tool Calling — это возможность модели вызывать внешние инструменты и функции через стандартизованный интерфейс (аналог Function Calling, но для MCP).
 
 ## Отличие от Function Calling
 
-```
+```text
 Function Calling (API-специфичный)
 - OpenAI API функция
 - Встроена в модель
@@ -19,7 +20,7 @@ Tool Calling (Универсальный)
 
 ## Как работает
 
-```
+```text
 1. Регистрация инструментов
    Server объявляет доступные tools
 
@@ -41,7 +42,7 @@ Tool Calling (Универсальный)
 
 ## Примеры инструментов
 
-```
+```text
 Работа с данными:
 - search_database
 - fetch_api
@@ -91,7 +92,7 @@ response = model.generate(
 
 ## Преимущества
 
-```
+```text
 ✓ Универсальность
   Стандартизированный подход
 
@@ -106,4 +107,5 @@ response = model.generate(
 ```
 
 ## Ресурсы
+
 [Anthropic Tool Use](https://docs.anthropic.com)

@@ -1,11 +1,12 @@
 # Hybrid Search (Гибридный поиск)
 
 ## Определение
+
 Hybrid Search — это комбинация нескольких методов поиска (векторный поиск + полнотекстовый поиск) для получения лучших результатов.
 
 ## Компоненты
 
-```
+```text
 1. Vector Search (Семантический)
    - Основан на embeddings
    - Понимает смысл
@@ -23,7 +24,7 @@ Hybrid Search — это комбинация нескольких методо�
 
 ## Как это работает
 
-```
+```text
 Запрос: "Как лечить ангину"
 
 Шаг 1: Векторный поиск
@@ -44,6 +45,7 @@ Hybrid Search — это комбинация нескольких методо�
 ## Примеры реализации
 
 ### С Qdrant
+
 ```python
 from qdrant_client import QdrantClient
 from qdrant_client.models import PointStruct
@@ -65,6 +67,7 @@ results = client.search_batch(
 ```
 
 ### С Elasticsearch
+
 ```python
 from elasticsearch import Elasticsearch
 
@@ -101,7 +104,7 @@ results = es.search(index="docs", body=query)
 
 ## Преимущества
 
-```
+```text
 ✓ Лучшие результаты
   Комбинирует сильные стороны обоих методов
 
@@ -117,7 +120,7 @@ results = es.search(index="docs", body=query)
 
 ## Когда использовать
 
-```
+```text
 Используйте Hybrid Search если:
 ✓ Важна как точность, так и релевантность
 ✓ Пользователи ищут конкретные термины
@@ -130,4 +133,5 @@ results = es.search(index="docs", body=query)
 ```
 
 ## Ресурсы
+
 [Qdrant Hybrid Search](https://qdrant.tech)

@@ -67,15 +67,18 @@
 - [ ] Заполни `TOOLS` — схему `get_subscription_charges(month: "YYYY-MM")`.
       Description аргумента обязателен: малая модель читает его внимательнее
       системного промпта.
+
 - [ ] Реализуй `run_dialog()` — цикл tool calling до `MAX_TOOL_STEPS` шагов:
       ответ → `tool_calls` → `execute_tool()` → `role="tool"` → снова запрос.
+
 - [ ] Запусти на **обоих квантах** (меняй `LLM_MODEL`/сервер, код один):
 
-      ```bash
-      python agent.py
-      ```
+  ```bash
+  python agent.py
+  ```
 
-      Самопроверка: сумма за сентябрь 2026 — **1914.00 ₽**.
+  Самопроверка: сумма за сентябрь 2026 — **1914.00 ₽**.
+
 - [ ] Зафиксируй на глаз качество ответа обоих квантов. Если оба держат
       инструмент и сумму — базовый квант для нагрузки бери **меньший** (Q4_K_M):
       он быстрее и оставляет больше памяти под слоты. Запиши выбор —
@@ -85,15 +88,18 @@
 
 - [ ] `kv_per_token_mb()` — `v = 2 × L × H_kv × d_head × b_kv`. Проверка:
       qwen3-8b, fp16 KV → **≈ 0.14 МБ/токен**.
+
 - [ ] `memory_gb()` — `M = W + KV + A + O`, где `W = P × c`, `KV = v × окно × слоты`.
+
 - [ ] `max_clients()` — обратная задача: сколько клиентов влезает в бюджет
       с запасом 20%.
+
 - [ ] Посчитай для своего железа (пример — 24 ГБ VRAM):
 
-      ```bash
-      python calc.py --model-card qwen3-8b --quant Q4_K_M --memory-gb 24
-      python calc.py --model-card qwen3-8b --quant Q6_K --memory-gb 24
-      ```
+  ```bash
+  python calc.py --model-card qwen3-8b --quant Q4_K_M --memory-gb 24
+  python calc.py --model-card qwen3-8b --quant Q6_K --memory-gb 24
+  ```
 
 - [ ] Выбери конфигурацию для проверки: окно 16k и число слотов `N` из вывода
       `N_max`. Запомни `M` этой конфигурации — с ним будешь сверять факт.
@@ -105,20 +111,22 @@
 - [ ] Подними сервер с **тем же окном и `N` слотами**, что вышли в расчёте
       (`--parallel N` / `OLLAMA_NUM_PARALLEL=N`). Проверь в логе/`ollama ps`,
       что модель легла **целиком** в VRAM/RAM без offload.
+
 - [ ] Заполни `percentile()`, замер TTFT в `measure_request()` и `probe_memory()`.
+
 - [ ] Сними нагрузку:
 
-      ```bash
-      python load.py --clients 1 --label q4-baseline     # один клиент
-      python load.py --clients N --label q4-N            # расчётная нагрузка
-      python load.py --clients N+1 --label q4-overload   # перегрузка
-      ```
+  ```bash
+  python load.py --clients 1 --label q4-baseline     # один клиент
+  python load.py --clients N --label q4-N            # расчётная нагрузка
+  python load.py --clients N+1 --label q4-overload   # перегрузка
+  ```
 
 - [ ] Сведи в отчёт (формат — `solution/RESULT.md`):
       - таблица метрик: TTFT p50/p95, токены/с, память — факт;
       - рядом — `M` и `N_max` из `calc.py` — расчёт;
       - вывод абзацем: сошлось ли (±20% по памяти), что изменилось при
-        перегрузке, где проходит граница «локально можно».
+      перегрузке, где проходит граница «локально можно».
 
 ## Критерии выполнения
 

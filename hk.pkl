@@ -5,9 +5,9 @@ import "package://github.com/jdx/hk/releases/download/v2.8.1/hk@2.8.1#/Builtins.
 
 // Быстрые проверки идут на каждый коммит. Сеть и долгие шаги вынесены в all:
 // их гоняют check, pre-push и CI.
-// rumdl и typos не включены: текст материалов писался без них и даёт
-// больше тысячи находок. Включаются после отдельной вычитки.
 local fast = new Mapping<String, Step> {
+  ["rumdl"] = Builtins.rumdl
+  ["typos"] = Builtins.typos
   ["ruff"] = Builtins.ruff
   ["jactionlint"] = Builtins.jactionlint
 }

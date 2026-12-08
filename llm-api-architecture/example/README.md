@@ -44,7 +44,7 @@ cp .env.example .env
 
 локальная LM Studio (по умолчанию для занятия):
 
-```
+```text
 LLM_BASE_URL=http://localhost:1234/v1
 LLM_API_KEY=lm-studio
 LLM_MODEL=<id модели из `curl http://localhost:1234/v1/models`>
@@ -52,7 +52,7 @@ LLM_MODEL=<id модели из `curl http://localhost:1234/v1/models`>
 
 или облако Z.ai:
 
-```
+```text
 LLM_BASE_URL=https://api.z.ai/api/paas/v4
 LLM_API_KEY=<ключ из кабинета z.ai>
 LLM_MODEL=glm-5.3
@@ -61,7 +61,7 @@ LLM_MODEL=glm-5.3
 **Порт Postgres.** По умолчанию compose публикует 5432 (и `DATABASE_URL`
 на него же). Если 5432 уже занят другой локальной базой — задай оба:
 
-```
+```text
 PG_PORT=5433
 DATABASE_URL=postgresql://card:card@localhost:5433/card
 ```
@@ -75,7 +75,7 @@ make infra
 Ожидается: контейнеры `card-pipeline-z2-postgres-1` и
 `card-pipeline-z2-rabbitmq-1` в статусе `Up (healthy)`
 (`docker ps`). Порты: postgres `5432` (или `PG_PORT`), rabbitmq `5672`,
-management UI http://localhost:15672 (card/card).
+management UI <http://localhost:15672> (card/card).
 
 ### 2. Процессы — каждый в отдельном терминале
 
@@ -90,11 +90,11 @@ make temporal-worker  # temporal-воркер — для шага 4
 
 - `make api` — в логах `Application startup complete` (при старте
   проверяется соединение с БД и применяется `schema.sql`); docs на
-  http://localhost:8000/docs
+  <http://localhost:8000/docs>
 - `make worker` — `celery@... ready`, очереди
   `card.generate, card.critique`, concurrency=1
 - `make temporal` — контейнеры `temporal`, `temporal-ui`,
-  `temporal-admin-tools` Up; UI http://localhost:8233
+  `temporal-admin-tools` Up; UI <http://localhost:8233>
 - `make temporal-worker` — воркер подключён к `localhost:7233`, очередь
   `card-queue`
 
@@ -126,7 +126,7 @@ sleep 30 && curl -s localhost:8000/jobs/a1b2c3d4-...
 Ожидается: сначала `pending`/`running`, затем `approved` (или
 `rejected`) с готовой карточкой. В терминале воркера — задачи
 `generate_card → critique_card`. Очереди живьём:
-http://localhost:15672 (card/card).
+<http://localhost:15672> (card/card).
 
 **Шаг 3 — петля регенерации** (нужен `make worker`): подать «плохой»
 текст без характеристик и следить за логами воркера —
@@ -162,7 +162,7 @@ curl -s localhost:8000/workflows/card-abc123.../result
 именно для таких долгих пайплайнов и нужен Temporal. Ждите статус
 `awaiting human decision` перед сигналом.
 
-История шагов: UI http://localhost:8233 или
+История шагов: UI <http://localhost:8233> или
 
 ```bash
 make temporal-show ID=card-abc123...

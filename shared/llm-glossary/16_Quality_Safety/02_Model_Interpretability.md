@@ -1,11 +1,12 @@
 # Model Interpretability (Объяснимость модели)
 
 ## Определение
+
 Model Interpretability — это способность понять, почему модель сделала определённое предсказание, какие признаки были важны.
 
 ## Почему это важно?
 
-```
+```text
 Медицина:
 - Модель предсказывает "болезнь"
 - Врач нужно знать: почему?
@@ -24,7 +25,8 @@ Model Interpretability — это способность понять, поче�
 ## Методы объяснимости
 
 ### 1. Attention Visualization
-```
+
+```text
 Трансформер использует attention weights
 Можно визуализировать какие слова внимание ищет
 
@@ -39,7 +41,8 @@ Model Interpretability — это способность понять, поче�
 ```
 
 ### 2. LIME (Local Interpretable Model-agnostic Explanations)
-```
+
+```text
 Идея: Приблизить модель линейной функцией локально
 
 1. Взять one предсказание
@@ -52,7 +55,8 @@ Model Interpretability — это способность понять, поче�
 ```
 
 ### 3. SHAP (SHapley Additive exPlanations)
-```
+
+```text
 На основе теории игр (Shapley values)
 
 Идея: 
@@ -68,7 +72,8 @@ Model Interpretability — это способность понять, поче�
 ```
 
 ### 4. Gradient-based methods
-```
+
+```text
 Вычислить градиент выхода по входу
 
 Формула:
@@ -87,6 +92,7 @@ Model Interpretability — это способность понять, поче�
 ## Реализация
 
 ### Attention Visualization
+
 ```python
 import matplotlib.pyplot as plt
 import numpy as np
@@ -103,6 +109,7 @@ plt.show()
 ```
 
 ### SHAP
+
 ```python
 import shap
 
@@ -123,7 +130,7 @@ shap.force_plot(
 
 ## Особенности в LLM
 
-```
+```text
 LLM Интерпретабельность сложнее:
 - Миллиарды параметров
 - Многоуровневые вычисления
@@ -137,7 +144,7 @@ LLM Интерпретабельность сложнее:
 
 ## Проблемы
 
-```
+```text
 ✗ Computationally expensive
 ✗ Иногда может вводить в заблуждение
 ✗ Локальное объяснение ≠ глобальное
@@ -146,7 +153,7 @@ LLM Интерпретабельность сложнее:
 
 ## Лучшие практики
 
-```
+```text
 ✓ Использовать несколько методов
 ✓ Комбинировать с domain expertise
 ✓ Не полагаться только на одно объяснение
@@ -155,4 +162,5 @@ LLM Интерпретабельность сложнее:
 ```
 
 ## Ресурсы
+
 [SHAP Documentation](https://shap.readthedocs.io)

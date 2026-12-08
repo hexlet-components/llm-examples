@@ -1,11 +1,12 @@
 # LLM Observability (Наблюдаемость LLM)
 
 ## Определение
+
 LLM Observability — это набор инструментов и методик для мониторинга, отладки и анализа LLM систем в production.
 
 ## Что нужно мониторить
 
-```
+```text
 1. Качество ответов
    - Точность
    - Релевантность
@@ -29,7 +30,7 @@ LLM Observability — это набор инструментов и методи
 
 ## Инструменты
 
-```
+```text
 Langfuse
 - Трассировка запросов
 - Анализ затрат
@@ -70,7 +71,7 @@ cost = tokens_used * price_per_token
 
 ## KPI для мониторинга
 
-```
+```text
 - Response Time: < 2 сек (target)
 - Success Rate: > 98%
 - Cost per Request: Тренд снижения
@@ -79,4 +80,5 @@ cost = tokens_used * price_per_token
 ```
 
 ## Ресурсы
+
 [Langfuse](https://langfuse.com)

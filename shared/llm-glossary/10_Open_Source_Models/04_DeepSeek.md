@@ -1,11 +1,12 @@
 # DeepSeek (Модели DeepSeek)
 
 ## Определение
+
 DeepSeek — это китайская компания, разрабатывающая продвинутые языковые модели и специализированные решения для различных задач.
 
 ## Модели DeepSeek
 
-```
+```text
 DeepSeek-Coder
 - Специализирована для кодирования
 - Размер: 1.3B, 6.7B, 33B
@@ -26,7 +27,7 @@ DeepSeek-V2
 
 ## Характеристики
 
-```
+```text
 DeepSeek-Coder 33B
 - Точность кода: 80%+
 - Поддерживает: 87 языков
@@ -56,7 +57,7 @@ tokenizer = AutoTokenizer.from_pretrained(model_name)
 
 ## Преимущества
 
-```
+```text
 ✓ Отличны для кодирования
 ✓ Open source
 ✓ Хорошее качество
@@ -66,7 +67,7 @@ tokenizer = AutoTokenizer.from_pretrained(model_name)
 
 ## Сравнение
 
-```
+```text
 DeepSeek-Coder vs GitHub Copilot
 - DeepSeek: Open source, можно запустить локально
 - Copilot: Лучшая интеграция, облачный сервис
@@ -77,4 +78,5 @@ DeepSeek-LLM vs Llama 3
 ```
 
 ## Ресурсы
+
 [DeepSeek GitHub](https://github.com/deepseek-ai)

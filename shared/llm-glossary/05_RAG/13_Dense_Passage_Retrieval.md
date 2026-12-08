@@ -1,11 +1,12 @@
 # Dense Passage Retrieval (DPR)
 
 ## Определение
+
 Dense Passage Retrieval — это метод поиска, использующий плотные (dense) эмбеддинги для найти релевантные документы без полнотекстового индекса.
 
 ## Как это работает
 
-```
+```text
 Процесс:
 1. Query: "Что такое LLM?" → embeddings → [0.1, 0.2, ..., 0.8]
 2. Documents: "LLM это..." → embeddings → [0.1, 0.15, ..., 0.79]
@@ -24,7 +25,7 @@ DPR найдёт: "машина", "транспорт", "BMW", "автомоби
 
 ## Архитектура
 
-```
+```text
 Query Encoder
     ↓
 Query embeddings
@@ -86,7 +87,8 @@ for idx in top_indices:
 ## Улучшение DPR
 
 ### In-batch negatives
-```
+
+```text
 Во время обучения:
 - Positive pair: (query, relevant_doc)
 - Negative pair: (query, non_relevant_doc)
@@ -100,7 +102,8 @@ In-batch optimization:
 ```
 
 ### Hard negatives
-```
+
+```text
 Обычные negatives: случайные документы
 Hard negatives: документы с высоким score но неправильные
 
@@ -113,7 +116,7 @@ Hard negative: "Что такое SVM?" (похожий вопрос, но др�
 
 ## DPR vs BM25
 
-```
+```text
 DPR:
 ✓ Понимает семантику
 ✓ Хорошо для парафраз
@@ -131,7 +134,7 @@ BM25:
 
 ## Hybrid Search
 
-```
+```text
 Объединить DPR и BM25:
 
 Query
@@ -149,4 +152,5 @@ Query
 ```
 
 ## Ресурсы
+
 [Dense Passage Retrieval](https://github.com/facebookresearch/DPR)

@@ -64,7 +64,7 @@ description: |
 
 ## Контракт под капотом
 
-```
+```text
 agent → yc serverless workflow execution start kb-search --json-input {"query"}
                 │
                 ▼
@@ -84,12 +84,14 @@ Discovery/retrieval/judge выполняются внутри CF reranker — wo
 ## Примеры вызова
 
 **CLI (ручной тест):**
+
 ```bash
 yc serverless workflow execution start kb-search \
   --json-input '{"query":"как оплатить подписку"}'
 ```
 
 **Ожидаемый output (есть результат):**
+
 ```json
 {
   "document": {
@@ -103,11 +105,13 @@ yc serverless workflow execution start kb-search \
 ```
 
 **Ожидаемый output (ничего не найдено):**
+
 ```json
 { "document": null }
 ```
 
 **Из агента (MCP Hub CF dispatch):**
+
 ```json
 { "tool": "kb_search", "args": { "query": "не приходит sms-код" } }
 ```
@@ -138,6 +142,7 @@ yc serverless workflow update --name kb-search \
 ```
 
 **Право на запуск (обязательно).** SA, от имени которого происходит вызов (MCP Hub CF / timer / внешний агент), должен иметь **две** роли на этот workflow:
+
 - `serverless.workflows.executor` — право запуска. Без неё: `400 ... can't invoke workflow <id>`.
 - `serverless.workflows.viewer` — право читать метаданные. Без неё (при наличии executor): `400 ... doesn't have get permission for workflow <id>`. API делает GET перед запуском, поэтому viewer нужен даже для invoke.
 

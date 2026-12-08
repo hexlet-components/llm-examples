@@ -1,11 +1,12 @@
 # BLEU Score (Метрика качества текста)
 
 ## Определение
+
 BLEU (BiLingual Evaluation Understudy) — это автоматическая метрика для оценки качества машинного перевода и других задач генерации текста.
 
 ## Как это работает
 
-```
+```text
 Основная идея: сравнить сгенерированный текст с эталонным
 
 BLEU score = точность N-граммов
@@ -21,7 +22,7 @@ BLEU score = точность N-граммов
 
 ## Пример расчёта
 
-```
+```text
 Эталон: "The cat sat on the mat"
 Предсказание: "The cat is on the mat"
 
@@ -55,7 +56,7 @@ score = bleu_score.sentence_bleu(reference, hypothesis, weights=weights)
 
 ## Интерпретация
 
-```
+```text
 < 10: Очень плохо
 10-20: Плохо
 20-30: Среднее
@@ -70,7 +71,7 @@ score = bleu_score.sentence_bleu(reference, hypothesis, weights=weights)
 
 ## Ограничения
 
-```
+```text
 ✗ Не учитывает синонимы
 ✗ Не учитывает синтаксические варианты
 ✗ Требует эталонного текста
@@ -86,7 +87,7 @@ BLEU: низкий (киттен ≠ cat)
 
 ## Использование
 
-```
+```text
 Хорошо для:
 - Машинный перевод
 - Суммаризация
@@ -99,4 +100,5 @@ BLEU: низкий (киттен ≠ cat)
 ```
 
 ## Ресурсы
+
 [NLTK BLEU](https://www.nltk.org/api/nltk.translate.html)

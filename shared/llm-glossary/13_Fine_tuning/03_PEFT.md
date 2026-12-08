@@ -1,11 +1,12 @@
 # PEFT (Parameter Efficient Fine-Tuning)
 
 ## Определение
+
 PEFT — это фреймворк от Hugging Face, который включает различные методы эффективного дообучения (LoRA, QLoRA, Prefix Tuning и др.).
 
 ## Методы в PEFT
 
-```
+```text
 1. LoRA - Low-Rank Adaptation
    Самый популярный метод
 
@@ -27,7 +28,7 @@ PEFT — это фреймворк от Hugging Face, который включ�
 
 ## Сравнение методов
 
-```
+```text
 Метод              Параметры   Память  Качество   Сложность
 LoRA               ~1%         +++     +++        Средняя
 QLoRA              ~1%         ++++    ++         Высокая
@@ -114,7 +115,7 @@ model.save_pretrained("merged_model")
 
 ## Выбор метода
 
-```
+```text
 Для новичков:
 → LoRA
 
@@ -130,7 +131,7 @@ model.save_pretrained("merged_model")
 
 ## Производительность
 
-```
+```text
 Скорость обучения (относительно Full Fine-tuning):
 
 LoRA: 2x-3x быстрее
@@ -140,4 +141,5 @@ Prompt Tuning: 3x-5x быстрее (но хуже качество)
 ```
 
 ## Ресурсы
+
 [PEFT GitHub](https://github.com/huggingface/peft)

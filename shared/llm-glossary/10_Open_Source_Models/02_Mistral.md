@@ -1,11 +1,12 @@
 # Mistral (Семейство моделей)
 
 ## Определение
+
 Mistral — это семейство эффективных и мощных открытых языковых моделей от компании Mistral AI, известных своей производительностью и качеством.
 
 ## Модели Mistral
 
-```
+```text
 Mistral 7B (2023)
 - Параметры: 7 млрд
 - Качество: Близко к Llama 2 13B
@@ -26,7 +27,7 @@ Mistral Large (2024)
 
 ## Характеристики
 
-```
+```text
 Mistral 7B
 - MMLU: 64% (хорошо для 7B)
 - Context: 32K токенов
@@ -59,7 +60,7 @@ model = AutoModelForCausalLM.from_pretrained("mistralai/Mistral-7B")
 
 ## Преимущества
 
-```
+```text
 ✓ Высокое качество
 ✓ Эффективность (особенно Mixtral)
 ✓ Хороший контекст (32K)
@@ -70,7 +71,7 @@ model = AutoModelForCausalLM.from_pretrained("mistralai/Mistral-7B")
 
 ## Сравнение
 
-```
+```text
 vs Llama 3:
 - Mistral часто быстрее
 - Llama 3 немного лучше по качеству
@@ -85,4 +86,5 @@ vs GPT-4:
 ```
 
 ## Ресурсы
+
 [Mistral AI](https://mistral.ai)

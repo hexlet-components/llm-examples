@@ -18,18 +18,26 @@
 ## Запуск
 
 1. **Python 3.15:** `uv python find 3.15`.
+
 2. **LM Studio:** скачать модель (рекомендация — `gemma-4-e4b-it`, GGUF Q4_K_M), вкладка **Developer → Start Server**, порт `:1234`.
+
 3. **Проверить сервер:**
+
    ```bash
    curl http://localhost:1234/v1/models
    ```
+
    Скопировать `id` модели в `common.py` → `MODEL_ID`.
+
 4. **Окружение:**
+
    ```bash
    uv sync
    source .venv/bin/activate
    ```
+
 5. **Любой шаг:**
+
    ```bash
    python step1_basic.py        # текст на stdout
    python step2_structured.py   # JSON-карточка

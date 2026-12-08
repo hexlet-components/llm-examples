@@ -1,11 +1,12 @@
 # Semantic Chunking (Семантическое разбиение)
 
 ## Определение
+
 Semantic Chunking — это разбиение документов на куски на основе семантического смысла, а не фиксированного размера.
 
 ## Как это отличается от Fixed-size
 
-```
+```text
 Fixed-size chunking:
 "Кот сидит на коврике. Коврик красный.
  Кошка ест рыбу. Рыба свежая."
@@ -28,6 +29,7 @@ Chunk 4: "Рыба свежая." (описание рыбы)
 ## Методы
 
 ### 1. Sentence-based
+
 ```python
 import nltk
 from nltk.tokenize import sent_tokenize
@@ -47,6 +49,7 @@ for sent in sentences:
 ```
 
 ### 2. Embedding-based
+
 ```python
 from sentence_transformers import SentenceTransformer
 import numpy as np
@@ -73,7 +76,7 @@ for i in range(1, len(sentences)):
 
 ## Преимущества
 
-```
+```text
 ✓ Лучше сохраняет смысл
 ✓ Лучше для semantic search
 ✓ Меньше потерь информации
@@ -82,7 +85,7 @@ for i in range(1, len(sentences)):
 
 ## Недостатки
 
-```
+```text
 ✗ Медленнее fixed-size
 ✗ Требует NLP обработки
 ✗ Сложнее реализовать
@@ -91,7 +94,7 @@ for i in range(1, len(sentences)):
 
 ## Инструменты
 
-```
+```text
 LlamaIndex
 - Встроенная поддержка
 - Различные стратегии
@@ -105,4 +108,5 @@ LLAMA2 chunking
 ```
 
 ## Ресурсы
+
 [LlamaIndex Chunking](https://docs.llamaindex.ai)

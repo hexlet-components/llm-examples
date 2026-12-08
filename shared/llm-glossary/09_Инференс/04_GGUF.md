@@ -1,11 +1,12 @@
 # GGUF (Формат модели)
 
 ## Определение
+
 GGUF — это формат файла для хранения и распределения моделей, оптимизированный для эффективности и совместимости.
 
 ## История
 
-```
+```text
 GGML (2023)
 ↓
 GGUF (2023)
@@ -17,7 +18,7 @@ GGUF (2023)
 
 ## Особенности GGUF
 
-```
+```text
 ✓ Квантизация встроена
   Модели часто в int4, int8 формате
 
@@ -37,6 +38,7 @@ GGUF (2023)
 ## Использование GGUF
 
 ### С Ollama
+
 ```bash
 # Ollama использует GGUF формат
 ollama pull llama2
@@ -46,6 +48,7 @@ ls ~/.ollama/models/
 ```
 
 ### С llama.cpp
+
 ```bash
 # Загрузка и использование GGUF
 ./main -m model.gguf -p "Hello"
@@ -57,6 +60,7 @@ ls ~/.ollama/models/
 ```
 
 ### С Python
+
 ```python
 from llama_cpp import Llama
 
@@ -70,7 +74,7 @@ output = llm("Привет,", max_tokens=50)
 
 ## Размеры моделей в GGUF
 
-```
+```text
 Llama 2 7B:
 - Float 32: 26GB
 - Q8_0: 7.4GB (количественно)
@@ -83,7 +87,7 @@ Llama 2 7B:
 
 ## Когда использовать
 
-```
+```text
 Используйте GGUF если:
 ✓ Локальный запуск модели
 ✓ Ограничены в памяти
@@ -97,4 +101,5 @@ Llama 2 7B:
 ```
 
 ## Ресурсы
+
 [llama.cpp GitHub](https://github.com/ggml-org/llama.cpp)

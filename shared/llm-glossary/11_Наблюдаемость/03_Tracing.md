@@ -1,11 +1,12 @@
 # Tracing (Трассировка)
 
 ## Определение
+
 Tracing — это логирование и отслеживание всех действий и запросов агента или LLM системы для отладки и анализа.
 
 ## Что трассируется
 
-```
+```text
 1. Запросы
    - Входные параметры
    - Модель использованная
@@ -30,6 +31,7 @@ Tracing — это логирование и отслеживание всех �
 ## Инструменты
 
 ### Langfuse
+
 ```python
 from langfuse import Langfuse
 
@@ -56,6 +58,7 @@ trace.end()
 ```
 
 ### OpenTelemetry
+
 ```python
 from opentelemetry import trace, metrics
 from opentelemetry.exporter.jaeger.thrift import JaegerExporter
@@ -76,7 +79,7 @@ with tracer.start_as_current_span("llm_operation") as span:
 
 ## Использование
 
-```
+```text
 Отладка:
 - Найти медленные операции
 - Выявить ошибки
@@ -95,7 +98,7 @@ with tracer.start_as_current_span("llm_operation") as span:
 
 ## Вывод данных
 
-```
+```text
 Dashboard:
 - Визуализация трассировки
 - Фильтрация по параметрам
@@ -108,4 +111,5 @@ Dashboard:
 ```
 
 ## Ресурсы
+
 [Langfuse Tracing](https://langfuse.com)

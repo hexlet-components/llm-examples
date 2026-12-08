@@ -7,7 +7,9 @@ node = "26"
 "npm:@commitlint/cli" = "latest"
 "npm:@commitlint/config-conventional" = "latest"
 pkl = "latest"
+rumdl = "latest"
 ruff = "latest"
+typos = "latest"
 uv = "latest"
 
 # Задачи проекта живут здесь, Makefile только проксирует make <задача> в mise run.

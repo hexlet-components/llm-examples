@@ -1,11 +1,12 @@
 # Semantic Kernel
 
 ## Определение
+
 Semantic Kernel — это SDK от Microsoft для разработки приложений на основе LLM, похож на LangChain но разработан Microsoft.
 
 ## Основные концепции
 
-```
+```text
 1. Kernel
    - Главный объект приложения
    - Управляет плагинами и функциями
@@ -29,7 +30,7 @@ Semantic Kernel — это SDK от Microsoft для разработки при
 
 ## Архитектура
 
-```
+```text
 Kernel
   ├── Plugins
   │   ├── WritingPlugin
@@ -72,7 +73,7 @@ Console.WriteLine(result);
 
 ## Семантические функции
 
-```
+```text
 Создать промпт (skprompt.txt):
 
 "Summarize the following text in {{$length}} sentences:
@@ -156,7 +157,7 @@ var result = await memory.SearchAsync(
 
 ## Сравнение с LangChain
 
-```
+```text
 LangChain (Python):
 - Открытый исходный код
 - Активное сообщество
@@ -172,7 +173,7 @@ Semantic Kernel (C#, Python):
 
 ## Преимущества
 
-```
+```text
 ✓ От Microsoft
 ✓ Хорошо работает с Azure OpenAI
 ✓ Интеграция с .NET экосистемой
@@ -185,4 +186,5 @@ Semantic Kernel (C#, Python):
 ```
 
 ## Ресурсы
+
 [Semantic Kernel GitHub](https://github.com/microsoft/semantic-kernel)

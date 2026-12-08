@@ -1,10 +1,12 @@
 # pgvector (векторный поиск в PostgreSQL)
 
 ## Определение
+
 pgvector — расширение для PostgreSQL, добавляющее тип `vector` и операторы векторного сходства. Позволяет хранить embeddings и искать по ним, не выводя данные из реляционной БД. Де-факто стандарт «векторного поиска в существующей SQL-базе».
 
 ## Типы данных
-```
+
+```text
 vector(dim)      float32, dim до 16 000        — основной тип
 halfvec(dim)     float16, dim до 65 535        — 2 байта, экономия памяти (SQ-аналог)
 bit(dim)         бинарный, Hamming distance    — для binary quantization
@@ -12,23 +14,28 @@ sparsevec        разреженный вектор            — для SPLAD
 ```
 
 ## Операторы сходства
-```
+
+```text
 <->     L2 / Euclidean distance
 <#>     negative inner product  (для нормализованных == -cosine)
 <=>     cosine distance
 ~>      Jaccard / Hamming (для bit)
 ```
+
 Меньше значение — ближе. Для cosine обычно хранят нормализованные векторы и используют `<=>` или `<#>`.
 
 ## Индексы
-```
+
+```text
 HNSW        графовый, де-факто стандарт, хорошо при произвольных запросах
 IVFFlat     кластерный, меньше памяти на индекс, требует обучения
 (без индекса — точный brute-force, нормально для <100k векторов)
 ```
+
 Индекс строится под конкретную метрику (`vector_cosine_ops`, `vector_ip_ops`, `vector_l2_ops`) — сменить метрику → перестроить индекс.
 
 ## Реализация
+
 ```sql
 CREATE EXTENSION IF NOT EXISTS vector;
 
@@ -60,7 +67,8 @@ cur.execute(
 ```
 
 ## Когда выбирать pgvector
-```
+
+```text
 + Уже работаете на PostgreSQL — не нужна новая инфраструктура
 + JOIN embeddings с реляционными данными + фильтры (metadata filtering)
 + Транзакционность, бэкапы, права доступа «из коробки»
@@ -84,6 +92,7 @@ cur.execute(
 | **Qdrant / Weaviate / Milvus / Pinecone** | специализированные векторные БД | максимально оптимизированы под vectors |
 
 ## Связанные термины
+
 - Vector Database — специализированные СУБД для векторов
 - ANN — HNSW/IVFFlat внутри pgvector
 - Similarity Metrics — операторы сходства
@@ -91,4 +100,5 @@ cur.execute(
 - Hybrid Search — pgvector + полнотекстовый (tsvector) внутри одного Postgres
 
 ## Ресурсы
+
 [pgvector (GitHub)](https://github.com/pgvector/pgvector)

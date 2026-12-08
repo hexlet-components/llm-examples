@@ -1,11 +1,12 @@
 # PII Detection (Выявление персональных данных)
 
 ## Определение
+
 PII Detection — это автоматическое выявление и классификация персональной информации (телефоны, адреса, имена, др.) в текстах.
 
 ## Типы PII
 
-```
+```text
 Идентификаторы:
 - Имена и фамилии
 - Номера паспортов
@@ -36,6 +37,7 @@ PII Detection — это автоматическое выявление и кл
 ## Инструменты
 
 ### Microsoft Presidio
+
 ```python
 from presidio_analyzer import AnalyzerEngine
 
@@ -51,6 +53,7 @@ for result in results:
 ```
 
 ### spaCy с PII recognition
+
 ```python
 import spacy
 
@@ -63,6 +66,7 @@ for ent in doc.ents:
 ```
 
 ### Regular Expressions
+
 ```python
 import re
 
@@ -75,7 +79,7 @@ print(emails)  # ['john@example.com']
 
 ## Применение
 
-```
+```text
 Защита данных:
 - Маскирование PII перед логированием
 - Редактирование перед сохранением
@@ -91,7 +95,7 @@ print(emails)  # ['john@example.com']
 
 ## Лучшие практики
 
-```
+```text
 ✓ Использовать несколько методов
 ✓ Регулярно сканировать данные
 ✓ Автоматизировать маскирование
@@ -100,4 +104,5 @@ print(emails)  # ['john@example.com']
 ```
 
 ## Ресурсы
+
 [Microsoft Presidio](https://microsoft.github.io/presidio/)

@@ -41,7 +41,7 @@ Yandex Cloud Function — возвращает структуру папок п�
 
 ## Примеры вызова
 
-```
+```text
 ?q=koeshiro/ssg-example/tree
 ?q=koeshiro/ssg-example/tree/dev
 ?q=anthropics/anthropic-sdk-python/tree

@@ -1,11 +1,12 @@
 # Layer Normalization (Нормализация слоёв)
 
 ## Определение
+
 Layer Normalization — это техника нормализации входов каждого слоя нейросети для стабилизации и ускорения обучения.
 
 ## Проблема
 
-```
+```text
 Внутреннее ковариантное смещение (Internal Covariate Shift):
 - Во время обучения распределение входов каждого слоя меняется
 - Слой должен адаптироваться к новым распределениям
@@ -19,7 +20,7 @@ Layer Normalization — это техника нормализации вход�
 
 ## Как работает Layer Norm
 
-```
+```text
 Для каждого примера независимо:
 
 1. Вычислить среднее и стандартное отклонение по признакам
@@ -76,7 +77,7 @@ layer_norm = nn.LayerNorm(d_model=512)
 
 ## Batch Norm vs Layer Norm
 
-```
+```text
 Batch Normalization:
 - Нормализует по батчу (между примерами)
 - Зависит от размера батча
@@ -94,7 +95,7 @@ Layer Normalization:
 
 ## Применение в Трансформере
 
-```
+```text
 Трансформер архитектура:
 Input
   ↓
@@ -115,7 +116,7 @@ Output
 
 ## Pre-Norm vs Post-Norm
 
-```
+```text
 Post-Norm (оригинальный Transformer):
 x → attention → + → layer_norm → feed_forward → + → layer_norm
 
@@ -129,4 +130,5 @@ Pre-Norm:
 ```
 
 ## Ресурсы
+
 [Layer Normalization](https://arxiv.org/abs/1607.06450)

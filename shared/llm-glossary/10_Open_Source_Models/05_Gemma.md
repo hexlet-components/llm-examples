@@ -1,11 +1,12 @@
 # Gemma (Модели Google)
 
 ## Определение
+
 Gemma — это семейство открытых языковых моделей от Google, основанные на той же технологии, что и Gemini.
 
 ## Модели Gemma
 
-```
+```text
 Gemma (2024)
 - Размер: 2B, 7B
 - Качество: Хорошее для размера
@@ -20,7 +21,7 @@ Gemma 2
 
 ## Характеристики Gemma
 
-```
+```text
 Gemma 2 9B
 - MMLU: 70% (как Llama 2 13B)
 - Context: 8K токенов
@@ -36,7 +37,7 @@ Gemma 2 27B
 
 ## Особенности
 
-```
+```text
 ✓ От Google
   Основана на Gemini технологии
 
@@ -65,4 +66,5 @@ model = AutoModelForCausalLM.from_pretrained("google/gemma-2-9b")
 ```
 
 ## Ресурсы
+
 [Google AI Gemma](https://ai.google.dev/gemma)

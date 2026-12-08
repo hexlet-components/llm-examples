@@ -1,11 +1,12 @@
 # Positional Embeddings (Позиционные эмбеддинги)
 
 ## Определение
+
 Positional Embeddings — это метод кодирования позиций токенов в последовательности для сохранения информации о порядке слов.
 
 ## Почему нужны?
 
-```
+```text
 Проблема:
 Трансформер использует Self-Attention
 Attention не знает порядок слов (полностью параллелен)
@@ -22,7 +23,8 @@ Attention видит те же token embeddings!
 ## Виды позиционных эмбеддингов
 
 ### Absolute Positional Embeddings
-```
+
+```text
 pos_emb = embedding_table[position]
 
 Пример:
@@ -34,7 +36,8 @@ Position 2: [0.7, 0.8, 0.9, ...]
 ```
 
 ### Rotary Position Embeddings (RoPE)
-```
+
+```text
 Метод, применяемый Query и Key
 Вращает embeddings на угол, зависящий от позиции
 
@@ -44,7 +47,8 @@ Position 2: [0.7, 0.8, 0.9, ...]
 ```
 
 ### Alibi (Attention with Linear Biases)
-```
+
+```text
 Добавляет смещение, зависящее от расстояния между позициями
 Не требует явных embeddings
 
@@ -83,7 +87,7 @@ $$PE_{(pos,2i+1)} = \cos\left(\frac{pos}{10000^{2i/d_{model}}}\right)$$
 
 ## Особенности
 
-```
+```text
 ✓ Позволяет модели понимать порядок
 ✓ Экономит параметры
 ✓ Переиспользуются для разных длин последовательностей
@@ -93,4 +97,5 @@ $$PE_{(pos,2i+1)} = \cos\left(\frac{pos}{10000^{2i/d_{model}}}\right)$$
 ```
 
 ## Ресурсы
+
 [Attention is All You Need](https://arxiv.org/abs/1706.03762)

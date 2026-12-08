@@ -30,7 +30,7 @@
 
 **Каркас репозитория** (`template/` или руками):
 
-```
+```text
 card-pipeline/
 ├── docker-compose.yml      # postgres + rabbitmq
 ├── schema.sql              # таблица jobs
@@ -185,7 +185,7 @@ curl -s -X POST localhost:8000/jobs -H 'Content-Type: application/json' \
 curl -s localhost:8000/jobs/a1b2c3...   # через пару минут: approved + карточка
 ```
 
-Очереди глазами: http://localhost:15672 (card/card) → Queues.
+Очереди глазами: <http://localhost:15672> (card/card) → Queues.
 
 **Демо «вот зачем durability»:** запустите job, дождитесь статуса `generating`, убейте воркер (`Ctrl+C`). Сообщение вернулось в очередь (проверьте UI), но статус в `jobs` завис в `generating` навсегда — воркер умер между UPDATE'ами, никто его не поднимет. Restart воркера переисполнит таску с нуля (extract заново — деньги за LLM ещё раз). На шаге 4 Temporal решит ровно эту проблему.
 
@@ -290,7 +290,7 @@ curl -s -X POST localhost:8000/workflows/card-abc123.../approve
 curl -s localhost:8000/workflows/card-abc123.../result
 ```
 
-Откройте UI http://localhost:8233 → workflow `card-...`: история показывает каждый activity, его длительность, retry-попытки, input/output. Это observability, которую в Celery пришлось бы строить самим.
+Откройте UI <http://localhost:8233> → workflow `card-...`: история показывает каждый activity, его длительность, retry-попытки, input/output. Это observability, которую в Celery пришлось бы строить самим.
 
 **Демо durability:** убейте temporal-воркер в момент `generating (attempt 1)`, подождите, запустите снова — workflow продолжится с прерванного места, extract не повторится. История в UI покажет, что шаг был выполнен «до» падения.
 

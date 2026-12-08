@@ -1,0 +1,13 @@
+[files]
+# Записи настоящего прогона модели: опечатка в них часть записанного запроса.
+extend-exclude = ["llm-api-rag/template/requests-responses/"]
+
+[default.extend-words]
+# Имена переменных: ba (before/after), thr (порог), nd (знаков после точки).
+ba = "ba"
+thr = "thr"
+nd = "nd"
+# numpy.arange
+arange = "arange"
+# Пример разбиения слова на токены: Hel + lo.
+hel = "hel"

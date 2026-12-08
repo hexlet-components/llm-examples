@@ -40,7 +40,7 @@ Yandex Cloud Function — возвращает метаданные GitHub-ре�
 
 ## Примеры вызова
 
-```
+```text
 ?q=koeshiro/ssg-example
 ?q=anthropics/anthropic-sdk-python
 ```

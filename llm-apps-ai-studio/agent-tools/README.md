@@ -11,6 +11,7 @@ Yandex Cloud Functions для работы с GitHub API — учебные ма
 | `github_tree` | Структура папок проекта | `owner/repo/tree[, /BRANCH]` |
 
 Каждый tool идёт парой:
+
 - `*.py` — реализация (Yandex Cloud Function).
 - `*.md` — LLM-описание (когда использовать, JSON Schema, примеры, коды ответов).
 
@@ -24,7 +25,7 @@ Yandex Cloud Functions для работы с GitHub API — учебные ма
 
 ## Быстрый старт
 
-1. Сгенерируй GitHub PAT: https://github.com/settings/tokens
+1. Сгенерируй GitHub PAT: <https://github.com/settings/tokens>
    - Для приватных репо: scope `repo`.
    - Для публичных: достаточно `public_repo` или даже без scope.
 2. Задеплой каждый tool отдельно (команды в соответствующем `.md`).
@@ -33,7 +34,7 @@ Yandex Cloud Functions для работы с GitHub API — учебные ма
 
 ## Типичный workflow агента
 
-```
+```text
 1. github_repo_info    — проверить что репо существует, понять default_branch
 2. github_tree         — понять организацию кода
 3. github_pull_requests— посмотреть активные PR

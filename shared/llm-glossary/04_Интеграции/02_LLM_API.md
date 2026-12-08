@@ -1,11 +1,12 @@
 # LLM API (API языковых моделей)
 
 ## Определение
+
 LLM API — это программный интерфейс для доступа к языковым моделям через HTTP запросы. Позволяет использовать модель в своих приложениях без локального развёртывания.
 
 ## Популярные LLM API
 
-```
+```text
 OpenAI API
 - Модели: GPT-4, GPT-3.5, Embeddings
 - Функции: Chat, Completion, Embeddings, Images
@@ -47,7 +48,7 @@ print(response.choices[0].message.content)
 
 ## Типы запросов
 
-```
+```text
 1. Chat Completion
    Input: Сообщение пользователя
    Output: Ответ модели
@@ -71,7 +72,7 @@ print(response.choices[0].message.content)
 
 ## Параметры запроса
 
-```
+```text
 - model: Какая модель использовать
 - messages: История сообщений
 - temperature: Творчество (0-2)
@@ -83,7 +84,7 @@ print(response.choices[0].message.content)
 
 ## Обработка ответа
 
-```
+```text
 {
     "id": "chatcmpl-...",
     "object": "chat.completion",
@@ -108,4 +109,5 @@ print(response.choices[0].message.content)
 ```
 
 ## Ресурсы
+
 [OpenAI Documentation](https://platform.openai.com/docs)

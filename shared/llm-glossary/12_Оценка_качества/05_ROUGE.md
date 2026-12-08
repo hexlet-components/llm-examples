@@ -1,11 +1,12 @@
 # ROUGE Score (Метрика суммаризации)
 
 ## Определение
+
 ROUGE (Recall-Oriented Understudy for Gisting Evaluation) — это метрика для оценки качества суммаризации и других задач сокращения текста.
 
 ## Основные метрики
 
-```
+```text
 ROUGE-N
 - Совпадение N-грамм
 - Похожа на BLEU, но использует recall
@@ -24,7 +25,7 @@ ROUGE-S
 
 ## Расчёт
 
-```
+```text
 Эталон суммаризация:
 "Кошки любят спать на солнышке"
 
@@ -61,7 +62,7 @@ print(f"ROUGE-L: {scores['rougeL']}")
 
 ## Интерпретация
 
-```
+```text
 F1 Score (комбинация precision и recall):
 < 30%: Плохо
 30-40%: Среднее
@@ -74,7 +75,7 @@ F1 Score (комбинация precision и recall):
 
 ## Использование
 
-```
+```text
 Хорошо для:
 - Суммаризация
 - Экстрактивные задачи
@@ -88,7 +89,7 @@ F1 Score (комбинация precision и recall):
 
 ## Сравнение с BLEU
 
-```
+```text
 BLEU:
 - Использует precision
 - Для перевода
@@ -101,4 +102,5 @@ ROUGE:
 ```
 
 ## Ресурсы
+
 [ROUGE Scorer](https://github.com/google-research/google-research/tree/master/rouge)

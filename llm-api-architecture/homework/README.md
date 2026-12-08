@@ -60,7 +60,7 @@ make infra                  # postgres + rabbitmq
 
 Проверка: `make worker` → `POST /jobs` → `GET /jobs/{id}` проходит
 `pending → extracting → generating → critiquing → approved`.
-Очереди видны на http://localhost:15672 (card/card).
+Очереди видны на <http://localhost:15672> (card/card).
 
 ## Часть 3. Петля регенерации
 

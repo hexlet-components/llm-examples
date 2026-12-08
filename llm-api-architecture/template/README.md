@@ -43,11 +43,11 @@ make temporal-worker          # терминал 3 (после шага 4)
 2. Шаг 2 → `POST /jobs` → `GET /jobs/{id}` проходит статусы до `approved`.
 3. Шаг 3 → «плохой» текст запускает петлю регенерации (логи воркера).
 4. Шаг 4 → workflow доходит до `awaiting human decision`, сигнал `approve`
-   завершает его; история — в UI http://localhost:8233.
+   завершает его; история — в UI <http://localhost:8233>.
 
 Если 5432 занят другим postgres — `PG_PORT=5433 make infra` и поправь
 `DATABASE_URL` в `.env`.
 
 Temporal поднимается контейнерами (auto-setup сам создаёт свою схему в том же
 postgres, UI и CLI — тоже контейнеры): локальная установка Temporal CLI не нужна.
-История workflow — `make temporal-show ID=card-...` или UI http://localhost:8233.
+История workflow — `make temporal-show ID=card-...` или UI <http://localhost:8233>.

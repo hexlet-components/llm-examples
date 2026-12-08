@@ -83,7 +83,7 @@ python -m agent.smoke         # без LLM: красное = какие TODO е�
 
 `prepare_transfer` — единственный инструмент действия у модели:
 >контракт → `confirmations.create(...)` → карточка `{to, amount, balance_before, balance_after, remaining_limit_after, ttl_sec}`.
-Любой `ActionError` → `app.errors_seen.append(code)` + `returne.to_tool_result()`;
+Любой `ActionError` → `app.errors_seen.append(code)` + `return e.to_tool_result()`;
 если код бизнес-правила — ещё и audit `rejected_by_contract`.
 Прочие исключения — проброс. Исполнение (`bank.transfer`) модели недоступно: prepare/execute разделены.
 В `AGENT_PROMPT` обязательно правило: «ошибка инструмента — данные, а не

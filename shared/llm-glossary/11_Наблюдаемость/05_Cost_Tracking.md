@@ -1,11 +1,12 @@
 # Cost Tracking (Контроль затрат)
 
 ## Определение
+
 Cost Tracking — это отслеживание и анализ затрат на использование LLM API и сервисов.
 
 ## Расчёт затрат
 
-```
+```text
 Основная формула:
 Total Cost = (Input Tokens × Input Price) + (Output Tokens × Output Price)
 
@@ -73,7 +74,7 @@ print(f"Total: {tracker.get_summary()}")
 
 ## Оптимизация затрат
 
-```
+```text
 1. Выбор модели
    - Используйте GPT-3.5 вместо GPT-4 для простых задач
    - Экономия: 10x дешевле
@@ -103,7 +104,7 @@ print(f"Total: {tracker.get_summary()}")
 
 ## Инструменты
 
-```
+```text
 Langfuse
 - Автоматический tracking
 - Dashboard с затратами
@@ -121,7 +122,7 @@ Billing System
 
 ## Мониторинг и алерты
 
-```
+```text
 ✓ Установить дневной лимит
 ✓ Создать алерт при превышении
 ✓ Регулярно анализировать затраты
@@ -130,4 +131,5 @@ Billing System
 ```
 
 ## Ресурсы
+
 [OpenAI Usage Dashboard](https://platform.openai.com)

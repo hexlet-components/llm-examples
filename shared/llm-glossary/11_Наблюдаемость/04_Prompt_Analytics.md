@@ -1,11 +1,12 @@
 # Prompt Analytics (Анализ промптов)
 
 ## Определение
+
 Prompt Analytics — это анализ эффективности промптов, отслеживание их использования и метрик качества.
 
 ## Что анализируется
 
-```
+```text
 Использование:
 - Сколько раз использован каждый промпт
 - Какие пользователи используют
@@ -30,6 +31,7 @@ Prompt Analytics — это анализ эффективности промпт
 ## Инструменты
 
 ### Langfuse
+
 ```python
 from langfuse import Langfuse
 
@@ -49,6 +51,7 @@ for request in requests:
 ```
 
 ### Custom Analytics
+
 ```python
 import json
 from datetime import datetime
@@ -82,7 +85,7 @@ def analyze_prompts():
 
 ## KPI
 
-```
+```text
 Качество:
 - Accuracy: % правильных ответов
 - Satisfaction: Оценка пользователей (1-5)
@@ -101,7 +104,7 @@ def analyze_prompts():
 
 ## Лучшие практики
 
-```
+```text
 ✓ Версионировать промпты
 ✓ Отслеживать метаданные
 ✓ Собирать user feedback
@@ -111,4 +114,5 @@ def analyze_prompts():
 ```
 
 ## Ресурсы
+
 [Langfuse Analytics](https://langfuse.com)

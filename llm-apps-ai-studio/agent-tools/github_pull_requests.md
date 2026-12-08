@@ -41,7 +41,7 @@ Yandex Cloud Function — список и детали pull request'ов GitHub-
 
 ## Примеры вызова
 
-```
+```text
 ?q=koeshiro/ssg-example/pulls
 ?q=anthropics/anthropic-sdk-python/pulls/42
 ```

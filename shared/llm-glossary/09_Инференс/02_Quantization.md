@@ -1,11 +1,12 @@
 # Quantization (Квантизация)
 
 ## Определение
+
 Quantization — это метод сжатия модели путём снижения точности чисел (например, с float32 на int8), что уменьшает размер модели и улучшает скорость инференса.
 
 ## Как это работает
 
-```
+```text
 Стандартное представление (float32):
 3.14159 -> 32 бита
 
@@ -17,7 +18,7 @@ Quantization — это метод сжатия модели путём сниж
 
 ## Типы квантизации
 
-```
+```text
 1. Post-Training Quantization (PTQ)
    - Квантизация уже обученной модели
    - Быстро
@@ -31,7 +32,7 @@ Quantization — это метод сжатия модели путём сниж
 
 ## Методы квантизации
 
-```
+```text
 Symmetric Quantization
 [float] -> scale -> [int] (пропорциональное)
 
@@ -44,7 +45,7 @@ Per-channel Quantization
 
 ## Практические примеры
 
-```
+```text
 Модель: Llama 3 70B
 Размер в fp32: 140 GB
 Размер в int8: 35 GB (4x меньше)
@@ -57,7 +58,7 @@ Per-channel Quantization
 
 ## Использование в инструментах
 
-```
+```text
 С Ollama:
 ollama run llama2:7b-q4  # Квантизированная версия
 
@@ -74,7 +75,7 @@ AutoGPTQForCausalLM.from_quantized("GPTQ-model")
 
 ## Когда использовать
 
-```
+```text
 Используйте квантизацию если:
 ✓ Ограничены в памяти
 ✓ Нужна скорость инференса
@@ -87,4 +88,5 @@ AutoGPTQForCausalLM.from_quantized("GPTQ-model")
 ```
 
 ## Ресурсы
+
 [HuggingFace Quantization](https://huggingface.co/docs)

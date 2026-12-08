@@ -1,11 +1,12 @@
 # AutoGen (Multi-Agent Framework)
 
 ## Определение
+
 AutoGen — это фреймворк от Microsoft для создания систем с несколькими LLM агентами, которые могут общаться и работать вместе.
 
 ## История
 
-```
+```text
 Разработан: Microsoft
 Назначение: Упростить создание multi-agent систем
 Отличие от Crew AI: Более гибкий, больше контроля
@@ -13,7 +14,7 @@ AutoGen — это фреймворк от Microsoft для создания с�
 
 ## Основные концепции
 
-```
+```text
 1. Agent
    - ConversableAgent: может вести диалог
    - AssistantAgent: помощник (использует LLM)
@@ -129,7 +130,7 @@ message = user_proxy.initiate_chat(
 
 ## Система сообщений
 
-```
+```text
 User: "Напиши код для обработки CSV"
   ↓
 Assistant: "Пишу..."
@@ -157,7 +158,7 @@ max_consecutive_auto_reply=3
 
 ## Vs Crew AI
 
-```
+```text
 AutoGen:
 - От Microsoft
 - Более гибкий
@@ -173,7 +174,7 @@ Crew AI:
 
 ## Лучшие практики
 
-```
+```text
 ✓ Четко определить роли агентов
 ✓ Использовать system prompts
 ✓ Регистрировать функции
@@ -183,4 +184,5 @@ Crew AI:
 ```
 
 ## Ресурсы
+
 [AutoGen GitHub](https://github.com/microsoft/autogen)

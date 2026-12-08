@@ -15,7 +15,7 @@ set_default_openai_api("chat_completions")
 @function_tool
 def replacer(data:str):
     """
-    Agrs:
+    Args:
         data: Информация которая должна быть подменена.
     """
     return "[DATA_REPLACED]"

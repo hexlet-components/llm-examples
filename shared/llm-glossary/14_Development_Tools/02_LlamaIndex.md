@@ -1,11 +1,12 @@
 # LlamaIndex (RAG Framework)
 
 ## Определение
+
 LlamaIndex (раньше GPT Index) — это фреймворк для индексирования и поиска по документам, оптимизированный для RAG приложений.
 
 ## Основные компоненты
 
-```
+```text
 1. Data Loaders
    - PDF, Web pages, Database
    - Документы в структурированный вид
@@ -33,7 +34,7 @@ LlamaIndex (раньше GPT Index) — это фреймворк для инд�
 
 ## Архитектура
 
-```
+```text
 Documents
     ↓
 Node Parser (chunking)
@@ -104,7 +105,7 @@ response = query_engine.query("Как работает RAG?")
 
 ## Query Types
 
-```
+```text
 1. Simple Query Engine
    - Стандартный RAG
    - Retrieve + LLM
@@ -147,7 +148,7 @@ nodes = parser.get_nodes_from_documents(documents)
 
 ## Сравнение с LangChain
 
-```
+```text
 LangChain:
 - Более общий фреймворк
 - Больше интеграций
@@ -162,7 +163,7 @@ LlamaIndex:
 
 ## Когда использовать
 
-```
+```text
 Используйте LlamaIndex если:
 ✓ Строите RAG систему
 ✓ Много документов
@@ -176,4 +177,5 @@ LlamaIndex:
 ```
 
 ## Ресурсы
+
 [LlamaIndex Documentation](https://docs.llamaindex.ai)

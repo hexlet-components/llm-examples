@@ -1,11 +1,12 @@
 # Multi-Head Attention (Многоголовое внимание)
 
 ## Определение
+
 Multi-Head Attention — это механизм внимания, который применяется несколько раз параллельно с разными проекциями, позволяя модели обращать внимание на разные аспекты.
 
 ## Как это работает
 
-```
+```text
 Single-Head Attention:
 Query (Q) @ Key (K)^T → Weights → Value (V)
 Выход: [особенности]
@@ -22,7 +23,7 @@ Head N: QN @ KN^T → WeightsN → VN → [особенности_N]
 
 ## Преимущества
 
-```
+```text
 ✓ Разные heads могут учитывать разные отношения
   Head 1: Синтаксические отношения
   Head 2: Семантические отношения
@@ -37,7 +38,7 @@ Head N: QN @ KN^T → WeightsN → VN → [особенности_N]
 
 ## Формула
 
-```
+```text
 MultiHead(Q, K, V) = Concat(head_1, ..., head_h) W^O
 
 где:
@@ -93,7 +94,7 @@ class MultiHeadAttention(nn.Module):
 
 ## Количество heads
 
-```
+```text
 Популярные выборы:
 - GPT-2: 12 heads
 - BERT: 12 heads
@@ -108,7 +109,7 @@ d_k = d_model / num_heads
 
 ## Анализ heads
 
-```
+```text
 Каждый head может учитывать разные типы отношений:
 
 HEAD 1: Правила согласования
@@ -125,4 +126,5 @@ HEAD 4: Дальние зависимости
 ```
 
 ## Ресурсы
+
 [Attention is All You Need](https://arxiv.org/abs/1706.03762)

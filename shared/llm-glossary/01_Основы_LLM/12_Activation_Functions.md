@@ -1,12 +1,14 @@
 # Activation Functions (Функции активации)
 
 ## Определение
+
 Activation Functions — это функции, применяемые к выходам нейронов для введения нелинейности в модель.
 
 ## Популярные функции активации
 
 ### ReLU (Rectified Linear Unit)
-```
+
+```text
 Формула: f(x) = max(0, x)
 
 Графически:
@@ -28,7 +30,8 @@ f(3) = 3
 ```
 
 ### GELU (Gaussian Error Linear Unit)
-```
+
+```text
 Используется в BERT, GPT и других моделях
 
 Формула (приближённая):
@@ -41,7 +44,8 @@ f(x) = 0.5 * x * (1 + tanh(sqrt(2/π) * (x + 0.044715 * x³)))
 ```
 
 ### SwiGLU
-```
+
+```text
 Используется в более новых моделях (Llama, PaLM)
 
 Формула:
@@ -56,7 +60,8 @@ SwiGLU(x, W, V, W2) = (Swish(xW) ⊗ xV)W2
 ```
 
 ### Sigmoid
-```
+
+```text
 Формула: f(x) = 1 / (1 + e^(-x))
 
 Характеристики:
@@ -66,7 +71,8 @@ SwiGLU(x, W, V, W2) = (Swish(xW) ⊗ xV)W2
 ```
 
 ### Tanh
-```
+
+```text
 Формула: f(x) = (e^x - e^(-x)) / (e^x + e^(-x))
 
 Характеристики:
@@ -99,7 +105,7 @@ class SwiGLU(torch.nn.Module):
 
 ## Выбор функции активации
 
-```
+```text
 Современная практика:
 - Feed-Forward layers: SwiGLU или GELU
 - Hidden layers: ReLU (устаревает)
@@ -112,4 +118,5 @@ class SwiGLU(torch.nn.Module):
 ```
 
 ## Ресурсы
+
 [Gaussian Error Linear Units (GELUs)](https://arxiv.org/abs/1606.08415)
