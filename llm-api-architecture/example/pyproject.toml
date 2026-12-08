@@ -2,7 +2,7 @@
 name = "api-architecture-example"
 version = "0.1.0"
 description = "Пайплайн карточки товара, готовое приложение"
-requires-python = ">=3.14"
+requires-python = ">=3.15"
 dependencies = [
     "openai-agents>=0.2,<1",
     "openai>=1.50",

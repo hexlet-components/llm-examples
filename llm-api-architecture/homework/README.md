@@ -19,7 +19,7 @@ guided (Temporal) + одна опциональная. Части собираю
 
 ## Подготовка
 
-1. Python 3.14, LM Studio на `:1234`, модель загружена (`curl http://localhost:1234/v1/models`).
+1. Python 3.15, LM Studio на `:1234`, модель загружена (`curl http://localhost:1234/v1/models`).
 2. Docker — через него поднимаются postgres, rabbitmq и temporal (сервер, UI и
    CLI для части 4); ничего системного ставить не нужно.
 3. Окружение:

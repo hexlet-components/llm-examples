@@ -17,7 +17,7 @@
 
 ## Запуск
 
-1. **Python 3.14:** `uv python find 3.14`.
+1. **Python 3.15:** `uv python find 3.15`.
 2. **LM Studio:** скачать модель (рекомендация — `gemma-4-e4b-it`, GGUF Q4_K_M), вкладка **Developer → Start Server**, порт `:1234`.
 3. **Проверить сервер:**
    ```bash

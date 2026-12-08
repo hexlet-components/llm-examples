@@ -2,7 +2,7 @@
 name = "fine-tuning-template"
 version = "0.1.0"
 description = "Петля дообучения, заготовка"
-requires-python = ">=3.14"
+requires-python = ">=3.15"
 dependencies = []
 
 [dependency-groups]

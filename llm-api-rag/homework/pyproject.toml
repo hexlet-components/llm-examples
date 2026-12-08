@@ -2,7 +2,7 @@
 name = "api-rag-homework"
 version = "0.1.0"
 description = "Агент для карточки товара, домашнее задание"
-requires-python = ">=3.14"
+requires-python = ">=3.15"
 dependencies = [
     "openai-agents",
     "pydantic>=2.0",

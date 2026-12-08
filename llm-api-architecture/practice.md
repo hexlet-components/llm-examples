@@ -2,7 +2,7 @@
 
 **Цель:** превратить одиночный скрипт с агентом в приложение с архитектурой. Один и тот же пайплайн — три агента (extractor → generator → critic с петлёй регенерации) — мы проведём через три runtime: синхронный эндпоинт, фоновая обработка через RabbitMQ + Celery и durable workflow на Temporal. Код пайплайна при этом не меняется — это и есть главный урок занятия.
 
-**Стек практики:** Python 3.14 · OpenAI Agents SDK · FastAPI · PostgreSQL · RabbitMQ + Celery · Temporal (`temporalio`) · LM Studio на `:1234`.
+**Стек практики:** Python 3.15 · OpenAI Agents SDK · FastAPI · PostgreSQL · RabbitMQ + Celery · Temporal (`temporalio`) · LM Studio на `:1234`.
 
 **Что вынесем на демо:** (1) слои вместо «всё в роутере», (2) retry на уровне LLM-клиента, (3) задача → очередь → воркер → таблица `jobs`, (4) два агента в двух очередях общаются через сообщения, (5) workflow, который «спит» до сигнала человека сутками и не теряет прогресс при падении.
 
@@ -12,7 +12,7 @@
 
 ## 0. Что нужно заранее
 
-- Python 3.14, LM Studio запущен на `:1234`, модель загружена (`curl http://localhost:1234/v1/models` → `id`).
+- Python 3.15, LM Studio запущен на `:1234`, модель загружена (`curl http://localhost:1234/v1/models` → `id`).
 - Docker (postgres + rabbitmq поднимем compose-файлом).
 - Temporal поднимается тем же compose-файлом (профиль `temporal`: сервер на `:7233`, UI на `:8233`, CLI в контейнере `temporal-admin-tools`) — локальная установка не нужна.
 

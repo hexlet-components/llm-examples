@@ -2,7 +2,7 @@
 name = "local-inference-homework"
 version = "0.1.0"
 description = "Расчёт нагрузки на локальный сервер модели"
-requires-python = ">=3.14"
+requires-python = ">=3.15"
 dependencies = [
     "openai>=1.40",
     "psutil>=5.9",

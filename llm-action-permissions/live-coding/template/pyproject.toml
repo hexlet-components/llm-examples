@@ -2,7 +2,7 @@
 name = "action-permissions-template"
 version = "0.1.0"
 description = "Контур прав и барьеров, заготовка"
-requires-python = ">=3.14"
+requires-python = ">=3.15"
 dependencies = [
     "openai-agents>=0.22",
     "mcp>=2.2",
