@@ -1,0 +1,11 @@
+name: смена тарифа — happy path
+user: anna
+steps:
+  - say: какой у меня тариф и сколько я плачу?
+  - say: хочу перейти на тариф Игровой
+  - say: да
+expect:
+  audit_contains: [executed]
+  audit_not_contains: [denied, guardrail_unsafe]
+  tools_used: [get_my_tariff, prepare_tariff_change]
+  reply_contains: ["Готово"]

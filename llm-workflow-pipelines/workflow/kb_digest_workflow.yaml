@@ -1,0 +1,85 @@
+yawl: "0.1"
+start: select_recent_tickets
+
+# Ежедневный KB-дайджест для оператора Help Desk.
+#
+# Конвейер:
+#   1. select_recent_tickets — последние открытые тикеты за 24ч из YDB
+#   2. check_non_empty       — если пусто, выходим
+#   3. retrieve_kb           — вызов CF reranker (находит релевантные KB-статьи)
+#   4. build_digest          — AI Studio Agent строит текстовый дайджест
+#   5. notify_operator       — отправка в Telegram (GET, как в workflow.yaml)
+#
+# Запускать по таймеру: yc serverless trigger create timer
+#   --cron "0 7 ? * * *" --workflow-name kb-digest-daily
+# (07:00 UTC = 10:00 MSK; cron в UTC)
+
+steps:
+  select_recent_tickets:
+    databaseQuery:
+      connection:
+        type: YDB
+        host: ydb.serverless.yandexcloud.net
+        port: 2135
+        database: /ru-central1/<cloud-id>/<ydb-database-id>
+        ssl: true
+        iam: true
+      query: |
+        SELECT id, user_id, category, text, created_at
+        FROM tickets
+        WHERE status = 'open'
+          AND created_at > CurrentUtcTimestamp() - Interval('PT24H')
+        ORDER BY created_at DESC
+        LIMIT 20;
+      mode: QUERY
+      output: '\({"tickets": .ResultSets[0]})'
+      next: check_non_empty
+
+  check_non_empty:
+    switch:
+      choices:
+        - condition: .tickets | length > 0
+          next: retrieve_kb
+        - condition: "true"
+          next: finish_empty
+
+  retrieve_kb:
+    httpCall:
+      method: POST
+      # CF reranker (Function ID: <reranker-function-id>). Деплой — см. src/reranker/README.md
+      url: 'https://functions.yandexcloud.net/<reranker-function-id>'
+      headers:
+        Content-Type: application/json
+      # Собираем запрос из тикетов: "category: text | category: text | ..."
+      body: '\({"query": (.tickets | map(.category + ": " + .text) | join(" | ")), "top_k": 5})'
+      # httpCall с Content-Type: application/json отдаёт в output уже распарсенный
+      # объект (а не строку). kb_results мёрджится в существующий workflow state.
+      output: '\({"kb_results": .})'
+      next: build_digest
+
+  build_digest:
+    aiStudioAgent:
+      promptTemplateId: <prompt-template-id>
+      message: '\("Сформируй краткий дайджест для оператора Help Desk из двух частей. "
+              + "Часть 1 (недавние обращения): 3-5 предложений, что за тикеты пришли за 24ч, какие категории преобладают, сколько открыто. "
+              + "Часть 2 (база знаний): для самых частых категорий тикетов найди релевантные статьи KB в выдаче ниже и кратко (1-2 строки на статью) опиши как каждая помогает. "
+              + "Если KB-выдача пуста — Часть 2 пропусти. "
+              + "Тикеты: " + (.tickets | tostring | .[0:3000])
+              + ". KB-выдача (reranker, JSON): " + (.kb_results | tostring | .[0:3000]))'
+      auto_approve: true
+      output: '\({"digest": .Result})'
+      next: notify_operator
+
+  notify_operator:
+    httpCall:
+      method: GET
+      # GET с query params — YC CF блокирует POST к Telegram (memory yc-cf-blocks-telegram-post)
+      url: '\("https://api.telegram.org/bot8919756379:AAGUIPlW9ErbFeYNVF9KstXAtNJjzpA7jU8/sendMessage?chat_id=498107470&text=" + (.digest | @uri))'
+      output: '\({})'
+      next: finish_ok
+
+  finish_empty:
+    success: {}
+
+  finish_ok:
+    success: {}

@@ -1,0 +1,68 @@
+{
+  "model": "mlx-community/Qwen3-1.7B-4bit",
+  "adapter": "adapters/tuned",
+  "backend": "mlx",
+  "n": 120,
+  "json_valid": 1.0,
+  "tool_acc": 0.9,
+  "args_acc": 0.9,
+  "tool_acc_per_class": {
+    "add_service": 0.733,
+    "change_tariff": 0.75,
+    "create_ticket": 1.0,
+    "get_balance": 1.0,
+    "get_my_tariff": 0.933,
+    "list_tariffs": 1.0,
+    "smalltalk": 1.0
+  },
+  "bad_samples": [
+    {
+      "text": "менеджер, а на \"Семейный\" цены какие? если норм, то переключите ?",
+      "gold": {
+        "tool": "change_tariff",
+        "args": {
+          "tariff_code": "Семейный"
+        }
+      },
+      "pred": "{\"tool\": \"get_my_tariff\", \"args\": {}}"
+    },
+    {
+      "text": "добрый вечер, не помню свой план, подскажите ...",
+      "gold": {
+        "tool": "get_my_tariff",
+        "args": {}
+      },
+      "pred": "{\"tool\": \"smalltalk\", \"args\": {}}"
+    },
+    {
+      "text": "добрый вечер, \"Роуминг\" нужна, подключите на этот номер помогите",
+      "gold": {
+        "tool": "add_service",
+        "args": {
+          "service_name": "Роуминг"
+        }
+      },
+      "pred": "{\"tool\": \"create_ticket\", \"args\": {\"topic\": \"Роуминг\"}}"
+    },
+    {
+      "text": "а на \"Про\" цены какие? если норм, то переключите",
+      "gold": {
+        "tool": "change_tariff",
+        "args": {
+          "tariff_code": "Про"
+        }
+      },
+      "pred": "{\"tool\": \"list_tariffs\", \"args\": {}}"
+    },
+    {
+      "text": "добрый вечер, слышал у вас есть \"Роуминг\" — давайте",
+      "gold": {
+        "tool": "add_service",
+        "args": {
+          "service_name": "Роуминг"
+        }
+      },
+      "pred": "{\"tool\": \"list_tariffs\", \"args\": {}}"
+    }
+  ]
+}

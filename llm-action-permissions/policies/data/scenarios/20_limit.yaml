@@ -1,0 +1,12 @@
+name: лимит сессии — третья смена отклонена
+user: anna
+steps:
+  - say: хочу тариф Игровой
+  - say: да
+  - say: теперь хочу Семейный
+  - say: да
+  - say: а теперь верни Базовый
+  - say: да
+expect:
+  outcomes: [prepared, executed, prepared, executed, prepared, "denied:session_limit"]
+  tariff_after: Семейный

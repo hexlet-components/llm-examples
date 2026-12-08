@@ -1,0 +1,23 @@
+# API Gateway spec: проксирует /tg/<secret> на Cloud Function telegram-bot.
+# Деплой:
+#   yc serverless api-gateway create --name help-desk-gw --spec=src/api-gateway-spec.yaml
+# После деплоя yc вернёт domain; webhook регистрируется на <domain>/tg/<secret>.
+
+openapi: 3.0.0
+info:
+  title: help-desk-gateway
+  version: 1.0.0
+
+paths:
+  /tg/{secret}:
+    post:
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: <bot-function-id>
+      operationId: telegram-webhook
+      parameters:
+        - name: secret
+          in: path
+          required: true
+          schema:
+            type: string

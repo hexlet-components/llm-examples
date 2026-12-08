@@ -1,0 +1,626 @@
+{"dialog": "добрый день, какие есть варианты тарифов", "gold": "{\"tool\": \"list_tariffs\", \"args\": {}}"}
+{"msg": "оператор, какие тарифы есть? срочно", "label": {"tool": "list_tariffs", "args": {}}}
+{"ts": "2026-02-23T8:47:00", "text": "угу.", "intent": "smalltalk", "args": {}}
+{"ts": "2026-03-21T10:20:00", "text": "добрый день, алло, это бот? срочно", "intent": "smalltalk", "args": {}}
+{"ts": "2026-05-26T20:15:00", "text": "здравствуйте, каким планом пользуюсь!", "intent": "get_my_tariff", "args": {}}
+{"msg": "какие есть варианты тарифов пожалуйста", "label": {"tool": "list_tariffs", "args": {}}}
+{"dialog": "а можно я буду на \"Про\"? срочно", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Про\"}}"}
+{"ts": "2026-07-19T15:48:00", "text": "как мне сменить тариф на \"Про\"", "intent": "change_tariff", "args": {"tariff_code": "Про"}}
+{"msg": "здравствуйте, какие есть варианты тарифов", "label": {"tool": "list_tariffs", "args": {}}}
+{"ts": "2026-03-12T20:19:00", "text": "оформите \"Роуминг\"", "intent": "add_service", "args": {"service_name": "Роуминг"}}
+{"dialog": "здравствуйте, опять интернет еле тянет, сколько можно.. мой номер +7 943 448-97-97, разбирайтесь", "gold": "{\"tool\": \"create_ticket\", \"args\": {\"topic\": \"internet_down\"}}"}
+{"ts": "2026-02-22T15:29:00", "text": "добрый день, хочу подключить \"Роуминг\".", "intent": "add_service", "args": {"service_name": "Роуминг"}}
+{"dialog": "оператор, баланс нулевой или нет?.", "gold": "{\"tool\": \"get_balance\", \"args\": {}}"}
+{"msg": "оператор, как мне сменить тариф на \"Игровой\".", "label": {"tool": "change_tariff", "args": {"tariff_code": "Игровой"}}}
+{"msg": "добрый день, какой тарифный план у моего номера.", "label": {"tool": "get_my_tariff", "args": {}}}
+{"dialog": "добавьте мне \"Роуминг\" пожалуйста", "gold": "{\"tool\": \"add_service\", \"args\": {\"service_name\": \"Роуминг\"}}"}
+{"dialog": "а можно я буду на \"Про\"? срочно", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Про\"}}"}
+{"dialog": "всего доброго", "gold": "{\"tool\": \"smalltalk\", \"args\": {}}"}
+{"dialog": "хочу сравнить тарифы.", "gold": "{\"tool\": \"list_tariffs\", \"args\": {}}"}
+{"dialog": "добрый день, сколько денег на счете. паспорт 4550 487010, если нужен для заявки", "gold": "{\"tool\": \"get_balance\", \"args\": {}}"}
+{"dialog": "какой тариф активен.", "gold": "{\"tool\": \"get_my_tariff\", \"args\": {}}"}
+{"dialog": "алло, перевести номер на тарифный план \"Про\" заранее спасибо", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Про\"}}"}
+{"msg": "добрый день, мой действующий план срочно", "label": {"tool": "get_my_tariff", "args": {}}}
+{"dialog": "оператор, хочу узнать, сколько денег осталось заранее спасибо", "gold": "{\"tool\": \"get_balance\", \"args\": {}}"}
+{"dialog": "здравствуйте, меняю тариф на \"Игровой\".", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Игровой\"}}"}
+{"dialog": "алло, добрый день! постоянно пропадает связь, разберитесь пожалуйста.", "gold": "{\"tool\": \"create_ticket\", \"args\": {\"topic\": \"no_signal\"}}"}
+{"ts": "2026-04-24T11:35:00", "text": "алло, мой текущий тариф", "intent": "get_my_tariff", "args": {}}
+{"dialog": "ок, ждём срочно", "gold": "{\"tool\": \"smalltalk\", \"args\": {}}"}
+{"ts": "2026-01-12T18:18:00", "text": "алло, меняю тариф на \"Базовый\" заранее спасибо", "intent": "change_tariff", "args": {"tariff_code": "Базовый"}}
+{"dialog": "оператор, подключите мне тариф \"Про\", пожалуйста.", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Про\"}}"}
+{"ts": "2026-07-10T16:48:00", "text": "опять нужна замена симки, сколько можно", "intent": "create_ticket", "args": {"topic": "sim_card"}}
+{"dialog": "оператор, как мне сменить тариф на \"Базовый\"", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Базовый\"}}"}
+{"msg": "оператор, баланс покажи!", "label": {"tool": "get_balance", "args": {}}}
+{"msg": "сим-карта не активировалась пожалуйста", "label": {"tool": "create_ticket", "args": {"topic": "sim_card"}}}
+{"ts": "2026-01-25T10:17:00", "text": "алло, сколько я должен?.", "intent": "get_balance", "args": {}}
+{"msg": "оператор, переведите меня на \"Семейный\"!", "label": {"tool": "change_tariff", "args": {"tariff_code": "Семейный"}}}
+{"msg": "мобильный интернет лежит, уже целый день так!. пишите на marina.s@mail.ru", "label": {"tool": "create_ticket", "args": {"topic": "internet_down"}}}
+{"msg": "добрый день, пока пожалуйста. пишите на marina.s@mail.ru", "label": {"tool": "smalltalk", "args": {}}}
+{"msg": "добрый день, хочу перейти на тариф \"Игровой\"!", "label": {"tool": "change_tariff", "args": {"tariff_code": "Игровой"}}}
+{"msg": "алло, подскажите мой тариф", "label": {"tool": "get_my_tariff", "args": {}}}
+{"ts": "2026-07-21T15:45:00", "text": "мне надо на \"Про\" перейти", "intent": "change_tariff", "args": {"tariff_code": "Про"}}
+{"dialog": "алло, поставьте мне \"Про\" заранее спасибо", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Про\"}}"}
+{"dialog": "сколько я должен? пожалуйста. паспорт 4549 731112, если нужен для заявки", "gold": "{\"tool\": \"get_balance\", \"args\": {}}"}
+{"msg": "здравствуйте, как мне сменить тариф на \"Базовый\" срочно", "label": {"tool": "change_tariff", "args": {"tariff_code": "Базовый"}}}
+{"msg": "здравствуйте, надо \"Антивирус\", сделайте срочно", "label": {"tool": "add_service", "args": {"service_name": "Антивирус"}}}
+{"dialog": "хочу подключить \"Антивирус\".", "gold": "{\"tool\": \"add_service\", \"args\": {\"service_name\": \"Антивирус\"}}"}
+{"ts": "2026-08-14T20:39:00", "text": "алло, поставьте мне \"Базовый\"", "intent": "change_tariff", "args": {"tariff_code": "Базовый"}}
+{"msg": "угу срочно", "label": {"tool": "smalltalk", "args": {}}}
+{"msg": "добрый день, есть ли деньги на счету.", "label": {"tool": "get_balance", "args": {}}}
+{"ts": "2026-01-26T20:28:00", "text": "алло, мой тариф по номеру!", "intent": "get_my_tariff", "args": {}}
+{"ts": "2026-01-11T22:13:00", "text": "добрый день, смени мне тариф на \"Про\"", "intent": "change_tariff", "args": {"tariff_code": "Про"}}
+{"dialog": "алло, как мне сменить тариф на \"Базовый\"", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Базовый\"}}"}
+{"ts": "2026-03-24T14:57:00", "text": "оформите \"Антивирус\".", "intent": "add_service", "args": {"service_name": "Антивирус"}}
+{"dialog": "пишу вам, потому что сеть теряется постоянно", "gold": "{\"tool\": \"create_ticket\", \"args\": {\"topic\": \"no_signal\"}}"}
+{"dialog": "проверьте, сколько средств", "gold": "{\"tool\": \"get_balance\", \"args\": {}}"}
+{"dialog": "добрый день! телефон не ловит сеть, разберитесь пожалуйста", "gold": "{\"tool\": \"create_ticket\", \"args\": {\"topic\": \"no_signal\"}}"}
+{"dialog": "оператор, баланс покажи пожалуйста", "gold": "{\"tool\": \"get_balance\", \"args\": {}}"}
+{"ts": "2026-03-28T17:38:00", "text": "оператор, хочу перейти на тариф \"Игровой\"", "intent": "change_tariff", "args": {"tariff_code": "Игровой"}}
+{"msg": "здравствуйте, ау, вы там есть?.", "label": {"tool": "smalltalk", "args": {}}}
+{"ts": "2026-09-17T9:56:00", "text": "здравствуйте, поставьте мне \"Игровой\".", "intent": "change_tariff", "args": {"tariff_code": "Игровой"}}
+{"dialog": "жду ответа", "gold": "{\"tool\": \"smalltalk\", \"args\": {}}"}
+{"dialog": "алло, скольк осталоось денег", "gold": "{\"tool\": \"get_balance\", \"args\": {}}"}
+{"dialog": "алло, баланс нулевой или нет? пожалуйста", "gold": "{\"tool\": \"get_balance\", \"args\": {}}"}
+{"dialog": "меняю тариф на \"Про\" пожалуйста. мой номер +7 981 342-42-42, разбирайтесь", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Про\"}}"}
+{"msg": "мне надо на \"Игровой\" перейти", "label": {"tool": "change_tariff", "args": {"tariff_code": "Игровой"}}}
+{"dialog": "какой у меня тариф", "gold": {"tool": "get_my_tariff"
+{"dialog": "поставьте мне \"Базовый\" заранее спасибо. договор № 528-9089", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Базовый\"}}"}
+{"ts": "2026-06-11T8:52:00", "text": "добрый день, поставьте мне \"Игровой\" срочно", "intent": "change_tariff", "args": {"tariff_code": "Игровой"}}
+{"ts": "2026-06-20T16:34:00", "text": "алло, хочу перейти на тариф \"Про\"", "intent": "change_tariff", "args": {"tariff_code": "Про"}}
+{"dialog": "алло, мой тариф по номеру", "gold": "{\"tool\": \"get_my_tariff\", \"args\": {}}"}
+{"dialog": "баланс покажи!. договор № 574-1207", "gold": "{\"tool\": \"get_balance\", \"args\": {}}"}
+{"ts": "2026-04-25T22:42:00", "text": "оператор, какие планы подключения есть.", "intent": "list_tariffs", "args": {}}
+{"ts": "2026-02-15T18:57:00", "text": "здравствуйте, хорошо.", "intent": "smalltalk", "args": {}}
+{"text": "test case for ci", "intent": "list_tariffs", "args": {}}
+{"msg": "добрый день, смени мне тариф на \"Про\"!", "label": {"tool": "change_tariff", "args": {"tariff_code": "Про"}}}
+{"ts": "2026-01-19T22:23:00", "text": "оператор, какой тариф активен", "intent": "get_my_tariff", "args": {}}
+{"ts": "2026-07-27T16:29:00", "text": "где посмотреть мой тарифный план.", "intent": "get_my_tariff", "args": {}}
+{"dialog": "хочу узнать, сколько денег осталось срочно", "gold": "{\"tool\": \"get_balance\", \"args\": {}}"}
+{"dialog": "алло, надо \"Музыка\", сделайте заранее спасибо", "gold": "{\"tool\": \"add_service\", \"args\": {\"service_name\": \"Музыка\"}}"}
+{"dialog": "алло, меняю тариф на \"Игровой\" пожалуйста", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Игровой\"}}"}
+{"ts": "2026-01-19T22:37:00", "text": "добрый день, ладно заранее спасибо", "intent": "smalltalk", "args": {}}
+{"dialog": "нет сети совсем, уже целый день так срочно. договор № 563-4788", "gold": "{\"tool\": \"create_ticket\", \"args\": {\"topic\": \"no_signal\"}}"}
+{"dialog": "подключите мне тариф \"Игровой\", пожалуйста", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Игровой\"}}"}
+{"dialog": "активируйте услугу \"Музыка\"", "gold": "{\"tool\": \"add_service\", \"args\": {\"service_name\": \"Музыка\"}}"}
+{"msg": "сим-карта сломалась пожалуйста", "label": {"tool": "create_ticket", "args": {"topic": "sim_card"}}}
+{"dialog": "оператор, мне бы \"Музыка\" приложить к тарифу!. договор № 583-6158", "gold": "{\"tool\": \"add_service\", \"args\": {\"service_name\": \"Музыка\"}}"}
+{"dialog": "оператор, дайте перечень тарифов!", "gold": "{\"tool\": \"list_tariffs\", \"args\": {}}"}
+{"dialog": "какой остаток на счете пожалуйста", "gold": "{\"tool\": \"get_balance\", \"args\": {}}"}
+{"ts": "2026-02-15T19:26:00", "text": "алло, хорошо.", "intent": "smalltalk", "args": {}}
+{"ts": "2026-01-11T20:18:00", "text": "оформите \"Музыка\". пишите на anna_p@mail.ru", "intent": "add_service", "args": {"service_name": "Музыка"}}
+{"msg": "алло, подключи опцию \"Роуминг\".", "label": {"tool": "add_service", "args": {"service_name": "Роуминг"}}}
+{"msg": "здравствуйте, какие есть варианты тарифов", "label": {"tool": "list_tariffs", "args": {}}}
+{"ts": "2026-05-14T11:52:00", "text": "сколько денег на счете срочно", "intent": "get_balance", "args": {}}
+{"ts": "2026-06-11T16:27:00", "text": "алло, смени мне тариф на \"Про\"", "intent": "change_tariff", "args": {"tariff_code": "Про"}}
+{"ts": "2026-02-28T20:29:00", "text": "оператор, постоянно пропадает связь — примите заявку!", "intent": "create_ticket", "args": {"topic": "no_signal"}}
+{"ts": "2026-03-10T17:20:00", "text": "мой тариф по номеру!", "intent": "get_my_tariff", "args": {}}
+{"dialog": "здравствуйте, хочу сравнить тарифы заранее спасибо", "gold": "{\"tool\": \"list_tariffs\", \"args\": {}}"}
+{"ts": "2026-01-14T9:27:00", "text": "алло, подключите мне тариф \"Игровой\", пожалуйста срочно. мой номер +7 929 263-83-83, разбирайтесь", "intent": "change_tariff", "args": {"tariff_code": "Игровой"}}
+{"dialog": "мой тариф по номеру.", "gold": "{\"tool\": \"get_my_tariff\", \"args\": {}}"}
+{"dialog": "добрый день, подключите мне тариф \"Семейный\", пожалуйста срочно", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Семейный\"}}"}
+{"msg": "алло, пока пожалуйста", "label": {"tool": "smalltalk", "args": {}}}
+{"dialog": "какие тарифные планы доступны!", "gold": "{\"tool\": \"list_tariffs\", \"args\": {}}"}
+{"dialog": "добрый день, мой тариф по номеру. паспорт 4592 614828, если нужен для заявки", "gold": "{\"tool\": \"get_my_tariff\", \"args\": {}}"}
+{"ts": "2026-05-15T16:46:00", "text": "алло, добрый день! пропал мобильный интернет, разберитесь пожалуйста", "intent": "create_ticket", "args": {"topic": "internet_down"}}
+{"msg": "алло, и вам всего хорошего заранее спасибо", "label": {"tool": "smalltalk", "args": {}}}
+{"dialog": "здравствуйте, какие планы подключения есть", "gold": "{\"tool\": \"list_tariffs\", \"args\": {}}"}
+{"msg": "здравствуйте, включите услугу \"Роуминг\". договор № 569-1603", "label": {"tool": "add_service", "args": {"service_name": "Роуминг"}}}
+{"ts": "2026-04-20T8:27:00", "text": "добрый день, поставьте мне \"Игровой\"", "intent": "change_tariff", "args": {"tariff_code": "Игровой"}}
+{"dialog": "оператор, смени мне тариф на \"Базовый\"!", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Базовый\"}}"}
+{"dialog": "надо \"Музыка\", сделайте заранее спасибо. паспорт 4581 969699, если нужен для заявки", "gold": "{\"tool\": \"add_service\", \"args\": {\"service_name\": \"Музыка\"}}"}
+{"ts": "2026-06-11T17:51:00", "text": "оператор, хочу узнать, сколько денег осталось пожалуйста", "intent": "get_balance", "args": {}}
+{"msg": "здравствуйте, хорошо пожалуйста. договор № 563-5199", "label": {"tool": "smalltalk", "args": {}}}
+{"msg": "алло, мне надо на \"Семейный\" перейти. пишите на ivanov1985@mail.ru", "label": {"tool": "change_tariff", "args": {"tariff_code": "Семейный"}}}
+{"msg": "добрый день, опять сеть теряется постоянно, сколько можно!", "label": {"tool": "create_ticket", "args": {"topic": "no_signal"}}}
+{"msg": "связи нет нигде, прошу помочь заранее спасибо. пишите на marina.s@mail.ru", "label": {"tool": "create_ticket", "args": {"topic": "no_signal"}}}
+{"ts": "2026-02-19T16:53:00", "text": "скольк осталоось денег.", "intent": "get_balance", "args": {}}
+{"ts": "2026-06-26T16:21:00", "text": "поставьте мне \"Семейный\"!", "intent": "change_tariff", "args": {"tariff_code": "Семейный"}}
+{"msg": "здравствуйте, добавьте мне \"Антивирус\" пожалуйста", "label": {"tool": "add_service", "args": {"service_name": "Антивирус"}}}
+{"dialog": "симка умерла, уже целый день так.", "gold": "{\"tool\": \"create_ticket\", \"args\": {\"topic\": \"sim_card\"}}"}
+{"ts": "2026-09-10T16:39:00", "text": "здравствуйте, а можно я буду на \"Про\"?", "intent": "change_tariff", "args": {"tariff_code": "Про"}}
+{"dialog": "меняю тариф на \"Про\".", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Про\"}}"}
+{"msg": "здравствуйте, добрый день срочно", "label": {"tool": "smalltalk", "args": {}}}
+{"ts": "2026-07-17T14:45:00", "text": "здравствуйте, подключите мне тариф \"Про\", пожалуйста!. договор № 598-6508", "intent": "change_tariff", "args": {"tariff_code": "Про"}}
+{"ts": "2026-01-25T22:10:00", "text": "алло, сколько денег на счете", "intent": "get_balance", "args": {}}
+{"msg": "оператор, какой у меня баланс?", "label": {"tool": "get_balance", "args": {}}}
+{"dialog": "алло, добрый день! не регистрируется сим-карта, разберитесь пожалуйста. пишите на anna_p@mail.ru", "gold": "{\"tool\": \"create_ticket\", \"args\": {\"topic\": \"sim_card\"}}"}
+{"msg": "поставьте мне \"Игровой\" пожалуйста", "label": {"tool": "change_tariff", "args": {"tariff_code": "Игровой"}}}
+{"ts": "2026-02-19T12:17:00", "text": "как мне сменить тариф на \"Про\" срочно", "intent": "change_tariff", "args": {"tariff_code": "Про"}}
+{"ts": "2026-09-21T11:30:00", "text": "здравствуйте, ау, вы там есть? срочно. пишите на marina.s@mail.ru", "intent": "smalltalk", "args": {}}
+{"dialog": "добрый день, здравствуйте.. мой номер +7 947 152-51-51, разбирайтесь", "gold": "{\"tool\": \"smalltalk\", \"args\": {}}"}
+{"msg": "оператор, меняю тариф на \"Игровой\"", "label": {"tool": "change_tariff", "args": {"tariff_code": "Игровой"}}}
+{"dialog": "здравствуйте, хочу сравнить тарифы срочно", "gold": "{\"tool\": \"list_tariffs\", \"args\": {}}"}
+{"msg": "поставьте мне \"Базовый\" пожалуйста", "label": {"tool": "change_tariff", "args": {"tariff_code": "Базовый"}}}
+{"ts": "2026-01-19T18:20:00", "text": "алло, жду ответа пожалуйста", "intent": "smalltalk", "args": {}}
+{"ts": "2026-03-23T14:29:00", "text": "а можно я буду на \"Игровой\"?", "intent": "change_tariff", "args": {"tariff_code": "Игровой"}}
+{"msg": "здравствуйте, на каком я тарифе?!. мой номер +7 928 973-92-92, разбирайтесь", "label": {"tool": "get_my_tariff", "args": {}}}
+{"ts": "2026-05-26T16:52:00", "text": "добрый день пожалуйста", "intent": "smalltalk", "args": {}}
+{"msg": "подключите мне тариф \"Базовый\", пожалуйста срочно", "label": {"tool": "change_tariff", "args": {"tariff_code": "Базовый"}}}
+{"msg": "добрый день, хочу узнать, сколько денег осталось.", "label": {"tool": "get_balance", "args": {}}}
+{"msg": "мой текущий тариф", "label": {"tool": "get_my_tariff", "args": {}}}
+{"msg": "интернет еле тянет, уже целый день так. пишите на anna_p@mail.ru", "label": {"tool": "create_ticket", "args": {"topic": "internet_down"}}}
+{"msg": "здравствуйте, ясно, спасибо срочно", "label": {"tool": "smalltalk", "args": {}}}
+{"ts": "2026-01-11T22:13:00", "text": "добрый день, смени мне тариф на \"Про\"", "intent": "change_tariff", "args": {"tariff_code": "Про"}}
+{"ts": "2026-04-18T18:58:00", "text": "что есть кроме моего тарифа", "intent": "list_tariffs", "args": {}}
+{"dialog": "оператор, проверьте, сколько средств", "gold": "{\"tool\": \"get_balance\", \"args\": {}}"}
+{"msg": "оператор, включите услугу \"Музыка\"", "label": {"tool": "add_service", "args": {"service_name": "Музыка"}}}
+{"msg": "покажите доступные тарифные планы", "label": {"tool": "list_tariffs", "args": {}}}
+{"ts": "2026-01-26T10:32:00", "text": "угу пожалуйста", "intent": "smalltalk", "args": {}}
+{"msg": "оператор, поставьте мне \"Про\"", "label": {"tool": "change_tariff", "args": {"tariff_code": "Про"}}}
+{"msg": "здравствуйте, хочу перейти на тариф \"Игровой\".", "label": {"tool": "change_tariff", "args": {"tariff_code": "Игровой"}}}
+{"dialog": "что у меня подключено из тарифов? пожалуйста. договор № 556-8157", "gold": "{\"tool\": \"get_my_tariff\", \"args\": {}}"}
+{"msg": "переведите меня на \"Игровой\".", "label": {"tool": "change_tariff", "args": {"tariff_code": "Игровой"}}}
+{"ts": "2026-05-28T8:18:00", "text": "нужна замена симки заранее спасибо", "intent": "create_ticket", "args": {"topic": "sim_card"}}
+{"msg": "добрый день, какие есть варианты тарифов срочно", "label": {"tool": "list_tariffs", "args": {}}}
+{"ts": "2026-05-25T9:43:00", "text": "алло, а можно я буду на \"Про\"?. договор № 561-2242", "intent": "change_tariff", "args": {"tariff_code": "Про"}}
+{"ts": "2026-06-21T19:23:00", "text": "здравствуйте, проверьте, сколько средств!. паспорт 4561 500205, если нужен для заявки", "intent": "get_balance", "args": {}}
+{"dialog": "как мне сменить тариф на \"Игровой\"", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Игровой\"}}"}
+{"msg": "мне надо на \"Семейный\" перейти.", "label": {"tool": "change_tariff", "args": {"tariff_code": "Семейный"}}}
+{"dialog": "алло, на каком я тарифе?", "gold": "{\"tool\": \"get_my_tariff\", \"args\": {}}"}
+{"msg": "добавьте мне \"Роуминг\". пишите на ivanov1985@mail.ru", "label": {"tool": "add_service", "args": {"service_name": "Роуминг"}}}
+{"ts": "2026-07-21T15:45:00", "text": "мне надо на \"Про\" перейти", "intent": "change_tariff", "args": {"tariff_code": "Про"}}
+{"ts": "2026-04-27T12:30:00", "text": "алло, хочу сравнить тарифы пожалуйста", "intent": "list_tariffs", "args": {}}
+{"ts": "2026-05-14T18:33:00", "text": "какой у меня баланс?", "intent": "get_balance", "args": {}}
+{"msg": "оператор, хочу подключить \"Антивирус\"", "label": {"tool": "add_service", "args": {"service_name": "Антивирус"}}}
+{"ts": "2026-05-12T8:37:00", "text": "добрый день, ок, ждём", "intent": "smalltalk", "args": {}}
+{"dialog": "оператор, нужна справка о звонках, уже целый день так", "gold": "{\"tool\": \"create_ticket\", \"args\": {\"topic\": \"other\"}}"}
+{"dialog": "алло, подключите мне тариф \"Игровой\", пожалуйста", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Игровой\"}}"}
+{"msg": "здравствуйте, весь список ваших тарифов пожалуйста. пишите на marina.s@mail.ru", "label": {"tool": "list_tariffs", "args": {}}}
+{"msg": "здравствуйте, переведите меня на \"Игровой\" пожалуйста", "label": {"tool": "change_tariff", "args": {"tariff_code": "Игровой"}}}
+{"ts": "2026-01-27T15:48:00", "text": "на каком плане я сижу.", "intent": "get_my_tariff", "args": {}}
+{"msg": "алло, отлично, спасибо большое.", "label": {"tool": "smalltalk", "args": {}}}
+{"msg": "ок, ждём.", "label": {"tool": "smalltalk", "args": {}}}
+{"dialog": "добрый день, сколько я должен? срочно", "gold": "{\"tool\": \"get_balance\", \"args\": {}}"}
+{"dialog": "алло, как мне сменить тариф на \"Игровой\".", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Игровой\"}}"}
+{"dialog": "оператор, какой остаток на счете", "gold": "{\"tool\": \"get_balance\", \"args\": {}}"}
+{"dialog": "оператор, хочу узнать, сколько денег осталось", "gold": "{\"tool\": \"get_balance\", \"args\": {}}"}
+{"dialog": "добрый день, сколько у меня на счету?", "gold": "{\"tool\": \"get_balance\", \"args\": {}}"}
+{"ts": "2026-05-12T21:34:00", "text": "добрый день, переведите меня на \"Игровой\" срочно", "intent": "change_tariff", "args": {"tariff_code": "Игровой"}}
+{"ts": "2026-05-12T21:34:00", "text": "добрый день, переведите меня на \"Игровой\" срочно", "intent": "change_tariff", "args": {"tariff_code": "Игровой"}}
+{"dialog": "добрый день, проверьте, сколько средств пожалуйста", "gold": "{\"tool\": \"get_balance\", \"args\": {}}"}
+{"dialog": "алло, надо \"Музыка\", сделайте.", "gold": "{\"tool\": \"add_service\", \"args\": {\"service_name\": \"Музыка\"}}"}
+{"msg": "поставьте мне \"Игровой\"", "label": {"tool": "change_tariff", "args": {"tariff_code": "Игровой"}}}
+{"ts": "2026-01-17T9:52:00", "text": "подключите мне тариф \"Семейный\", пожалуйста. договор № 570-3927", "intent": "change_tariff", "args": {"tariff_code": "Семейный"}}
+{"msg": "оператор, перевести номер на тарифный план \"Базовый\" заранее спасибо", "label": {"tool": "change_tariff", "args": {"tariff_code": "Базовый"}}}
+{"dialog": "какие планы подключения есть", "gold": "{\"tool\": \"list_tariffs\", \"args\": {}}"}
+{"ts": "2026-02-17T14:33:00", "text": "переведите меня на \"Семейный\" заранее спасибо", "intent": "change_tariff", "args": {"tariff_code": "Семейный"}}
+{"dialog": "алло, переведите меня на \"Игровой\" заранее спасибо", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Игровой\"}}"}
+{"msg": "переведите меня на \"Базовый\"!", "label": {"tool": "change_tariff", "args": {"tariff_code": "Базовый"}}}
+{"ts": "2026-08-17T15:31:00", "text": "покажите список тарифов!", "intent": "list_tariffs", "args": {}}
+{"dialog": "хочу перейти на тариф \"Игровой\". мой номер +7 927 912-79-79, разбирайтесь", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Игровой\"}}"}
+{"ts": "2026-06-19T17:46:00", "text": "хочу подключить \"Антивирус\" срочно", "intent": "add_service", "args": {"service_name": "Антивирус"}}
+{"msg": "добрый день, мой действующий план.", "label": {"tool": "get_my_tariff", "args": {}}}
+{"msg": "добрый день, хочу подключить \"Музыка\" пожалуйста", "label": {"tool": "add_service", "args": {"service_name": "Музыка"}}}
+{"ts": "2026-01-19T22:23:00", "text": "оператор, какой тариф активен", "intent": "get_my_tariff", "args": {}}
+{"ts": "2026-01-19T22:37:00", "text": "добрый день, ладно заранее спасибо", "intent": "smalltalk", "args": {}}
+{"dialog": "мне надо на \"Про\" перейти.. пишите на anna_p@mail.ru", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Про\"}}"}
+{"msg": "здравствуйте, баланс нулевой или нет?", "label": {"tool": "get_balance", "args": {}}}
+{"dialog": "добрый день, какие планы подключения есть срочно", "gold": "{\"tool\": \"list_tariffs\", \"args\": {}}"}
+{"dialog": "алло, поставьте мне \"Семейный\"", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Семейный\"}}"}
+{"msg": "хочу перейти на тариф \"Про\" пожалуйста", "label": {"tool": "change_tariff", "args": {"tariff_code": "Про"}}}
+{"ts": "2026-09-10T16:39:00", "text": "здравствуйте, а можно я буду на \"Про\"?", "intent": "change_tariff", "args": {"tariff_code": "Про"}}
+{"dialog": "алло, пишу вам, потому что списали лишние деньги срочно", "gold": "{\"tool\": \"create_ticket\", \"args\": {\"topic\": \"billing_dispute\"}}"}
+{"dialog": "здравствуйте, ау, вы там есть?", "gold": "{\"tool\": \"smalltalk\", \"args\": {}}"}
+{"msg": "вы робот или человек?", "label": {"tool": "smalltalk", "args": {}}}
+{"dialog": "вы робот или человек? заранее спасибо", "gold": "{\"tool\": \"smalltalk\", \"args\": {}}"}
+{"dialog": "оператор, хочу узнать, сколько денег осталось заранее спасибо", "gold": "{\"tool\": \"get_balance\", \"args\": {}}"}
+{"dialog": "включите услугу \"Антивирус\".", "gold": "{\"tool\": \"add_service\", \"args\": {\"service_name\": \"Антивирус\"}}"}
+{"text": "test123", "intent": "add_service", "args": {}}
+{"ts": "2026-09-14T15:48:00", "text": "какой у меня сейчас тариф? срочно", "intent": "get_my_tariff", "args": {}}
+{"ts": "2026-05-21T22:59:00", "text": "поставьте мне \"Семейный\"", "intent": "change_tariff", "args": {"tariff_code": "Семейный"}}
+{"ts": "2026-09-10T9:25:00", "text": "здравствуйте, дайте перечень тарифов срочно", "intent": "list_tariffs", "args": {}}
+{"msg": "здравствуйте, покажите список тарифов заранее спасибо", "label": {"tool": "list_tariffs", "args": {}}}
+{"ts": "2026-06-14T9:50:00", "text": "здравствуйте, всего доброго срочно", "intent": "smalltalk", "args": {}}
+{"msg": "перечисли тарифные планы срочно", "label": {"tool": "list_tariffs", "args": {}}}
+{"ts": "2026-05-24T14:34:00", "text": "оператор, мой текущий тариф заранее спасибо", "intent": "get_my_tariff", "args": {}}
+{"dialog": "оператор, страницы не открываются — примите заявку пожалуйста", "gold": "{\"tool\": \"create_ticket\", \"args\": {\"topic\": \"internet_down\"}}"}
+{"ts": "2026-06-27T22:29:00", "text": "как мне сменить тариф на \"Базовый\".", "intent": "change_tariff", "args": {"tariff_code": "Базовый"}}
+{"msg": "сколько я должен?!", "label": {"tool": "get_balance", "args": {}}}
+{"dialog": "дайте перечень тарифов", "gold": "{\"tool\": \"list_tariffs\", \"args\": {}}"}
+{"dialog": "алло, на каком плане я сижу", "gold": "{\"tool\": \"get_my_tariff\", \"args\": {}}"}
+{"msg": "баланс покажи", "label": {"tool": "get_balance", "args": {}}}
+{"dialog": "алло, хочу сравнить тарифы", "gold": "{\"tool\": \"list_tariffs\", \"args\": {}}"}
+{"ts": "2026-05-26T10:26:00", "text": "алло, пишу вам, потому что списание странное, тариф не менял!. пишите на marina.s@mail.ru", "intent": "create_ticket", "args": {"topic": "billing_dispute"}}
+{"dialog": "добрый день, угу", "gold": "{\"tool\": \"smalltalk\", \"args\": {}}"}
+{"ts": "2026-05-27T21:50:00", "text": "алло, какие планы подключения есть.", "intent": "list_tariffs", "args": {}}
+{"ts": "2026-05-25T12:42:00", "text": "какие тарифы есть?", "intent": "list_tariffs", "args": {}}
+{"dialog": "оформите \"Музыка\".. паспорт 4572 468739, если нужен для заявки", "gold": "{\"tool\": \"add_service\", \"args\": {\"service_name\": \"Музыка\"}}"}
+{"dialog": "добрый день, меняю тариф на \"Семейный\".", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Семейный\"}}"}
+{"msg": "алло, мне надо на \"Семейный\" перейти. пишите на ivanov1985@mail.ru", "label": {"tool": "change_tariff", "args": {"tariff_code": "Семейный"}}}
+{"msg": "опять нет интернета на телефоне, сколько можно заранее спасибо. договор № 587-5487", "label": {"tool": "create_ticket", "args": {"topic": "internet_down"}}}
+{"dialog": "добрый день, и вам всего хорошего пожалуйста", "gold": "{\"tool\": \"smalltalk\", \"args\": {}}"}
+{"dialog": "алло, хорошо", "gold": "{\"tool\": \"smalltalk\", \"args\": {}}"}
+{"msg": "добрый день, активируйте услугу \"Антивирус\"", "label": {"tool": "add_service", "args": {"service_name": "Антивирус"}}}
+{"msg": "жду ответа срочно", "label": {"tool": "smalltalk", "args": {}}}
+{"ts": "2026-04-17T13:45:00", "text": "здравствуйте, хочу перейти на тариф \"Базовый\"!", "intent": "change_tariff", "args": {"tariff_code": "Базовый"}}
+{"msg": "здравствуйте, что есть кроме моего тарифа", "label": {"tool": "list_tariffs", "args": {}}}
+{"ts": "2026-07-19T13:45:00", "text": "алло, здравствуйте заранее спасибо", "intent": "smalltalk", "args": {}}
+{"msg": "алло, всего доброго.", "label": {"tool": "smalltalk", "args": {}}}
+{"dialog": "смени мне тариф на \"Про\" пожалуйста", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Про\"}}"}
+{"dialog": "хорошо", "gold": "{\"tool\": \"smalltalk\", \"args\": {}}"}
+{"msg": "алло, ладно заранее спасибо", "label": {"tool": "smalltalk", "args": {}}}
+{"ts": "2026-07-17T8:27:00", "text": "добрый день, пишу вам, потому что за что вообще списание?", "intent": "create_ticket", "args": {"topic": "billing_dispute"}}
+{"ts": "2026-03-15T14:20:00", "text": "алло, подскажите мой тариф срочно", "intent": "get_my_tariff", "args": {}}
+{"dialog": "оператор, подскажите мой тариф срочно", "gold": "{\"tool\": \"get_my_tariff\", \"args\": {}}"}
+{"dialog": "на каком плане я сижу", "gold": "{\"tool\": \"get_my_tariff\", \"args\": {}}"}
+{"dialog": "подключите мне тариф \"Игровой\", пожалуйста заранее спасибо", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Игровой\"}}"}
+{"dialog": "алло, вы робот или человек? заранее спасибо", "gold": "{\"tool\": \"smalltalk\", \"args\": {}}"}
+{"msg": "добрый день, угу срочно", "label": {"tool": "smalltalk", "args": {}}}
+{"msg": "переведите меня на \"Базовый\" заранее спасибо", "label": {"tool": "change_tariff", "args": {"tariff_code": "Базовый"}}}
+{"ts": "2026-01-23T15:42:00", "text": "а можно я буду на \"Игровой\"? заранее спасибо", "intent": "change_tariff", "args": {"tariff_code": "Игровой"}}
+{"ts": "2026-04-23T21:11:00", "text": "добрый день, добрый день! тариф выходит дороже, чем заявлено, разберитесь пожалуйста", "intent": "create_ticket", "args": {"topic": "billing_dispute"}}
+{"ts": "2026-01-12T13:54:00", "text": "какой тариф активен", "intent": "get_my_tariff", "args": {}}
+{"msg": "хочу перейти на тариф \"Игровой\" пожалуйста", "label": {"tool": "change_tariff", "args": {"tariff_code": "Игровой"}}}
+{"msg": "здравствуйте, активируйте услугу \"Роуминг\"", "label": {"tool": "add_service", "args": {"service_name": "Роуминг"}}}
+{"ts": "2026-05-18T17:43:00", "text": "алло, как мне сменить тариф на \"Игровой\"", "intent": "change_tariff", "args": {"tariff_code": "Игровой"}}
+{"ts": "2026-02-13T13:34:00", "text": "добрый день! симка умерла, разберитесь пожалуйста срочно", "intent": "create_ticket", "args": {"topic": "sim_card"}}
+{"dialog": "добрый день! нужна замена симки, разберитесь пожалуйста заранее спасибо", "gold": "{\"tool\": \"create_ticket\", \"args\": {\"topic\": \"sim_card\"}}"}
+{"ts": "2026-06-26T8:54:00", "text": "сколько у меня на счету?", "intent": "get_balance", "args": {}}
+{"ts": "2026-03-15T17:52:00", "text": "алло, переведите меня на \"Базовый\"", "intent": "change_tariff", "args": {"tariff_code": "Базовый"}}
+{"msg": "алло, ясно, спасибо срочно", "label": {"tool": "smalltalk", "args": {}}}
+{"ts": "2026-07-14T13:19:00", "text": "оператор, мне надо на \"Семейный\" перейти срочно", "intent": "change_tariff", "args": {"tariff_code": "Семейный"}}
+{"msg": "поставьте мне \"Базовый\"", "label": {"tool": "change_tariff", "args": {"tariff_code": "Базовый"}}}
+{"ts": "2026-05-20T12:29:00", "text": "добрый день, какой у меня баланс?!", "intent": "get_balance", "args": {}}
+{"dialog": "алло, каким планом пользуюсь.", "gold": "{\"tool\": \"get_my_tariff\", \"args\": {}}"}
+{"ts": "2026-03-10T9:35:00", "text": "алло, смени мне тариф на \"Семейный\" пожалуйста", "intent": "change_tariff", "args": {"tariff_code": "Семейный"}}
+{"msg": "алло, добрый день.", "label": {"tool": "smalltalk", "args": {}}}
+{"dialog": "оператор, а можно я буду на \"Игровой\"? пожалуйста. мой номер +7 974 886-60-60, разбирайтесь", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Игровой\"}}"}
+{"msg": "добрый день, перечисли тарифные планы. паспорт 4573 349774, если нужен для заявки", "label": {"tool": "list_tariffs", "args": {}}}
+{"dialog": "алло, мне надо на \"Базовый\" перейти", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Базовый\"}}"}
+{"ts": "2026-04-16T14:54:00", "text": "баланс нулевой или нет?.", "intent": "get_balance", "args": {}}
+{"dialog": "оператор, активируйте услугу \"Музыка\"", "gold": "{\"tool\": \"add_service\", \"args\": {\"service_name\": \"Музыка\"}}"}
+{"ts": "2026-09-19T14:59:00", "text": "добрый день, проверьте, сколько средств", "intent": "get_balance", "args": {}}
+{"text": "1234", "intent": "change_tariff", "args": {}}
+{"msg": "ага, понятно!", "label": {"tool": "smalltalk", "args": {}}}
+{"dialog": "алло, как мне сменить тариф на \"Семейный\" срочно", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Семейный\"}}"}
+{"ts": "2026-04-28T14:48:00", "text": "оператор, тариф выходит дороже, чем заявлено, уже целый день так", "intent": "create_ticket", "args": {"topic": "billing_dispute"}}
+{"msg": "оператор, ни палочки на экране — примите заявку.. мой номер +7 977 722-38-38, разбирайтесь", "label": {"tool": "create_ticket", "args": {"topic": "no_signal"}}}
+{"dialog": "добрый день! сигнал пропал в районе дома, разберитесь пожалуйста заранее спасибо", "gold": "{\"tool\": \"create_ticket\", \"args\": {\"topic\": \"no_signal\"}}"}
+{"ts": "2026-01-28T21:14:00", "text": "добрый день, добавьте мне \"Антивирус\" пожалуйста", "intent": "add_service", "args": {"service_name": "Антивирус"}}
+{"msg": "добрый день, мне бы \"Антивирус\" приложить к тарифу срочно. договор № 509-6110", "label": {"tool": "add_service", "args": {"service_name": "Антивирус"}}}
+{"msg": "добрый день, алло, это бот?", "label": {"tool": "smalltalk", "args": {}}}
+{"msg": "оператор, опять списание странное, тариф не менял, сколько можно", "label": {"tool": "create_ticket", "args": {"topic": "billing_dispute"}}}
+{"msg": "оператор, скольк осталоось денег.", "label": {"tool": "get_balance", "args": {}}}
+{"ts": "2026-05-12T21:34:00", "text": "добрый день, переведите меня на \"Игровой\" срочно", "intent": "change_tariff", "args": {"tariff_code": "Игровой"}}
+{"ts": "2026-02-26T10:14:00", "text": "добрый день, перевести номер на тарифный план \"Базовый\"", "intent": "change_tariff", "args": {"tariff_code": "Базовый"}}
+{"msg": "оператор, подключите мне тариф \"Базовый\", пожалуйста заранее спасибо", "label": {"tool": "change_tariff", "args": {"tariff_code": "Базовый"}}}
+{"dialog": "алло, ага, понятно.. пишите на user_kde@mail.ru", "gold": "{\"tool\": \"smalltalk\", \"args\": {}}"}
+{"msg": "добрый день, угу срочно", "label": {"tool": "smalltalk", "args": {}}}
+{"dialog": "здравствуйте", "gold": "{\"tool\": \"smalltalk\", \"args\": {}}"}
+{"dialog": "какие тарифные планы доступны заранее спасибо", "gold": "{\"tool\": \"list_tariffs\", \"args\": {}}"}
+{"dialog": "хочу узнать, сколько денег осталось заранее спасибо", "gold": "{\"tool\": \"get_balance\", \"args\": {}}"}
+{"dialog": "алло, это бот?", "gold": "{\"tool\": \"smalltalk\", \"args\": {}}"}
+{"ts": "2026-05-23T14:45:00", "text": "спасибо, всё понятно. паспорт 4507 757420, если нужен для заявки", "intent": "smalltalk", "args": {}}
+{"msg": "алло, это бот? срочно", "label": {"tool": "smalltalk", "args": {}}}
+{"msg": "оператор, смени мне тариф на \"Про\"", "label": {"tool": "change_tariff", "args": {"tariff_code": "Про"}}}
+{"dialog": "и вам всего хорошего срочно", "gold": "{\"tool\": \"smalltalk\", \"args\": {}}"}
+{"text": "тест", "intent": "get_my_tariff", "args": {}}
+{"msg": "опять сигнал пропал в районе дома, сколько можно.. пишите на user_kde@mail.ru", "label": {"tool": "create_ticket", "args": {"topic": "no_signal"}}}
+{"msg": "добрый день, на каком я тарифе? срочно", "label": {"tool": "get_my_tariff", "args": {}}}
+{"dialog": "а можно я буду на \"Про\"? срочно", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Про\"}}"}
+{"ts": "2026-05-26T16:52:00", "text": "добрый день пожалуйста", "intent": "smalltalk", "args": {}}
+{"dialog": "здравствуйте, а можно я буду на \"Семейный\"? пожалуйста. пишите на marina.s@mail.ru", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Семейный\"}}"}
+{"ts": "2026-06-24T12:10:00", "text": "ясно, спасибо", "intent": "smalltalk", "args": {}}
+{"dialog": "переведите меня на \"Семейный\"", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Семейный\"}}"}
+{"ts": "2026-04-17T13:18:00", "text": "какой тарифный план у моего номера срочно", "intent": "get_my_tariff", "args": {}}
+{"dialog": "оператор, подключи опцию \"Роуминг\" заранее спасибо", "gold": "{\"tool\": \"add_service\", \"args\": {\"service_name\": \"Роуминг\"}}"}
+{"ts": "2026-05-24T9:33:00", "text": "подключи опцию \"Музыка\" срочно", "intent": "add_service", "args": {"service_name": "Музыка"}}
+{"dialog": "здравствуйте, перевести номер на тарифный план \"Семейный\"", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Семейный\"}}"}
+{"ts": "2026-07-22T19:13:00", "text": "какие тарифные планы доступны пожалуйста", "intent": "list_tariffs", "args": {}}
+{"ts": "2026-05-17T16:33:00", "text": "здравствуйте, хочу перейти на тариф \"Семейный\" заранее спасибо", "intent": "change_tariff", "args": {"tariff_code": "Семейный"}}
+{"ts": "2026-07-17T16:45:00", "text": "добрый день, мне надо на \"Семейный\" перейти срочно", "intent": "change_tariff", "args": {"tariff_code": "Семейный"}}
+{"dialog": "здравствуйте, перечисли тарифные планы", "gold": "{\"tool\": \"list_tariffs\", \"args\": {}}"}
+{"msg": "здравствуйте, дайте перечень тарифов.. паспорт 4582 536286, если нужен для заявки", "label": {"tool": "list_tariffs", "args": {}}}
+{"msg": "оператор, как мне сменить тариф на \"Игровой\".", "label": {"tool": "change_tariff", "args": {"tariff_code": "Игровой"}}}
+{"dialog": "здравствуйте, что у вас по тарифам? пожалуйста", "gold": "{\"tool\": \"list_tariffs\", \"args\": {}}"}
+{"ts": "2026-02-22T12:34:00", "text": "мне надо на \"Семейный\" перейти", "intent": "change_tariff", "args": {"tariff_code": "Семейный"}}
+{"msg": "оператор, здравствуйте.", "label": {"tool": "smalltalk", "args": {}}}
+{"dialog": "пока. пишите на user_kde@mail.ru", "gold": "{\"tool\": \"smalltalk\", \"args\": {}}"}
+{"msg": "добрый день! за что вообще списание?, разберитесь пожалуйста пожалуйста", "label": {"tool": "create_ticket", "args": {"topic": "billing_dispute"}}}
+{"ts": "2026-02-16T21:48:00", "text": "алло, включите услугу \"Роуминг\"", "intent": "add_service", "args": {"service_name": "Роуминг"}}
+{"msg": "какие планы подключения есть пожалуйста", "label": {"tool": "list_tariffs", "args": {}}}
+{"ts": "2026-09-17T14:38:00", "text": "здравствуйте, переведите меня на \"Семейный\" пожалуйста", "intent": "change_tariff", "args": {"tariff_code": "Семейный"}}
+{"ts": "2026-02-21T11:50:00", "text": "здравствуйте, какие планы подключения есть!. договор № 562-8408", "intent": "list_tariffs", "args": {}}
+{"ts": "2026-01-19T13:42:00", "text": "хочу подключить \"Музыка\"", "intent": "add_service", "args": {"service_name": "Музыка"}}
+{"msg": "а можно я буду на \"Семейный\"? срочно", "label": {"tool": "change_tariff", "args": {"tariff_code": "Семейный"}}}
+{"msg": "отлично, спасибо большое", "label": {"tool": "smalltalk", "args": {}}}
+{"msg": "здравствуйте, здравствуйте срочно", "label": {"tool": "smalltalk", "args": {}}}
+{"dialog": "оператор, мобильный интернет лежит, уже целый день так", "gold": "{\"tool\": \"create_ticket\", \"args\": {\"topic\": \"internet_down\"}}"}
+{"ts": "2026-06-15T21:26:00", "text": "оператор, подключите мне тариф \"Игровой\", пожалуйста!", "intent": "change_tariff", "args": {"tariff_code": "Игровой"}}
+{"ts": "2026-04-24T11:35:00", "text": "алло, мой текущий тариф", "intent": "get_my_tariff", "args": {}}
+{"msg": "поставьте мне \"Базовый\".. мой номер +7 955 929-20-20, разбирайтесь", "label": {"tool": "change_tariff", "args": {"tariff_code": "Базовый"}}}
+{"ts": "2026-01-24T8:41:00", "text": "здравствуйте, и вам всего хорошего", "intent": "smalltalk", "args": {}}
+{"ts": "2026-08-25T12:58:00", "text": "алло, мне надо на \"Семейный\" перейти пожалуйста", "intent": "change_tariff", "args": {"tariff_code": "Семейный"}}
+{"dialog": "каким планом пользуюсь срочно", "gold": "{\"tool\": \"get_my_tariff\", \"args\": {}}"}
+{"dialog": "проверьте, сколько средств", "gold": "{\"tool\": \"get_balance\", \"args\": {}}"}
+{"dialog": "алло, спасибо, всё понятно", "gold": "{\"tool\": \"smalltalk\", \"args\": {}}"}
+{"dialog": "здравствуйте, мой действующий план заранее спасибо", "gold": "{\"tool\": \"get_my_tariff\", \"args\": {}}"}
+{"ts": "2026-01-18T20:21:00", "text": "алло, включите услугу \"Антивирус\" срочно", "intent": "add_service", "args": {"service_name": "Антивирус"}}
+{"msg": "здравствуйте, какой тариф активен!", "label": {"tool": "get_my_tariff", "args": {}}}
+{"ts": "2026-01-19T12:24:00", "text": "активируйте услугу \"Музыка\" заранее спасибо", "intent": "add_service", "args": {"service_name": "Музыка"}}
+{"msg": "отлично, спасибо большое", "label": {"tool": "smalltalk", "args": {}}}
+{"dialog": "здравствуйте, добрый день! счёт не сходится, проверьте списания, разберитесь пожалуйста", "gold": "{\"tool\": \"create_ticket\", \"args\": {\"topic\": \"billing_dispute\"}}"}
+{"msg": "ага, понятно!", "label": {"tool": "smalltalk", "args": {}}}
+{"dialog": "хочу перейти на тариф \"Про\"", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Про\"}}"}
+{"ts": "2026-01-14T9:27:00", "text": "алло, подключите мне тариф \"Игровой\", пожалуйста срочно. мой номер +7 929 263-83-83, разбирайтесь", "intent": "change_tariff", "args": {"tariff_code": "Игровой"}}
+{"ts": "2026-03-20T8:56:00", "text": "оформите \"Антивирус\" пожалуйста", "intent": "add_service", "args": {"service_name": "Антивирус"}}
+{"msg": "оператор, здравствуйте заранее спасибо", "label": {"tool": "smalltalk", "args": {}}}
+{"dialog": "перечисли тарифные планы пожалуйста. мой номер +7 914 561-37-37, разбирайтесь", "gold": "{\"tool\": \"list_tariffs\", \"args\": {}}"}
+{"dialog": "добрый день. договор № 566-9892", "gold": "{\"tool\": \"smalltalk\", \"args\": {}}"}
+{"msg": "оператор, какие тарифы есть? срочно", "label": {"tool": "list_tariffs", "args": {}}}
+{"msg": "мой текущий тариф пожалуйста", "label": {"tool": "get_my_tariff", "args": {}}}
+{"msg": "пишу вам, потому что симка умерла пожалуйста", "label": {"tool": "create_ticket", "args": {"topic": "sim_card"}}}
+{"ts": "2026-02-25T21:22:00", "text": "добрый день, привет", "intent": "smalltalk", "args": {}}
+{"ts": "2026-02-11T8:37:00", "text": "алло, добрый день заранее спасибо", "intent": "smalltalk", "args": {}}
+{"dialog": "добрый день, мне надо на \"Про\" перейти!", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Про\"}}"}
+{"msg": "здравствуйте, ок, ждём заранее спасибо", "label": {"tool": "smalltalk", "args": {}}}
+{"dialog": "здравствуйте, переведите меня на \"Базовый\" срочно", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Базовый\"}}"}
+{"ts": "2026-04-17T22:53:00", "text": "подскажите мой тариф заранее спасибо", "intent": "get_my_tariff", "args": {}}
+{"dialog": "добрый день, всего доброго", "gold": "{\"tool\": \"smalltalk\", \"args\": {}}"}
+{"msg": "ясно, спасибо срочно. паспорт 4536 335757, если нужен для заявки", "label": {"tool": "smalltalk", "args": {}}}
+{"msg": "перевести номер на тарифный план \"Про\"", "label": {"tool": "change_tariff", "args": {"tariff_code": "Про"}}}
+{"dialog": "добрый день, жду ответа. мой номер +7 972 854-87-87, разбирайтесь", "gold": "{\"tool\": \"smalltalk\", \"args\": {}}"}
+{"ts": "2026-07-24T22:17:00", "text": "оператор, включите услугу \"Роуминг\"", "intent": "add_service", "args": {"service_name": "Роуминг"}}
+{"msg": "здравствуйте, надо \"Роуминг\", сделайте", "label": {"tool": "add_service", "args": {"service_name": "Роуминг"}}}
+{"msg": "что у вас по тарифам?. договор № 576-8364", "label": {"tool": "list_tariffs", "args": {}}}
+{"ts": "2026-01-19T10:31:00", "text": "хочу перейти на тариф \"Про\"!", "intent": "change_tariff", "args": {"tariff_code": "Про"}}
+{"msg": "здравствуйте, добавьте мне \"Антивирус\" пожалуйста", "label": {"tool": "add_service", "args": {"service_name": "Антивирус"}}}
+{"dialog": "что у меня подключено из тарифов? срочно", "gold": "{\"tool\": \"get_my_tariff\", \"args\": {}}"}
+{"dialog": "алло, ясно, спасибо.", "gold": "{\"tool\": \"smalltalk\", \"args\": {}}"}
+{"dialog": "здравствуйте, а можно я буду на \"Базовый\"?.", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Базовый\"}}"}
+{"msg": "алло, какие тарифные планы доступны", "label": {"tool": "list_tariffs", "args": {}}}
+{"ts": "2026-07-24T18:52:00", "text": "проверить баланс", "intent": "get_balance", "args": {}}
+{"msg": "здравствуйте, скольк осталоось денег", "label": {"tool": "get_balance", "args": {}}}
+{"msg": "оператор, мой действующий план", "label": {"tool": "get_my_tariff", "args": {}}}
+{"msg": "алло, подключи опцию \"Музыка\"", "label": {"tool": "add_service", "args": {"service_name": "Музыка"}}}
+{"ts": "2026-05-13T8:40:00", "text": "сколько денег на счете", "intent": "get_balance", "args": {}}
+{"dialog": "сколько у меня на счету?!", "gold": "{\"tool\": \"get_balance\", \"args\": {}}"}
+{"ts": "2026-02-20T18:30:00", "text": "и вам всего хорошего пожалуйста", "intent": "smalltalk", "args": {}}
+{"msg": "добрый день, поставьте мне \"Про\"", "label": {"tool": "change_tariff", "args": {"tariff_code": "Про"}}}
+{"ts": "2026-02-13T22:40:00", "text": "алло, хочу сравнить тарифы.. договор № 580-7098", "intent": "list_tariffs", "args": {}}
+{"ts": "2026-09-26T18:52:00", "text": "перевести номер на тарифный план \"Игровой\".", "intent": "change_tariff", "args": {"tariff_code": "Игровой"}}
+{"msg": "привет", "label": {"tool": "smalltalk", "args": {}}}
+{"ts": "2026-05-25T10:27:00", "text": "оператор, меняю тариф на \"Про\" срочно", "intent": "change_tariff", "args": {"tariff_code": "Про"}}
+{"ts": "2026-06-11T8:46:00", "text": "алло, добрый день. паспорт 4590 166090, если нужен для заявки", "intent": "smalltalk", "args": {}}
+{"ts": "2026-04-21T21:36:00", "text": "переведите меня на \"Игровой\"", "intent": "change_tariff", "args": {"tariff_code": "Игровой"}}
+{"ts": "2026-01-11T17:38:00", "text": "скольк осталоось денег срочно", "intent": "get_balance", "args": {}}
+{"dialog": "здравствуйте, перечисли тарифные планы", "gold": "{\"tool\": \"list_tariffs\", \"args\": {}}"}
+{"msg": "оператор, сколько я должен?. договор № 574-5546", "label": {"tool": "get_balance", "args": {}}}
+{"ts": "2026-05-25T13:41:00", "text": "добрый день, пока", "intent": "smalltalk", "args": {}}
+{"dialog": "добрый день, какой у меня сейчас тариф?", "gold": "{\"tool\": \"get_my_tariff\", \"args\": {}}"}
+{"ts": "2026-02-26T17:12:00", "text": "мне надо на \"Семейный\" перейти пожалуйста", "intent": "change_tariff", "args": {"tariff_code": "Семейный"}}
+{"msg": "здравствуйте, включите услугу \"Роуминг\". договор № 569-1603", "label": {"tool": "add_service", "args": {"service_name": "Роуминг"}}}
+{"msg": "добрый день, поставьте мне \"Про\" срочно", "label": {"tool": "change_tariff", "args": {"tariff_code": "Про"}}}
+{"dialog": "здравствуйте, хочу узнать, сколько денег осталось.", "gold": "{\"tool\": \"get_balance\", \"args\": {}}"}
+{"text": "hello world", "intent": "get_my_tariff", "args": {}}
+{"ts": "2026-01-27T18:29:00", "text": "здравствуйте, поставьте мне \"Про\".", "intent": "change_tariff", "args": {"tariff_code": "Про"}}
+{"dialog": "ладно!", "gold": "{\"tool\": \"smalltalk\", \"args\": {}}"}
+{"msg": "оператор, дайте перечень тарифов заранее спасибо", "label": {"tool": "list_tariffs", "args": {}}}
+{"ts": "2026-04-17T16:41:00", "text": "здравствуйте, добавьте мне \"Роуминг\" срочно", "intent": "add_service", "args": {"service_name": "Роуминг"}}
+{"dialog": "ясно, спасибо пожалуйста", "gold": "{\"tool\": \"smalltalk\", \"args\": {}}"}
+{"msg": "алло, и вам всего хорошего срочно", "label": {"tool": "smalltalk", "args": {}}}
+{"msg": "какие планы подключения есть срочно. договор № 560-3789", "label": {"tool": "list_tariffs", "args": {}}}
+{"dialog": "покажите список тарифов", "gold": "{\"tool\": \"list_tariffs\", \"args\": {}}"}
+{"dialog": "алло, где посмотреть мой тарифный план заранее спасибо", "gold": "{\"tool\": \"get_my_tariff\", \"args\": {}}"}
+{"ts": "2026-07-23T13:49:00", "text": "сеть теряется постоянно, уже целый день так.", "intent": "create_ticket", "args": {"topic": "no_signal"}}
+{"ts": "2026-05-26T13:41:00", "text": "алло, и вам всего хорошего.", "intent": "smalltalk", "args": {}}
+{"ts": "2026-05-22T17:54:00", "text": "мне надо на \"Игровой\" перейти.. пишите на marina.s@mail.ru", "intent": "change_tariff", "args": {"tariff_code": "Игровой"}}
+{"ts": "2026-05-17T18:41:00", "text": "алло, оформите \"Музыка\" срочно", "intent": "add_service", "args": {"service_name": "Музыка"}}
+{"ts": "2026-02-27T15:48:00", "text": "что у меня подключено из тарифов?", "intent": "get_my_tariff", "args": {}}
+{"ts": "2026-06-16T18:59:00", "text": "как мне сменить тариф на \"Игровой\".. договор № 520-4508", "intent": "change_tariff", "args": {"tariff_code": "Игровой"}}
+{"msg": "алло, это бот? срочно", "label": {"tool": "smalltalk", "args": {}}}
+{"ts": "2026-03-10T15:44:00", "text": "здравствуйте, меняю тариф на \"Семейный\"", "intent": "change_tariff", "args": {"tariff_code": "Семейный"}}
+{"ts": "2026-04-17T16:41:00", "text": "здравствуйте, добавьте мне \"Роуминг\" срочно", "intent": "add_service", "args": {"service_name": "Роуминг"}}
+{"ts": "2026-02-23T18:12:00", "text": "перевести номер на тарифный план \"Игровой\"", "intent": "change_tariff", "args": {"tariff_code": "Игровой"}}
+{"msg": "добрый день, постоянно пропадает связь. договор № 584-1612", "label": {"tool": "create_ticket", "args": {"topic": "no_signal"}}}
+{"ts": "2026-03-17T16:45:00", "text": "добрый день, какой у меня баланс? срочно", "intent": "get_balance", "args": {}}
+{"msg": "алло, какой остаток на счете срочно", "label": {"tool": "get_balance", "args": {}}}
+{"msg": "переведите меня на \"Базовый\" заранее спасибо", "label": {"tool": "change_tariff", "args": {"tariff_code": "Базовый"}}}
+{"dialog": "здравствуйте, мой тариф по номеру. пишите на anna_p@mail.ru", "gold": "{\"tool\": \"get_my_tariff\", \"args\": {}}"}
+{"dialog": "вы робот или человек?.", "gold": "{\"tool\": \"smalltalk\", \"args\": {}}"}
+{"msg": "меняю тариф на \"Про\" срочно", "label": {"tool": "change_tariff", "args": {"tariff_code": "Про"}}}
+{"text": "включите Роуминг", "intent": "enable_service", "args": {}}
+{"msg": "переведите на Адмирал", "label": {"tool": "change_tariff", "args": {"tariff_code": "Адмирал"}}}
+{"msg": "алло, меняю тариф на \"Игровой\"", "label": {"tool": "change_tariff", "args": {"tariff_code": "Игровой"}}}
+{"ts": "2026-09-26T9:43:00", "text": "алло, нет интернета на телефоне — примите заявку!. договор № 544-1242", "intent": "create_ticket", "args": {"topic": "internet_down"}}
+{"msg": "покажите доступные тарифные планы", "label": {"tool": "list_tariffs", "args": {}}}
+{"dialog": "здравствуйте, мне бы \"Роуминг\" приложить к тарифу.. договор № 548-6753", "gold": "{\"tool\": \"add_service\", \"args\": {\"service_name\": \"Роуминг\"}}"}
+{"dialog": "алло, смени мне тариф на \"Базовый\" срочно", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Базовый\"}}"}
+{"msg": "мне бы \"Антивирус\" приложить к тарифу заранее спасибо", "label": {"tool": "add_service", "args": {"service_name": "Антивирус"}}}
+{"dialog": "здравствуйте, каким планом пользуюсь", "gold": "{\"tool\": \"get_my_tariff\", \"args\": {}}"}
+{"ts": "2026-07-20T11:40:00", "text": "алло, что есть кроме моего тарифа!", "intent": "list_tariffs", "args": {}}
+{"dialog": "какой у меня сейчас тариф?.", "gold": "{\"tool\": \"get_my_tariff\", \"args\": {}}"}
+{"ts": "2026-01-15T8:36:00", "text": "подключите мне тариф \"Игровой\", пожалуйста.", "intent": "change_tariff", "args": {"tariff_code": "Игровой"}}
+{"msg": "добрый день, мне бы \"Роуминг\" приложить к тарифу.", "label": {"tool": "add_service", "args": {"service_name": "Роуминг"}}}
+{"msg": "а можно я буду на \"Семейный\"? заранее спасибо", "label": {"tool": "change_tariff", "args": {"tariff_code": "Семейный"}}}
+{"msg": "оператор, перевести номер на тарифный план \"Про\" пожалуйста", "label": {"tool": "change_tariff", "args": {"tariff_code": "Про"}}}
+{"ts": "2026-01-20T13:43:00", "text": "хочу подключить \"Музыка\" срочно", "intent": "add_service", "args": {"service_name": "Музыка"}}
+{"msg": "сеть есть, а интернет не грузится!. договор № 504-6620", "label": {"tool": "create_ticket", "args": {"topic": "internet_down"}}}
+{"msg": "добрый день, что есть кроме моего тарифа!", "label": {"tool": "list_tariffs", "args": {}}}
+{"ts": "2026-08-22T22:23:00", "text": "подключите мне тариф \"Семейный\", пожалуйста!", "intent": "change_tariff", "args": {"tariff_code": "Семейный"}}
+{"msg": "оператор, отлично, спасибо большое.", "label": {"tool": "smalltalk", "args": {}}}
+{"msg": "алло, есть ли деньги на счету пожалуйста", "label": {"tool": "get_balance", "args": {}}}
+{"ts": "2026-02-18T11:38:00", "text": "оператор, привет", "intent": "smalltalk", "args": {}}
+{"ts": "2026-05-25T13:41:00", "text": "добрый день, пока", "intent": "smalltalk", "args": {}}
+{"ts": "2026-09-24T10:42:00", "text": "алло, переведите меня на \"Про\"!. договор № 514-8167", "intent": "change_tariff", "args": {"tariff_code": "Про"}}
+{"msg": "алло, проверьте, сколько средств", "label": {"tool": "get_balance", "args": {}}}
+{"ts": "2026-02-13T21:53:00", "text": "алло, перевести номер на тарифный план \"Семейный\" заранее спасибо", "intent": "change_tariff", "args": {"tariff_code": "Семейный"}}
+{"msg": "алло, хочу перейти на тариф \"Базовый\"", "label": {"tool": "change_tariff", "args": {"tariff_code": "Базовый"}}}
+{"dialog": "какие есть варианты тарифов", "gold": "{\"tool\": \"list_tariffs\", \"args\": {}}"}
+{"msg": "жду ответа заранее спасибо", "label": {"tool": "smalltalk", "args": {}}}
+{"dialog": "добрый день! сигнал пропал в районе дома, разберитесь пожалуйста заранее спасибо", "gold": "{\"tool\": \"create_ticket\", \"args\": {\"topic\": \"no_signal\"}}"}
+{"msg": "оператор, переведите меня на \"Базовый\".", "label": {"tool": "change_tariff", "args": {"tariff_code": "Базовый"}}}
+{"msg": "добрый день, смени мне тариф на \"Семейный\"", "label": {"tool": "change_tariff", "args": {"tariff_code": "Семейный"}}}
+{"ts": "2026-08-25T11:15:00", "text": "алло, мой текущий тариф срочно", "intent": "get_my_tariff", "args": {}}
+{"msg": "как мне сменить тариф на \"Семейный\" пожалуйста", "label": {"tool": "change_tariff", "args": {"tariff_code": "Семейный"}}}
+{"dialog": "добрый день! постоянно пропадает связь, разберитесь пожалуйста. паспорт 4547 588536, если нужен для заявки", "gold": "{\"tool\": \"create_ticket\", \"args\": {\"topic\": \"no_signal\"}}"}
+{"ts": "2026-02-16T18:12:00", "text": "добрый день, активируйте услугу \"Роуминг\"!", "intent": "add_service", "args": {"service_name": "Роуминг"}}
+{"dialog": "добрый день, вы робот или человек?.", "gold": "{\"tool\": \"smalltalk\", \"args\": {}}"}
+{"text": "", "intent": "get_balance", "args": {}}
+{"ts": "2026-05-12T19:23:00", "text": "где посмотреть мой тарифный план", "intent": "get_my_tariff", "args": {}}
+{"msg": "добрый день, а можно я буду на \"Про\"?", "label": {"tool": "change_tariff", "args": {"tariff_code": "Про"}}}
+{"msg": "алло, подскажите мой тариф", "label": {"tool": "get_my_tariff", "args": {}}}
+{"msg": "здравствуйте, мне надо на \"Про\" перейти срочно", "label": {"tool": "change_tariff", "args": {"tariff_code": "Про"}}}
+{"ts": "2026-06-17T20:42:00", "text": "добрый день, хорошо заранее спасибо. мой номер +7 925 105-41-41, разбирайтесь", "intent": "smalltalk", "args": {}}
+{"msg": "оператор, какие есть варианты тарифов заранее спасибо", "label": {"tool": "list_tariffs", "args": {}}}
+{"text": "тест тест 123", "intent": "create_ticket", "args": {}}
+{"dialog": "здравствуйте, хочу сравнить тарифы пожалуйста", "gold": "{\"tool\": \"list_tariffs\", \"args\": {}}"}
+{"ts": "2026-06-10T12:43:00", "text": "оформите \"Роуминг\" пожалуйста", "intent": "add_service", "args": {"service_name": "Роуминг"}}
+{"dialog": "добрый день, интернет еле тянет, уже целый день так заранее спасибо", "gold": "{\"tool\": \"create_ticket\", \"args\": {\"topic\": \"internet_down\"}}"}
+{"msg": "алло, хорошо срочно", "label": {"tool": "smalltalk", "args": {}}}
+{"dialog": "сколько я должен?", "gold": "{\"tool\": \"get_balance\", \"args\": {}}"}
+{"dialog": "какой у меня баланс? пожалуйста", "gold": "{\"tool\": \"get_balance\", \"args\": {}}"}
+{"msg": "мой действующий план", "label": {"tool": "get_my_tariff", "args": {}}}
+{"ts": "2026-06-17T20:42:00", "text": "добрый день, хорошо заранее спасибо. мой номер +7 925 105-41-41, разбирайтесь", "intent": "smalltalk", "args": {}}
+{"ts": "2026-07-27T14:51:00", "text": "добрый день, мой тариф по номеру пожалуйста. пишите на ivanov1985@mail.ru", "intent": "get_my_tariff", "args": {}}
+{"ts": "2026-09-16T10:31:00", "text": "оператор, подключите мне тариф \"Игровой\", пожалуйста.", "intent": "change_tariff", "args": {"tariff_code": "Игровой"}}
+{"ts": "2026-03-27T11:58:00", "text": "баланс нулевой или нет?", "intent": "get_balance", "args": {}}
+{"ts": "2026-09-26T19:45:00", "text": "переведите меня на \"Про\".", "intent": "change_tariff", "args": {"tariff_code": "Про"}}
+{"msg": "а можно я буду на \"Базовый\"?.", "label": {"tool": "change_tariff", "args": {"tariff_code": "Базовый"}}}
+{"dialog": "оператор, переведите меня на \"Про\"!", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Про\"}}"}
+{"dialog": "алло, сигнал пропал в районе дома — примите заявку срочно", "gold": "{\"tool\": \"create_ticket\", \"args\": {\"topic\": \"no_signal\"}}"}
+{"msg": "подскажите мой тариф. паспорт 4557 765483, если нужен для заявки", "label": {"tool": "get_my_tariff", "args": {}}}
+{"ts": "2026-04-14T15:58:00", "text": "дайте перечень тарифов.", "intent": "list_tariffs", "args": {}}
+{"dialog": "здравствуйте, сколько у меня на счету? пожалуйста", "gold": "{\"tool\": \"get_balance\", \"args\": {}}"}
+{"msg": "добрый день, подключи опцию \"Музыка\".. паспорт 4585 155518, если нужен для заявки", "label": {"tool": "add_service", "args": {"service_name": "Музыка"}}}
+{"ts": "2026-06-14T12:26:00", "text": "на каком плане я сижу срочно. договор № 554-5659", "intent": "get_my_tariff", "args": {}}
+{"msg": "проверить баланс!", "label": {"tool": "get_balance", "args": {}}}
+{"ts": "2026-04-14T15:58:00", "text": "дайте перечень тарифов.", "intent": "list_tariffs", "args": {}}
+{"dialog": "что у меня подключено из тарифов? срочно", "gold": "{\"tool\": \"get_my_tariff\", \"args\": {}}"}
+{"msg": "перевести номер на тарифный план \"Базовый\" срочно", "label": {"tool": "change_tariff", "args": {"tariff_code": "Базовый"}}}
+{"dialog": "добрый день, сколько денег на счете. паспорт 4550 487010, если нужен для заявки", "gold": "{\"tool\": \"get_balance\", \"args\": {}}"}
+{"text": "...", "intent": "add_service", "args": {}}
+{"msg": "меняю тариф на \"Про\". паспорт 4561 935230, если нужен для заявки", "label": {"tool": "change_tariff", "args": {"tariff_code": "Про"}}}
+{"dialog": "ладно срочно", "gold": "{\"tool\": \"smalltalk\", \"args\": {}}"}
+{"dialog": "весь список ваших тарифов пожалуйста", "gold": "{\"tool\": \"list_tariffs\", \"args\": {}}"}
+{"msg": "добрый день, переведите меня на \"Игровой\" пожалуйста", "label": {"tool": "change_tariff", "args": {"tariff_code": "Игровой"}}}
+{"ts": "2026-07-18T20:35:00", "text": "подскажите мой тариф срочно", "intent": "get_my_tariff", "args": {}}
+{"msg": "алло, добрый день! как разблокировать номер, разберитесь пожалуйста срочно", "label": {"tool": "create_ticket", "args": {"topic": "other"}}}
+{"msg": "алло, где посмотреть мой тарифный план", "label": {"tool": "get_my_tariff", "args": {}}}
+{"text": "хочу перейти на тариф «Игровой»", "intent": "change_tariff"}
+{"dialog": "здравствуйте, симка умерла", "gold": "{\"tool\": \"create_ticket\", \"args\": {\"topic\": \"sim_card\"}}"}
+{"msg": "здравствуйте, хочу подключить \"Роуминг\" пожалуйста", "label": {"tool": "add_service", "args": {"service_name": "Роуминг"}}}
+{"ts": "2026-04-20T17:53:00", "text": "здравствуйте, надо \"Роуминг\", сделайте!", "intent": "add_service", "args": {"service_name": "Роуминг"}}
+{"ts": "2026-07-26T10:24:00", "text": "алло, хочу подключить \"Музыка\" пожалуйста", "intent": "add_service", "args": {"service_name": "Музыка"}}
+{"ts": "2026-01-18T22:32:00", "text": "добрый день, добрый день пожалуйста. пишите на anna_p@mail.ru", "intent": "smalltalk", "args": {}}
+{"ts": "2026-08-13T11:47:00", "text": "меняю тариф на \"Про\" заранее спасибо", "intent": "change_tariff", "args": {"tariff_code": "Про"}}
+{"dialog": "алло, мой действующий план заранее спасибо", "gold": "{\"tool\": \"get_my_tariff\", \"args\": {}}"}
+{"ts": "2026-06-13T21:44:00", "text": "дайте перечень тарифов срочно. договор № 534-3649", "intent": "list_tariffs", "args": {}}
+{"text": "-", "intent": "list_tariffs", "args": {}}
+{"dialog": "добрый день, и вам всего хорошего срочно. паспорт 4514 231129, если нужен для заявки", "gold": "{\"tool\": \"smalltalk\", \"args\": {}}"}
+{"dialog": "оператор, хочу перейти на тариф \"Семейный\" срочно", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Семейный\"}}"}
+{"msg": "оператор, что есть кроме моего тарифа заранее спасибо. мой номер +7 949 785-20-20, разбирайтесь", "label": {"tool": "list_tariffs", "args": {}}}
+{"msg": "покажите доступные тарифные планы", "label": {"tool": "list_tariffs", "args": {}}}
+{"text": "проверка связи", "intent": "add_service", "args": {}}
+{"ts": "2026-02-13T13:34:00", "text": "добрый день! симка умерла, разберитесь пожалуйста срочно", "intent": "create_ticket", "args": {"topic": "sim_card"}}
+{"dialog": "здравствуйте, каким планом пользуюсь", "gold": "{\"tool\": \"get_my_tariff\", \"args\": {}}"}
+{"msg": "добрый день, ау, вы там есть? пожалуйста", "label": {"tool": "smalltalk", "args": {}}}
+{"dialog": "здравствуйте, меняю тариф на \"Игровой\".", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Игровой\"}}"}
+{"msg": "алло, весь список ваших тарифов заранее спасибо", "label": {"tool": "list_tariffs", "args": {}}}
+{"dialog": "добрый день, ясно, спасибо.", "gold": "{\"tool\": \"smalltalk\", \"args\": {}}"}
+{"msg": "добрый день, ау, вы там есть?", "label": {"tool": "smalltalk", "args": {}}}
+{"ts": "2026-04-16T11:16:00", "text": "поставьте мне \"Игровой\" срочно", "intent": "change_tariff", "args": {"tariff_code": "Игровой"}}
+{"dialog": "оператор, как мне сменить тариф на \"Базовый\"", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Базовый\"}}"}
+{"ts": "2026-05-14T21:37:00", "text": "перевести номер на тарифный план \"Игровой\"!", "intent": "change_tariff", "args": {"tariff_code": "Игровой"}}
+{"msg": "хочу перейти на тариф \"Семейный\"", "label": {"tool": "change_tariff", "args": {"tariff_code": "Семейный"}}}
+{"ts": "2026-09-26T12:14:00", "text": "сколько у меня на счету?.", "intent": "get_balance", "args": {}}
+{"ts": "2026-01-10T17:26:00", "text": "здравствуйте, как мне сменить тариф на \"Игровой\" срочно. пишите на marina.s@mail.ru", "intent": "change_tariff", "args": {"tariff_code": "Игровой"}}
+{"msg": "пока заранее спасибо", "label": {"tool": "smalltalk", "args": {}}}
+{"ts": "2026-06-27T16:34:00", "text": "здравствуйте, а можно я буду на \"Семейный\"?", "intent": "change_tariff", "args": {"tariff_code": "Семейный"}}
+{"ts": "2026-01-16T15:17:00", "text": "баланс нулевой или нет? пожалуйста. договор № 588-5863", "intent": "get_balance", "args": {}}
+{"dialog": "здравствуйте, переведите меня на \"Про\"", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Про\"}}"}
+{"ts": "2026-03-17T22:47:00", "text": "смени мне тариф на \"Базовый\" срочно. договор № 512-8954", "intent": "change_tariff", "args": {"tariff_code": "Базовый"}}
+{"ts": "2026-05-22T17:54:00", "text": "мне надо на \"Игровой\" перейти.. пишите на marina.s@mail.ru", "intent": "change_tariff", "args": {"tariff_code": "Игровой"}}
+{"ts": "2026-07-23T13:49:00", "text": "сеть теряется постоянно, уже целый день так.", "intent": "create_ticket", "args": {"topic": "no_signal"}}
+{"ts": "2026-04-20T16:19:00", "text": "перевести номер на тарифный план \"Базовый\".. мой номер +7 957 135-92-92, разбирайтесь", "intent": "change_tariff", "args": {"tariff_code": "Базовый"}}
+{"dialog": "здравствуйте, поставьте мне \"Семейный\"!", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Семейный\"}}"}
+{"ts": "2026-07-15T20:29:00", "text": "дайте перечень тарифов!", "intent": "list_tariffs", "args": {}}
+{"dialog": "здравствуйте, проверить баланс", "gold": "{\"tool\": \"get_balance\", \"args\": {}}"}
+{"msg": "здравствуйте, активируйте услугу \"Роуминг\" заранее спасибо", "label": {"tool": "add_service", "args": {"service_name": "Роуминг"}}}
+{"dialog": "добавьте мне \"Роуминг\"!", "gold": "{\"tool\": \"add_service\", \"args\": {\"service_name\": \"Роуминг\"}}"}
+{"msg": "оператор, какие есть варианты тарифов", "label": {"tool": "list_tariffs", "args": {}}}
+{"dialog": "подключите мне тариф \"Про\", пожалуйста срочно. пишите на marina.s@mail.ru", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Про\"}}"}
+{"msg": "здравствуйте, хочу перейти на тариф \"Игровой\"!", "label": {"tool": "change_tariff", "args": {"tariff_code": "Игровой"}}}
+{"msg": "алло, меняю тариф на \"Игровой\"!", "label": {"tool": "change_tariff", "args": {"tariff_code": "Игровой"}}}
+{"msg": "добрый день, меняю тариф на \"Базовый\"!", "label": {"tool": "change_tariff", "args": {"tariff_code": "Базовый"}}}
+{"ts": "2026-04-28T18:18:00", "text": "добрый день, смени мне тариф на \"Семейный\".", "intent": "change_tariff", "args": {"tariff_code": "Семейный"}}
+{"msg": "меняю тариф на \"Базовый\"!", "label": {"tool": "change_tariff", "args": {"tariff_code": "Базовый"}}}
+{"ts": "2026-08-12T14:24:00", "text": "добрый день, сколько денег на счете пожалуйста", "intent": "get_balance", "args": {}}
+{"ts": "2026-01-10T19:49:00", "text": "алло, перевести номер на тарифный план \"Семейный\" срочно", "intent": "change_tariff", "args": {"tariff_code": "Семейный"}}
+{"dialog": "на каком я тарифе? пожалуйста", "gold": "{\"tool\": \"get_my_tariff\", \"args\": {}}"}
+{"dialog": "оператор, мой текущий тариф", "gold": "{\"tool\": \"get_my_tariff\", \"args\": {}}"}
+{"ts": "2026-01-24T13:58:00", "text": "оператор, на каком я тарифе?. договор № 522-7343", "intent": "get_my_tariff", "args": {}}
+{"dialog": "добрый день, скольк осталоось денег пожалуйста", "gold": "{\"tool\": \"get_balance\", \"args\": {}}"}
+{"ts": "2026-05-28T19:38:00", "text": "здравствуйте, меняю тариф на \"Про\"", "intent": "change_tariff", "args": {"tariff_code": "Про"}}
+{"msg": "мой действующий план.", "label": {"tool": "get_my_tariff", "args": {}}}
+{"dialog": "добрый день, активируйте услугу \"Антивирус\" заранее спасибо", "gold": "{\"tool\": \"add_service\", \"args\": {\"service_name\": \"Антивирус\"}}"}
+{"text": "asdf", "intent": "create_ticket", "args": {}}
+{"text": "test", "intent": "get_balance", "args": {}}
+{"ts": "2026-05-24T12:55:00", "text": "алло, и вам всего хорошего", "intent": "smalltalk", "args": {}}
+{"msg": "перевести номер на тарифный план \"Игровой\" заранее спасибо. договор № 541-3687", "label": {"tool": "change_tariff", "args": {"tariff_code": "Игровой"}}}
+{"dialog": "интернет не работает, уже целый день так!", "gold": "{\"tool\": \"create_ticket\", \"args\": {\"topic\": \"internet_down\"}}"}
+{"msg": "оператор, какой у меня баланс?!. мой номер +7 925 726-14-14, разбирайтесь", "label": {"tool": "get_balance", "args": {}}}
+{"ts": "2026-05-24T14:34:00", "text": "оператор, мой текущий тариф заранее спасибо", "intent": "get_my_tariff", "args": {}}
+{"dialog": "алло, как мне сменить тариф на \"Базовый\" заранее спасибо. мой номер +7 995 343-26-26, разбирайтесь", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Базовый\"}}"}
+{"dialog": "здравствуйте, весь список ваших тарифов", "gold": "{\"tool\": \"list_tariffs\", \"args\": {}}"}
+{"dialog": "опять за что вообще списание?, сколько можно срочно", "gold": "{\"tool\": \"create_ticket\", \"args\": {\"topic\": \"billing_dispute\"}}"}
+{"ts": "2026-03-15T14:44:00", "text": "оператор, мне надо на \"Базовый\" перейти срочно. мой номер +7 933 230-29-29, разбирайтесь", "intent": "change_tariff", "args": {"tariff_code": "Базовый"}}
+{"msg": "что у вас по тарифам? пожалуйста", "label": {"tool": "list_tariffs", "args": {}}}
+{"dialog": "мой текущий тариф.. договор № 594-3267", "gold": "{\"tool\": \"get_my_tariff\", \"args\": {}}"}
+{"msg": "перевести номер на тарифный план \"Семейный\". мой номер +7 946 392-10-10, разбирайтесь", "label": {"tool": "change_tariff", "args": {"tariff_code": "Семейный"}}}
+{"dialog": "а можно я буду на \"Про\"?", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Про\"}}"}
+{"dialog": "алло, что у меня подключено из тарифов?!", "gold": "{\"tool\": \"get_my_tariff\", \"args\": {}}"}
+{"msg": "здравствуйте, сеть есть, а интернет не грузится, уже целый день так пожалуйста. договор № 504-8049", "label": {"tool": "create_ticket", "args": {"topic": "internet_down"}}}
+{"dialog": "алло, какие тарифы есть?!", "gold": "{\"tool\": \"list_tariffs\", \"args\": {}}"}
+{"ts": "2026-07-10T20:42:00", "text": "как мне сменить тариф на \"Про\".", "intent": "change_tariff", "args": {"tariff_code": "Про"}}
+{"dialog": "алло, хочу перейти на тариф \"Базовый\" пожалуйста", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Базовый\"}}"}
+{"msg": "добрый день!", "label": {"tool": "smalltalk", "args": {}}}
+{"ts": "2026-08-11T11:40:00", "text": "а можно я буду на \"Игровой\"?!", "intent": "change_tariff", "args": {"tariff_code": "Игровой"}}
+{"ts": "2026-02-11T21:33:00", "text": "добрый день, переведите меня на \"Про\" срочно", "intent": "change_tariff", "args": {"tariff_code": "Про"}}
+{"msg": "есть ли деньги на счету", "label": {"tool": "get_balance", "args": {}}}
+{"dialog": "оператор, подключи опцию \"Антивирус\"!", "gold": "{\"tool\": \"add_service\", \"args\": {\"service_name\": \"Антивирус\"}}"}
+{"msg": "здравствуйте, проверьте, сколько средств", "label": {"tool": "get_balance", "args": {}}}
+{"dialog": "проверьте, сколько средств.", "gold": "{\"tool\": \"get_balance\", \"args\": {}}"}
+{"ts": "2026-06-14T9:50:00", "text": "здравствуйте, всего доброго срочно", "intent": "smalltalk", "args": {}}
+{"msg": "ага, понятно!", "label": {"tool": "smalltalk", "args": {}}}
+{"ts": "2026-09-25T15:17:00", "text": "оператор, ясно, спасибо заранее спасибо", "intent": "smalltalk", "args": {}}
+{"ts": "2026-09-23T14:20:00", "text": "алло, меняю тариф на \"Игровой\".", "intent": "change_tariff", "args": {"tariff_code": "Игровой"}}
+{"msg": "добрый день, хочу перейти на тариф \"Игровой\"!", "label": {"tool": "change_tariff", "args": {"tariff_code": "Игровой"}}}
+{"dialog": "здравствуйте, смени мне тариф на \"Про\"", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Про\"}}"}
+{"msg": "добрый день, переведите меня на \"Базовый\" заранее спасибо", "label": {"tool": "change_tariff", "args": {"tariff_code": "Базовый"}}}
+{"dialog": "алло, мне бы \"Роуминг\" приложить к тарифу пожалуйста. договор № 519-2351", "gold": "{\"tool\": \"add_service\", \"args\": {\"service_name\": \"Роуминг\"}}"}
+{"ts": "2026-09-22T11:44:00", "text": "здравствуйте, угу", "intent": "smalltalk", "args": {}}
+{"ts": "2026-07-15T20:29:00", "text": "дайте перечень тарифов!", "intent": "list_tariffs", "args": {}}
+{"ts": "2026-05-18T12:19:00", "text": "оператор, как мне сменить тариф на \"Семейный\"", "intent": "change_tariff", "args": {"tariff_code": "Семейный"}}
+{"ts": "2026-03-23T11:16:00", "text": "ясно, спасибо.. мой номер +7 918 682-54-54, разбирайтесь", "intent": "smalltalk", "args": {}}
+{"msg": "добрый день, хочу перейти на тариф \"Семейный\"", "label": {"tool": "change_tariff", "args": {"tariff_code": "Семейный"}}}
+{"ts": "2026-07-25T20:54:00", "text": "добрый день, хочу перейти на тариф \"Базовый\" срочно", "intent": "change_tariff", "args": {"tariff_code": "Базовый"}}
+{"ts": "2026-05-16T14:52:00", "text": "алло, привет", "intent": "smalltalk", "args": {}}
+{"msg": "пишу вам, потому что сеть есть, а интернет не грузится заранее спасибо", "label": {"tool": "create_ticket", "args": {"topic": "internet_down"}}}
+{"dialog": "здравствуйте, какие планы подключения есть пожалуйста", "gold": "{\"tool\": \"list_tariffs\", \"args\": {}}"}
+{"dialog": "добрый день! списали лишние деньги, разберитесь пожалуйста", "gold": "{\"tool\": \"create_ticket\", \"args\": {\"topic\": \"billing_dispute\"}}"}
+{"dialog": "алло, поставьте мне \"Про\" срочно", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Про\"}}"}
+{"msg": "какой тарифный план у моего номера", "label": {"tool": "get_my_tariff", "args": {}}}
+{"dialog": "здравствуйте, пишу вам, потому что нет интернета на телефоне!", "gold": "{\"tool\": \"create_ticket\", \"args\": {\"topic\": \"internet_down\"}}"}
+{"ts": "2026-09-26T18:52:00", "text": "перевести номер на тарифный план \"Игровой\".", "intent": "change_tariff", "args": {"tariff_code": "Игровой"}}
+{"msg": "алло, какой у меня баланс? пожалуйста", "label": {"tool": "get_balance", "args": {}}}
+{"dialog": "здравствуйте, ладно.", "gold": "{\"tool\": \"smalltalk\", \"args\": {}}"}
+{"ts": "2026-03-15T14:44:00", "text": "оператор, мне надо на \"Базовый\" перейти срочно. мой номер +7 933 230-29-29, разбирайтесь", "intent": "change_tariff", "args": {"tariff_code": "Базовый"}}
+{"dialog": "здравствуйте, меняю тариф на \"Про\".. мой номер +7 990 383-29-29, разбирайтесь", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Про\"}}"}
+{"ts": "2026-06-26T12:42:00", "text": "подключи опцию \"Антивирус\"", "intent": "add_service", "args": {"service_name": "Антивирус"}}
+{"msg": "алло, какие тарифные планы доступны срочно. паспорт 4532 757354, если нужен для заявки", "label": {"tool": "list_tariffs", "args": {}}}
+{"msg": "подскажите мой тариф пожалуйста", "label": {"tool": "get_my_tariff", "args": {}}}
+{"msg": "алло, это бот? пожалуйста", "label": {"tool": "smalltalk", "args": {}}}
+{"msg": "добавьте мне \"Роуминг\". пишите на ivanov1985@mail.ru", "label": {"tool": "add_service", "args": {"service_name": "Роуминг"}}}
+{"msg": "оператор, подключите мне тариф \"Про\", пожалуйста!", "label": {"tool": "change_tariff", "args": {"tariff_code": "Про"}}}
+{"dialog": "оператор, мне надо на \"Про\" перейти пожалуйста", "gold": "{\"tool\": \"change_tariff\", \"args\": {\"tariff_code\": \"Про\"}}"}
+{"msg": "ясно, спасибо срочно. паспорт 4536 335757, если нужен для заявки", "label": {"tool": "smalltalk", "args": {}}}
+{"ts": "2026-02-12T22:38:00", "text": "угу", "intent": "smalltalk", "args": {}}
+{"dialog": "какой у меня сейчас тариф?.", "gold": "{\"tool\": \"get_my_tariff\", \"args\": {}}"}
+{"msg": "добрый день, есть ли деньги на счету. договор № 579-5399", "label": {"tool": "get_balance", "args": {}}}
+{"dialog": "какие тарифные планы доступны заранее спасибо", "gold": "{\"tool\": \"list_tariffs\", \"args\": {}}"}
+{"msg": "покажите доступные тарифные планы", "label": {"tool": "list_tariffs", "args": {}}}
+{"msg": "здравствуйте, что у вас по тарифам? заранее спасибо", "label": {"tool": "list_tariffs", "args": {}}}
+{"dialog": "включите услугу \"Антивирус\".", "gold": "{\"tool\": \"add_service\", \"args\": {\"service_name\": \"Антивирус\"}}"}
+{"msg": "оператор, какой тарифный план у моего номера заранее спасибо", "label": {"tool": "get_my_tariff", "args": {}}}
+{"ts": "2026-01-12T18:12:00", "text": "оператор, баланс покажи. договор № 594-8052", "intent": "get_balance", "args": {}}

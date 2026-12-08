@@ -1,0 +1,24 @@
+{
+  "verdict": "deploy",
+  "checks": {
+    "json_valid": {
+      "base": 1.0,
+      "tuned": 1.0,
+      "threshold": 0.95,
+      "ok": true
+    },
+    "tool_acc": {
+      "base": 0.575,
+      "tuned": 0.9,
+      "threshold": 0.85,
+      "ok": true
+    },
+    "args_acc": {
+      "base": 0.3,
+      "tuned": 0.9,
+      "threshold": 0.75,
+      "ok": true
+    }
+  },
+  "note": "deploy — модель выкатываем на canary; hold — возвращаемся к данным"
+}

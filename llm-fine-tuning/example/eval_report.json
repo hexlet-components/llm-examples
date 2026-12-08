@@ -1,0 +1,64 @@
+{
+  "model": "mlx-community/Qwen3-1.7B-4bit",
+  "adapter": null,
+  "backend": "mlx",
+  "n": 120,
+  "json_valid": 1.0,
+  "tool_acc": 0.575,
+  "args_acc": 0.3,
+  "tool_acc_per_class": {
+    "add_service": 0.467,
+    "change_tariff": 0.25,
+    "create_ticket": 0.071,
+    "get_balance": 0.867,
+    "get_my_tariff": 0.733,
+    "list_tariffs": 0.8,
+    "smalltalk": 1.0
+  },
+  "bad_samples": [
+    {
+      "text": "менеджер, денежка есть?!!",
+      "gold": {
+        "tool": "get_balance",
+        "args": {}
+      },
+      "pred": "{\"tool\": \"smalltalk\", \"args\": {\"text\": \"менеджер, денежка есть?!!\"}}"
+    },
+    {
+      "text": "менеджер, писал уже, но не регистрируется сим-карта",
+      "gold": {
+        "tool": "create_ticket",
+        "args": {
+          "topic": "sim_card"
+        }
+      },
+      "pred": "{\"tool\": \"get_my_tariff\", \"args\": {}}"
+    },
+    {
+      "text": "суппорт, хочу посмотреть ваши предложения помогите",
+      "gold": {
+        "tool": "list_tariffs",
+        "args": {}
+      },
+      "pred": "{\"tool\": \"smalltalk\", \"args\": {\"message\": \"Хочешь посмотреть наши предложения?\"}}"
+    },
+    {
+      "text": "чем я пользуюсь сейчас? ...",
+      "gold": {
+        "tool": "get_my_tariff",
+        "args": {}
+      },
+      "pred": "{\"tool\": \"smalltalk\", \"args\": {\"query\": \"чем я пользуюсь сейчас?\"}}"
+    },
+    {
+      "text": "менеджер, писал уже, но ни палочки на экране",
+      "gold": {
+        "tool": "create_ticket",
+        "args": {
+          "topic": "no_signal"
+        }
+      },
+      "pred": "{\"tool\": \"smalltalk\", \"args\": {\"text\": \"менеджер, писал уже, но ни палочки на экране\"}}"
+    }
+  ]
+}

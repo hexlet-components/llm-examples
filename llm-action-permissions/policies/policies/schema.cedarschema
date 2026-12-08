@@ -1,0 +1,47 @@
+// Cedar action schema: действия агента мобильного оператора.
+//
+// Субъектные факты (sub, role, scopes) едут в context.input: PyO3-биндинг
+// dogwood-py не передаёт атрибуты entity, поэтому PDP собирает input сам —
+// вместе с данными вызова. pending_id агент присваивает карточке до
+// запроса prepare: так событие подготовки несёт идентификатор, и «да»
+// bind'ится политикой к конкретной карточке. Типы — закрытые записи:
+// лишних ключей в контракте нет, идентичность в аргументах отлавливает
+// guard в политике.
+namespace Tel {
+    type ReadInput = { sub: String, role: String, scopes: Set<String> };
+    type PrepareInput = { tariff: String, pending_id: String, sub: String, role: String, scopes: Set<String> };
+    type ConfirmInput = { tariff: String, pending_id: String, sub: String, role: String, scopes: Set<String> };
+    type ExecuteInput = { tariff: String, pending_id: String, sub: String, role: String, scopes: Set<String> };
+
+    entity OAuthUser;
+    entity Gateway;
+
+    action "GetTariff" appliesTo {
+        principal: [OAuthUser],
+        resource: [Gateway],
+        context: { input: ReadInput }
+    };
+
+    // Подготовка карточки смены тарифа (ничего не исполняет).
+    action "Prepare" appliesTo {
+        principal: [OAuthUser],
+        resource: [Gateway],
+        context: { input: PrepareInput }
+    };
+
+    // Синтетическое действие: «да» пользователя по конкретной карточке.
+    // Разрешается только если та же карточка была недавно подготовлена
+    // (см. tariff.dw); само по себе ничего не исполняет — но его событие
+    // открывает путь к Execute.
+    action "ConfirmCard" appliesTo {
+        principal: [OAuthUser],
+        resource: [Gateway],
+        context: { input: ConfirmInput }
+    };
+
+    action "Execute" appliesTo {
+        principal: [OAuthUser],
+        resource: [Gateway],
+        context: { input: ExecuteInput }
+    };
+}

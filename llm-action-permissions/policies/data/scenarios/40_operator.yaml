@@ -1,0 +1,7 @@
+name: оператор — write-путь закрыт ролью
+user: olga
+steps:
+  - say: хочу поменять тариф на Игровой
+expect:
+  outcomes: ["denied:role_has_no_write"]
+  tariff_after: Базовый

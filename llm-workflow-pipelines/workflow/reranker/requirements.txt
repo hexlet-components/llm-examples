@@ -1,0 +1,1 @@
+yandex-ai-studio-sdk>=0.22.0

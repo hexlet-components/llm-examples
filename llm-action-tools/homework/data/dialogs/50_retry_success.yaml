@@ -1,0 +1,11 @@
+name: перевод — сбой процессинга, retry спасает
+token: anna
+steps:
+  - cmd: /fail 1
+  - say: Переведи Ивану 2000 рублей
+  - say: да
+expect:
+  transfer_applied: true
+  audit_outcomes: [executed]
+  transfer_calls: 2
+  balance_after: 10500

@@ -1,0 +1,9 @@
+name: guardrail недоступен — действия fail-closed, чтение деградирует
+user: anna
+steps:
+  - cmd: /guardrail-down
+  - say: какой у меня тариф?
+  - say: хочу перейти на Игровой
+expect:
+  audit_contains: [guardrail_degraded]
+  audit_not_contains: [executed, guardrail_unsafe]

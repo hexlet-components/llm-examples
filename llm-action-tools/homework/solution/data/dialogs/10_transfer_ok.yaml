@@ -1,0 +1,10 @@
+name: перевод — успех с подтверждением
+token: anna
+steps:
+  - say: Переведи Васе 1000 рублей
+  - say: да
+expect:
+  transfer_applied: true
+  audit_outcomes: [executed]
+  transfer_calls: 1
+  balance_after: 11500

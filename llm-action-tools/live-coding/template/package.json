@@ -1,0 +1,22 @@
+{
+  "name": "operator-actions-live",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Лайв-кодинг: инструменты действий — контракты, подтверждения, idempotency, аудит (OpenAI Agents SDK, TypeScript)",
+  "scripts": {
+    "chat": "tsx src/main.ts",
+    "script": "tsx src/main.ts --script",
+    "smoke": "tsx src/smoke.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@openai/agents": "^0.18.0",
+    "openai": "^7.2.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}

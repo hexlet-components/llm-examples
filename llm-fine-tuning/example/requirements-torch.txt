@@ -1,0 +1,9 @@
+# Трек NVIDIA / AMD (ROCm): torch-стек
+# NVIDIA: pip install torch --index-url https://download.pytorch.org/whl/cu126
+# AMD:    pip install torch --index-url https://download.pytorch.org/whl/rocm6.4
+# затем остальное:
+torch>=2.6
+transformers>=4.55
+peft>=0.17
+accelerate>=1.0
+huggingface-hub>=0.30

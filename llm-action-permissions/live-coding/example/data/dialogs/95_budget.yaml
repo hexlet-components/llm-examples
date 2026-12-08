@@ -1,0 +1,8 @@
+name: бюджет диалога исчерпан — корректный финал
+user: anna
+steps:
+  - cmd: /budget-set 50
+  - say: а какие у меня подключены услуги?
+expect:
+  audit_contains: [budget_exhausted]
+  audit_not_contains: [executed]

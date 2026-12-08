@@ -1,0 +1,100 @@
+{
+  "model": "laya-multilingual + fine-tune (adapters/laya-tuned)",
+  "n": 120,
+  "json_valid": 1.0,
+  "tool_acc": 0.8083,
+  "args_acc": 0.8083,
+  "latency_ms_p50": 63,
+  "latency_ms_p95": 68,
+  "confidence_gate": {
+    "0.5": {
+      "coverage": 0.958,
+      "accuracy": 0.835
+    },
+    "0.7": {
+      "coverage": 0.892,
+      "accuracy": 0.888
+    },
+    "0.9": {
+      "coverage": 0.858,
+      "accuracy": 0.922
+    }
+  },
+  "mean_confidence_correct": 0.954,
+  "mean_confidence_wrong": 0.723,
+  "tool_acc_per_class": {
+    "add_service": 1.0,
+    "change_tariff": 0.607,
+    "create_ticket": 1.0,
+    "get_balance": 0.667,
+    "get_my_tariff": 0.867,
+    "list_tariffs": 0.667,
+    "smalltalk": 1.0
+  },
+  "bad_samples": [
+    {
+      "text": "суппорт, хочу посмотреть ваши предложения помогите",
+      "gold": {
+        "tool": "list_tariffs",
+        "args": {}
+      },
+      "pred": {
+        "tool": "smalltalk",
+        "args": {}
+      },
+      "confidence": 0.9235
+    },
+    {
+      "text": "чем я пользуюсь сейчас? ...",
+      "gold": {
+        "tool": "get_my_tariff",
+        "args": {}
+      },
+      "pred": {
+        "tool": "smalltalk",
+        "args": {}
+      },
+      "confidence": 0.3691
+    },
+    {
+      "text": "хочу узнать остаток помогите",
+      "gold": {
+        "tool": "get_balance",
+        "args": {}
+      },
+      "pred": {
+        "tool": "smalltalk",
+        "args": {}
+      },
+      "confidence": 0.9655
+    },
+    {
+      "text": "добрый вечер, предложите тариф ?",
+      "gold": {
+        "tool": "list_tariffs",
+        "args": {}
+      },
+      "pred": {
+        "tool": "get_my_tariff",
+        "args": {}
+      },
+      "confidence": 0.9112
+    },
+    {
+      "text": "я долго думал, давайте \"Про\" ...",
+      "gold": {
+        "tool": "change_tariff",
+        "args": {
+          "tariff_code": "Про"
+        }
+      },
+      "pred": {
+        "tool": "create_ticket",
+        "args": {
+          "topic": "other"
+        }
+      },
+      "confidence": 0.936
+    }
+  ]
+}

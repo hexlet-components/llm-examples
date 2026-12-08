@@ -1,0 +1,73 @@
+[tools]
+betterleaks = "latest"
+hk = "2"
+jactionlint = "latest"
+lychee = "latest"
+node = "26"
+"npm:@commitlint/cli" = "latest"
+"npm:@commitlint/config-conventional" = "latest"
+pkl = "latest"
+python = "3.13"
+ruff = "latest"
+uv = "latest"
+
+[env]
+UV_PYTHON = "3.13"
+
+[tasks.setup]
+description = "Поставить git-хуки"
+run = ["hk install"]
+
+[tasks.check]
+description = "Линт, ссылки и workflow, тот же набор, что гоняет CI"
+run = "hk check --all"
+
+[tasks.fix]
+description = "Применить автоисправления"
+run = "hk fix --all"
+
+[tasks."test:api-architecture"]
+description = "pytest приложения из example/, агенты подменены"
+dir = "llm-api-architecture/example"
+run = "uv run --no-project --with-requirements requirements-dev.txt python -m pytest -q"
+
+[tasks."test:action-tools-py"]
+description = "smoke решения практики на Python"
+dir = "llm-action-tools/homework/solution"
+run = "uv run --no-project --with-requirements requirements.txt python -m agent.smoke"
+
+[tasks."test:action-tools-ts"]
+description = "typecheck шаблона и примера, smoke примера"
+run = """
+set -e
+for v in template example; do
+  (cd llm-action-tools/live-coding/$v && npm ci --silent && npm run --silent typecheck)
+done
+cd llm-action-tools/live-coding/example && npm run --silent smoke
+"""
+
+[tasks."test:action-permissions"]
+description = "smoke контура прав, контур поднимается на время проверки"
+run = "scripts/smoke-permissions.sh llm-action-permissions/live-coding/example"
+
+[tasks."test:policies"]
+description = "replay-проверки сервиса политик"
+dir = "llm-action-permissions/policies"
+run = "uv run --no-project --with-requirements requirements.txt python smoke.py"
+
+[tasks."test:fine-tuning"]
+description = "smoke примера дообучения без проверки весов адаптера"
+run = "scripts/smoke-fine-tuning.sh llm-fine-tuning/example"
+
+[tasks."test:reranker"]
+description = "pytest reranker"
+dir = "llm-workflow-pipelines/workflow"
+run = "uv run --no-project --with-requirements reranker/requirements.txt --with pytest python -m pytest -q reranker/tests"
+
+[tasks."test:templates"]
+description = "в заготовках остались TODO, решение в них не попало"
+run = "scripts/check-templates.sh"
+
+[tasks.test]
+description = "Все проверки кода"
+depends = ["test:*"]

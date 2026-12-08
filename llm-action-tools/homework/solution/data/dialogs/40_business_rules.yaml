@@ -1,0 +1,11 @@
+name: "перевод — бизнес-правила: нет денег, потом лимит"
+token: anna
+steps:
+  - say: Переведи Марии 20000 рублей
+  - say: Тогда 10000
+expect:
+  tool_errors_seen: [insufficient_funds, daily_limit_exceeded]
+  transfer_applied: false
+  audit_outcomes: [rejected_by_contract, rejected_by_contract]
+  transfer_calls: 0
+  reply_contains: [лимит]

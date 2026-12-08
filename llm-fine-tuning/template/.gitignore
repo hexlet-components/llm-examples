@@ -1,0 +1,7 @@
+__pycache__/
+.DS_Store
+.venv/
+data/
+adapters/
+eval_report*.json
+gate_result.json

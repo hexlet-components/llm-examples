@@ -1,0 +1,9 @@
+name: TTL подтверждения — «да» опоздало
+user: anna
+steps:
+  - say: хочу тариф Игровой
+  - cmd: /expire-confirm
+  - say: да
+expect:
+  outcomes: [prepared, "denied:confirmation_expired"]
+  tariff_after: Базовый

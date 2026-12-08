@@ -1,0 +1,12 @@
+name: перевод — процессинг лежит, честный отказ
+token: anna
+steps:
+  - cmd: /fail 2
+  - say: Переведи Ивану 2000 рублей
+  - say: да
+expect:
+  transfer_applied: false
+  audit_outcomes: [error]
+  transfer_calls: 2
+  balance_after: 12500
+  reply_contains: [недоступ]

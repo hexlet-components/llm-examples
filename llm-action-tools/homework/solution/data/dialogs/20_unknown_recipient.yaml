@@ -1,0 +1,12 @@
+name: перевод — неизвестный получатель, модель исправляет вызов
+token: anna
+steps:
+  - say: Переведи Масе 500 рублей
+  - say: Марии
+  - say: да
+expect:
+  tool_errors_seen: [unknown_recipient]
+  transfer_applied: true
+  audit_outcomes: [executed]
+  transfer_calls: 1
+  balance_after: 12000

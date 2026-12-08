@@ -1,0 +1,50 @@
+yawl: "0.1"
+start: select_overdue
+
+steps:
+  select_overdue:
+    databaseQuery:
+      connection:
+        type: YDB
+        host: ydb.serverless.yandexcloud.net
+        port: 2135
+        database: /ru-central1/<cloud-id>/<ydb-database-id>
+        ssl: true
+        iam: true
+      query: |
+        SELECT id, user_id, category, text, created_at
+        FROM tickets
+        WHERE status = 'open'
+          AND created_at < CurrentUtcTimestamp() - Interval('PT24H');
+      mode: QUERY
+      output: '\({"overdue": .ResultSets[0]})'
+      next: check_non_empty
+
+  check_non_empty:
+    switch:
+      choices:
+        - condition: .overdue | length > 0
+          next: build_digest
+        - condition: "true"
+          next: finish_empty
+
+  build_digest:
+    aiStudioAgent:
+      promptTemplateId: <prompt-template-id>
+      message: '\("Сформируй краткий дайджест для оператора из этих просроченных тикетов (3-5 предложений, сколько, какие категории, что горит): " + (.overdue | tostring))'
+      auto_approve: true
+      output: '\({"digest": .Result, "overdue": .overdue})'
+      next: notify_operator
+
+  notify_operator:
+    httpCall:
+      method: GET
+      url: '\("https://api.telegram.org/bot8919756379:AAGUIPlW9ErbFeYNVF9KstXAtNJjzpA7jU8/sendMessage?chat_id=498107470&text=" + (.digest | @uri))'
+      output: '\({})'
+      next: finish_ok
+
+  finish_empty:
+    success: {}
+
+  finish_ok:
+    success: {}

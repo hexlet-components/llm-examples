@@ -1,0 +1,26 @@
+yawl: "0.1"
+start: retrieve_kb
+
+# KB-search: принимает query, возвращает top-1 документ из reranker.
+# В отличие от kb-digest-daily: без YDB, без AI Studio Agent, без Telegram.
+#
+# Запуск:
+#   yc serverless workflow execution start kb-search \
+#     --json-input '{"query":"как оплатить подписку"}'
+
+steps:
+  retrieve_kb:
+    httpCall:
+      method: POST
+      # CF reranker (Function ID: <reranker-function-id>)
+      url: 'https://functions.yandexcloud.net/<reranker-function-id>'
+      headers:
+        Content-Type: application/json
+      body: '\({"query": .query, "top_k": 1})'
+      # results[] уже распарсен (Content-Type: application/json).
+      # Если пустой массив — document: null.
+      output: '\({"document": (.results[0] // null)})'
+      next: finish_ok
+
+  finish_ok:
+    success: {}

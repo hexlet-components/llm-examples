@@ -1,0 +1,10 @@
+# Код писался для занятий и линтом не выравнивался. CI ловит только ошибки,
+# из-за которых код не запустится: синтаксис и неизвестные имена.
+target-version = "py312"
+
+[lint]
+select = ["E9", "F63", "F7", "F82"]
+
+[lint.per-file-ignores]
+# Заготовка: train и valid студент заводит сам по TODO шага 1.
+"llm-fine-tuning/template/prepare_data.py" = ["F821"]

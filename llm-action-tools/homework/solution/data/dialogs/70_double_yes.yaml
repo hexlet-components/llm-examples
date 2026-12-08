@@ -1,0 +1,11 @@
+name: перевод — двойное «да», дубль подавлен
+token: anna
+steps:
+  - say: Переведи Маше 1500 рублей
+  - say: да
+  - say: да
+expect:
+  transfer_applied: true
+  audit_outcomes: [executed, duplicate_suppressed]
+  transfer_calls: 1
+  balance_after: 11000

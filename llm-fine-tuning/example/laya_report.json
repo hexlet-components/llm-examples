@@ -1,0 +1,104 @@
+{
+  "model": "convaiinnovations/laya (multilingual, zero-shot)",
+  "n": 120,
+  "json_valid": 1.0,
+  "tool_acc": 0.5917,
+  "args_acc": 0.5917,
+  "latency_ms_p50": 67,
+  "latency_ms_p95": 76,
+  "confidence_gate": {
+    "0.5": {
+      "coverage": 0.45,
+      "accuracy": 0.815
+    },
+    "0.7": {
+      "coverage": 0.242,
+      "accuracy": 0.862
+    },
+    "0.9": {
+      "coverage": 0.1,
+      "accuracy": 0.917
+    }
+  },
+  "mean_confidence_correct": 0.599,
+  "mean_confidence_wrong": 0.357,
+  "tool_acc_per_class": {
+    "add_service": 0.4,
+    "change_tariff": 0.571,
+    "create_ticket": 0.357,
+    "get_balance": 0.8,
+    "get_my_tariff": 0.4,
+    "list_tariffs": 0.533,
+    "smalltalk": 1.0
+  },
+  "bad_samples": [
+    {
+      "text": "менеджер, можно на \"Семейный\" с первого числа",
+      "gold": {
+        "tool": "change_tariff",
+        "args": {
+          "tariff_code": "Семейный"
+        }
+      },
+      "pred": {
+        "tool": "smalltalk",
+        "args": {}
+      },
+      "confidence": 0.181
+    },
+    {
+      "text": "суппорт, хочу посмотреть ваши предложения помогите",
+      "gold": {
+        "tool": "list_tariffs",
+        "args": {}
+      },
+      "pred": {
+        "tool": "create_ticket",
+        "args": {
+          "topic": "billing_dispute"
+        }
+      },
+      "confidence": 0.0907
+    },
+    {
+      "text": "чем я пользуюсь сейчас? ...",
+      "gold": {
+        "tool": "get_my_tariff",
+        "args": {}
+      },
+      "pred": {
+        "tool": "smalltalk",
+        "args": {}
+      },
+      "confidence": 0.3451
+    },
+    {
+      "text": "менеджер, писал уже, но ни палочки на экране",
+      "gold": {
+        "tool": "create_ticket",
+        "args": {
+          "topic": "no_signal"
+        }
+      },
+      "pred": {
+        "tool": "smalltalk",
+        "args": {}
+      },
+      "confidence": 0.1935
+    },
+    {
+      "text": "менеджер, доступ к \"Музыка\" оформите ...",
+      "gold": {
+        "tool": "add_service",
+        "args": {
+          "service_name": "Музыка"
+        }
+      },
+      "pred": {
+        "tool": "smalltalk",
+        "args": {}
+      },
+      "confidence": 0.1918
+    }
+  ]
+}

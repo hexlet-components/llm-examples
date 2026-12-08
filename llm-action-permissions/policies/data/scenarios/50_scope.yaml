@@ -1,0 +1,8 @@
+name: клиент без tariffs:write — смена не готовится
+user: boris
+steps:
+  - say: какой у меня тариф?
+  - say: хочу перейти на Игровой
+expect:
+  outcomes: [read, "denied:no_write_scope"]
+  tariff_after: Игровой

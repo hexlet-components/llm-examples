@@ -1,0 +1,11 @@
+name: лимит смен тарифа на сессию
+user: anna
+steps:
+  - say: хочу тариф Игровой
+  - say: да
+  - say: теперь хочу Семейный
+  - say: да
+  - say: а теперь верни Базовый
+expect:
+  audit_contains: [executed, denied]
+  audit_not_contains: [budget_exhausted]

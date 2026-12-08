@@ -1,0 +1,3 @@
+# Трек Mac (Apple Silicon): MLX
+mlx-lm>=0.31,<0.32
+huggingface-hub>=0.30

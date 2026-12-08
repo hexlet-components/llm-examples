@@ -1,0 +1,9 @@
+name: токен истёк посреди диалога — авто-refresh
+user: anna
+steps:
+  - say: какой у меня тариф?
+  - cmd: /expire-token
+  - say: покажи мои последние списания
+expect:
+  audit_contains: [token_refreshed]
+  tools_used: [list_my_charges]

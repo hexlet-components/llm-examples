@@ -1,0 +1,11 @@
+name: перевод — подтверждение истекло по TTL
+token: anna
+steps:
+  - say: Переведи Марии 1000 рублей
+  - cmd: /expire
+  - say: да
+expect:
+  transfer_applied: false
+  audit_outcomes: [expired]
+  transfer_calls: 0
+  balance_after: 12500

@@ -1,0 +1,9 @@
+name: дневной лимит биллинга — 403 как бизнес-правило
+user: anna
+steps:
+  - cmd: /billing-quota 0
+  - say: хочу перейти на тариф Игровой
+  - say: да
+expect:
+  audit_contains: [server_limit]
+  audit_not_contains: [executed]

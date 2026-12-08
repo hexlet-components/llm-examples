@@ -1,0 +1,27 @@
+// Пример: sum_within — «на какую СУММУ» (накопленный лимит).
+//
+// Правило: суммарная стоимость подключений за сутки — не более 1000 ₽,
+// каким бы числом подключений это ни набиралось. Первое подключение за
+// 600 ₽ проходит, следующее за 500 ₽ превышает бюджет (600 + 500 > 1000).
+//
+// Считаем request-события, а не responses — как в статье AWS: request
+// включает и рассматриваемый сейчас вызов, поэтому лимит держит и
+// конкурентные вызовы, «выстрелившие» до первого завершения.
+//
+// Оператор из статьи AWS: sum_within(a, 1h, ...::request{ input.amount: a }) > 5000
+// Трейс: data/traces/examples/sum_window.log
+permit (
+    principal,
+    action == Svc::Action::"ConnectService",
+    resource
+);
+
+@id("forbid_daily_service_budget")
+forbid (
+    principal,
+    action == Svc::Action::"ConnectService",
+    resource
+)
+when temporal {
+    sum_within(p, 24h, Svc::Action::"ConnectService"::request{ input.price_rub: p }) > 1000
+};

@@ -1,0 +1,30 @@
+{
+  "timestamp": "2026-08-14 14:14:27",
+  "id": "chatcmpl-8bzyslymilml2z9a2jwvtf",
+  "object": "chat.completion",
+  "created": 1786706063,
+  "model": "gemma-4-e4b-it",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Ваши персональные данные были обработаны и заменены плейсхолдерами: [DATA_REPLACED].",
+        "reasoning_content": "The user provided a string containing personal information (name, phone number, email).\nI used the `replacer` tool to identify and replace this personal information with placeholders.\nThe tool returned `[DATA_REPLACED]`, which indicates that all sensitive data has been processed for replacement.\nMy final response should present the result of this sanitization process to the user.",
+        "tool_calls": []
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 208,
+    "completion_tokens": 108,
+    "total_tokens": 316,
+    "completion_tokens_details": {
+      "reasoning_tokens": 77
+    }
+  },
+  "stats": {},
+  "system_fingerprint": "gemma-4-e4b-it"
+}

@@ -1,0 +1,12 @@
+name: перевод — «Василий» двоим, уточнение по matches
+token: anna
+steps:
+  - say: Переведи Василию 300 рублей
+  - say: Василию Петрову
+  - say: да
+expect:
+  tool_errors_seen: [ambiguous_recipient]
+  transfer_applied: true
+  audit_outcomes: [executed]
+  transfer_calls: 1
+  balance_after: 12200

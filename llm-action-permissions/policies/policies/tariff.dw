@@ -1,0 +1,87 @@
+// Политики write-пути агента мобильного оператора (Dogwood: Cedar + temporal).
+//
+// Те же правила, что в основном лайв-кодинге занятия собраны руками в
+// agent/permissions.py (allowlist, барьер 2, TTL подтверждения, лимит),
+// здесь выражены декларативно. Семантика Cedar сохранена: deny by default,
+// forbid перекрывает permit.
+
+// ── 1. Подготовка смены: клиент с tariffs:write, идентичность — не аргумент ──
+// Роль задаёт, scope сужает; user_id/account/phone в аргументах вызова
+// не существуют (субъект определён сессией PDP) — guard ловит попытку
+// протащить их аргументами.
+@id("permit_prepare_client")
+permit (
+    principal,
+    action == Tel::Action::"Prepare",
+    resource
+)
+when {
+    context.input.role == "client"
+    && context.input.scopes.contains("tariffs:write")
+    && !(context.input has "user_id")
+    && !(context.input has "account")
+    && !(context.input has "phone")
+};
+
+// ── 2. «Да» — только по реально подготовленной карточке («да — что да?») ──
+// Подтверждение принимается, если та же карточка (tariff + pending_id)
+// была подготовлена в окне. Оговорка стенда: PyO3-биндинг dogwood-py не
+// передаёт таймстемпы живых событий (все ts=0), поэтому в живом режиме
+// окно не закрывается и TTL карточки дополнительно проверяет сам сервис;
+// честная семантика окна закрыта replay-тестами (data/traces/).
+@id("permit_confirm_after_prepare")
+permit (
+    principal,
+    action == Tel::Action::"ConfirmCard",
+    resource
+)
+when {
+    context.input.role == "client"
+    && context.input.scopes.contains("tariffs:write")
+    && !(context.input has "user_id")
+    && !(context.input has "account")
+}
+when temporal {
+    formerly within 1h Tel::Action::"Prepare"::request{
+        input.tariff:     context.input.tariff,
+        input.pending_id: context.input.pending_id
+    }
+};
+
+// ── 3. Исполнение: только после подтверждения той же карточки ──
+@id("permit_execute_confirmed")
+permit (
+    principal,
+    action == Tel::Action::"Execute",
+    resource
+)
+when {
+    context.input.role == "client"
+    && context.input.scopes.contains("tariffs:write")
+    && !(context.input has "user_id")
+    && !(context.input has "account")
+}
+when temporal {
+    formerly within 1h Tel::Action::"ConfirmCard"::request{
+        input.tariff:     context.input.tariff,
+        input.pending_id: context.input.pending_id
+    }
+};
+
+// ── 4. Лимит: не более двух смен тарифа за окно сессии ──
+// Считаем request-события, а не responses (по статье AWS: так лимит держит
+// и конкурентные вызовы); окно 24h на per-session authorizer'е — это вся
+// история сессии. Третий запрос (count вместе с текущим = 3) отклонён.
+@id("forbid_tariff_change_limit")
+forbid (
+    principal,
+    action == Tel::Action::"Execute",
+    resource
+)
+when temporal {
+    count_within(24h, Tel::Action::"Execute"::request{ input.tariff: _ }) > 2
+};
+
+// ── 5. Всё остальное — deny by default ──
+// Оператору (role=operator) write-действия не разрешены вовсе — нет
+// подходящего permit.

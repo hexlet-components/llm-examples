@@ -1,0 +1,17 @@
+// Схема для примеров политик (policies/examples/*.dw): платные услуги.
+//
+// Отдельная схема и namespace, чтобы не смешивать демо-действия с рабочим
+// write-путём тарифов (Tel). Примеры проверяются replay-тестами по трейсам
+// из data/traces/examples/ — в живой контур они не подключены.
+namespace Svc {
+    type ConnectInput = { service: String, price_rub: Long };
+
+    entity OAuthUser;
+    entity Gateway;
+
+    action "ConnectService" appliesTo {
+        principal: [OAuthUser],
+        resource: [Gateway],
+        context: { input: ConnectInput }
+    };
+}

@@ -1,0 +1,37 @@
+// Пример: bind — сравнение запроса с агрегатом («анти-пик»).
+//
+// Правило: разовое подключение не должно стоить дороже всего, что уже
+// подключено за сутки, вместе взятого. Агент может работать в масштабе,
+// который уже показал, — а несоразмеренный разовый платёж отсекается.
+//
+// bind связывает имя с агрегатом (здесь — завершённый итог становится
+// prior), после чего про него пишется обычное условие:
+// context.input.price_rub > prior — запрещает ровно тот запрос, который
+// превышает все завершённые вместе взятые.
+//
+// ВАЖНО: суммируем response-события (завершённые подключения), а не
+// request: агрегат по requests включает и текущий запрос, и сравнение
+// price > prior теряет смысл (prior всегда не меньше price). Это второй
+// сюжет «requests vs responses» из статьи — здесь response-события
+// живут только в трейсе: живой контур через PyO3-биндинг их записывать
+// не умеет (см. README основного проекта).
+//
+// Оператор из статьи AWS: bind(prior, sum_within(a, 1h, ...::response{...}), context.input.amount > prior)
+// Трейс: data/traces/examples/antipeak_bind.log
+permit (
+    principal,
+    action == Svc::Action::"ConnectService",
+    resource
+);
+
+@id("forbid_disproportionate_service")
+forbid (
+    principal,
+    action == Svc::Action::"ConnectService",
+    resource
+)
+when temporal {
+    bind(prior,
+        sum_within(p, 24h, Svc::Action::"ConnectService"::response{ input.price_rub: p }),
+        context.input.price_rub > prior)
+};

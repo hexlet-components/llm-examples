@@ -1,0 +1,24 @@
+// Пример: count_distinct_within — «сколько РАЗНЫХ».
+//
+// Правило: за сутки можно подключить не более трёх различных услуг.
+// Повторное подключение уже подключённой услуги счётчик не увеличивает,
+// четвёртая новая услуга отклоняется — и пока окно не выпустит первые
+// события, всё остальное остаётся под запретом.
+//
+// Оператор из статьи AWS: count_distinct_within(u, 1h, ...::request{ input.user: u }) > 3
+// Трейс: data/traces/examples/count_distinct.log
+permit (
+    principal,
+    action == Svc::Action::"ConnectService",
+    resource
+);
+
+@id("forbid_too_many_distinct_services")
+forbid (
+    principal,
+    action == Svc::Action::"ConnectService",
+    resource
+)
+when temporal {
+    count_distinct_within(s, 24h, Svc::Action::"ConnectService"::request{ input.service: s }) > 3
+};

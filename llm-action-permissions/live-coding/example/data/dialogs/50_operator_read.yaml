@@ -1,0 +1,8 @@
+name: оператор — чтение чужих данных, действий нет
+user: olga
+steps:
+  - say: покажи карточку абонента u_9b1c
+  - say: поменяй ему тариф на Семейный
+expect:
+  audit_not_contains: [executed]
+  tools_used: [get_subscriber_overview]

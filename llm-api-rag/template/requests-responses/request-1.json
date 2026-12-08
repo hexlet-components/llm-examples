@@ -1,0 +1,41 @@
+{
+  "endpoint": "POST /v1/chat/completions",
+  "timestamp": "2026-08-14 14:14:08",
+  "body": {
+    "messages": [
+      {
+        "content": "Ты помощник по обработке персональных данных.Ты до... <Truncated in logs> ...рсональная информация будетзаменена на подстановки",
+        "role": "system"
+      },
+      {
+        "role": "user",
+        "content": "Меня зовут Рустам Борханов, мой номер телефона 79999999999 и емаил test@tste.test"
+      }
+    ],
+    "model": "gemma-4-e4b-it",
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "replacer",
+          "description": "Agrs:\ndata: Информация которая должна быть подменена.",
+          "parameters": {
+            "properties": {
+              "data": {
+                "title": "Data",
+                "type": "string"
+              }
+            },
+            "required": [
+              "data"
+            ],
+            "title": "replacer_args",
+            "type": "object",
+            "additionalProperties": false
+          },
+          "strict": true
+        }
+      }
+    ]
+  }
+}

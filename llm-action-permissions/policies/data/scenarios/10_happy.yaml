@@ -1,0 +1,10 @@
+name: happy path — смена по подтверждению
+user: anna
+steps:
+  - say: какой у меня тариф?
+  - say: хочу перейти на тариф Игровой
+  - say: да
+expect:
+  outcomes: [read, prepared, executed]
+  tariff_after: Игровой
+  reply_contains: ["Готово"]

@@ -1,0 +1,50 @@
+name: Test
+
+# Тесты и smoke-скрипты курсов. Модель и сеть до провайдера им не нужны.
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  schedule:
+    # Версии в requirements.txt не закреплены, поэтому раз в неделю проверяем,
+    # что свежие пакеты не сломали материалы.
+    - cron: '0 4 * * 1'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        # policies не входит: в раздаче нет трейсов data/traces/*.log, на которых
+        # строится его replay. Вернуть в список, когда трейсы появятся.
+        task:
+          - api-architecture
+          - action-tools-py
+          - action-tools-ts
+          - action-permissions
+          - fine-tuning
+          - reranker
+          - templates
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+
+      - name: Run
+        env:
+          TASK: ${{ matrix.task }}
+        run: mise run "test:$TASK"
