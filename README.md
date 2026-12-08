@@ -1,6 +1,22 @@
+<div align="center">
+
+<a href="https://hexlet.io/?utm_source=github&utm_medium=link&utm_campaign=llm-examples">
+    <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Hexlet/brand-assets/master/images/svg/hexlet_wordmark_white_rus.svg">
+        <img src="https://raw.githubusercontent.com/Hexlet/brand-assets/master/images/svg/hexlet_wordmark_primary_rus.svg" alt="Хекслет" height="64">
+    </picture>
+</a>
+
 # Материалы к курсам по LLM
 
-Здесь лежат шаблоны, примеры, домашние задания и решения к курсам Хекслета о разработке приложений на LLM. Каждый курс занимает свой каталог, а общие данные лежат в `shared/`.
+[![Test](https://github.com/hexlet-components/llm-examples/actions/workflows/test.yml/badge.svg)](https://github.com/hexlet-components/llm-examples/actions/workflows/test.yml)
+[![Check](https://github.com/hexlet-components/llm-examples/actions/workflows/check.yml/badge.svg)](https://github.com/hexlet-components/llm-examples/actions/workflows/check.yml)
+
+</div>
+
+Компонент создаёт и поддерживает команда [Хекслета](https://hexlet.io/?utm_source=github&utm_medium=link&utm_campaign=llm-examples), образовательного проекта.
+
+Здесь лежат шаблоны, примеры, домашние задания и решения к курсам Хекслета о разработке приложений на LLM. Студент открывает каталог своего курса по ссылке из урока, клонирует репозиторий и делает практику в заготовке, а потом сверяется с решением. Уроки ссылаются на конкретные каталоги и файлы, поэтому переименование или перенос каталога ломает ссылки в уроках. Такая правка идёт вместе с правкой самих уроков.
 
 | Каталог | Курс |
 | --- | --- |
@@ -15,20 +31,23 @@
 | [`shared/hexlet-kb`](shared/hexlet-kb/) | база знаний для агента поддержки, нужна курсам по AI Studio и Workflow |
 | [`shared/llm-glossary`](shared/llm-glossary/) | словарь терминов LLM по категориям |
 
-## Как устроен каталог курса
-
 В `template/` лежит заготовка с `TODO`, с неё начинается практика. В `example/` тот же код доделан до конца. В `homework/` лежит домашнее задание, а решение для самопроверки лежит в `homework/solution/` или, если отдельного решения нет, в `example/`. README курса говорит, какой каталог нужен к какому уроку.
 
-Сначала сделайте задание сами, потом сверьтесь с решением.
+Python-проекты собраны на [uv](https://docs.astral.sh/uv/) и Python 3.15. Версию задаёт `.python-version` в каталоге каждого проекта, а uv сам скачивает нужный Python и ставит зависимости из `pyproject.toml` и `uv.lock` командой `uv sync`. Почти всем курсам нужна ещё локальная модель с OpenAI-совместимым API, например LM Studio. Лайв-кодинг курса про инструменты действий собран на TypeScript и Node.js.
 
 ## Запуск
 
-Python-проекты собраны на [uv](https://docs.astral.sh/uv/) и Python 3.15. Версию задаёт `.python-version` в каталоге каждого проекта, а uv сам скачивает нужный Python и ставит зависимости из `pyproject.toml` и `uv.lock` командой `uv sync` в каталоге проекта. Почти всем курсам нужна ещё локальная модель с OpenAI-совместимым API, например LM Studio. Курс про инструменты действий собран на TypeScript и Node.js. Команды запуска описаны в README каждого каталога.
+```sh
+mise run setup
+mise run test
+```
+
+`make <задача>` вызывает ту же задачу mise. `mise run test` по очереди прогоняет тесты и smoke-скрипты курсов, которым модель не нужна. Каждая проверка запускается и отдельно, например `mise run test:api-architecture`, полный список печатает `mise tasks`.
 
 ## Проверки
 
-CI прогоняет тесты и smoke-скрипты, которым модель не нужна. Те же проверки запускаются локально через [mise](https://mise.jdx.dev).
+`mise run check` гоняет тот же набор, что CI: ruff, ссылки, workflows и секреты. CI дополнительно запускает каждую задачу `test:*` отдельным заданием.
 
-```bash
-mise run test
-```
+Сервис политик курса про права в `mise run test` не входит: в раздаче нет трейсов `data/traces/*.log`, на которых строятся его проверки.
+
+`requirements.txt` функций курса про Workflow выгружается из `uv.lock` командой `mise run requirements`, руками эти файлы не правятся. Задача `test:requirements` падает, если они отстали от лока.

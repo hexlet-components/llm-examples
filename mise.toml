@@ -10,6 +10,7 @@ pkl = "latest"
 ruff = "latest"
 uv = "latest"
 
+# Задачи проекта живут здесь, Makefile только проксирует make <задача> в mise run.
 [tasks.setup]
 description = "Поставить git-хуки"
 run = ["hk install"]
