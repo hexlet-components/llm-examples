@@ -7,7 +7,7 @@ dependencies = []
 
 [dependency-groups]
 mlx = [
-    "mlx-lm>=0.31,<0.32",
+    "mlx-lm>=0.31,<0.33",
     "huggingface-hub>=0.30",
 ]
 torch = [
