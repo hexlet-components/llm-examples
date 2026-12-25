@@ -52,7 +52,7 @@ jobs:
           if [ "$FROM" = "0000000000000000000000000000000000000000" ]; then
             betterleaks git --no-banner .
           else
-            betterleaks git --log-opts="$FROM..$TO" --no-banner .
+            betterleaks git --revision="$FROM..$TO" --no-banner .
           fi
         env:
           FROM: ${{ github.event.pull_request.base.sha || github.event.before }}
