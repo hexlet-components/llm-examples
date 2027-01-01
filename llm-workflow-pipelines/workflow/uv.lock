@@ -1435,7 +1435,7 @@ wheels = [
 
 [[package]]
 name = "ydb"
-version = "3.38.1"
+version = "3.40.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiohttp" },
@@ -1443,7 +1443,7 @@ dependencies = [
     { name = "packaging" },
     { name = "protobuf" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/4e/d7/a900563fe51a318c3646be78b311bea1fb9aad1f87439f1cee6e088ccfb7/ydb-3.38.1.tar.gz", hash = "sha256:ab0ae581e6b26735bdfc50d92ea3fb36653b7942b6555406ab5e949f8f25c6ca", size = 1197685, upload-time = "2026-12-04T13:56:39.148Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/bf/ee/d113a93f3229c655d886add06d68b602a593177e3a7e459117d2469aff1a/ydb-3.40.1.tar.gz", hash = "sha256:12f61aea96e677ce17bccf361f522786fbc12a121f8cffe0a2c24d471fe510de", size = 1258791, upload-time = "2026-12-23T13:45:16.859Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ec/22/1b7cb61c56d5c75e2b6d1b797c5ccc61f2a4d316a5a3f11c1c2e04994d0a/ydb-3.38.1-py3-none-any.whl", hash = "sha256:cb552a918c645e4088c4d48ee440e1ea0155b12bd0bad849e5c32a71284801ec", size = 1602580, upload-time = "2026-12-04T13:56:37.841Z" },
+    { url = "https://files.pythonhosted.org/packages/84/8b/6e76fef82e15010e6b322fc7a2f6d9863b71a7f3938941cc0fbfe71cf2e7/ydb-3.40.1-py3-none-any.whl", hash = "sha256:3deb008d9a13c47053a241aaf668b811e1b6cfa6bef6904402456a441eb7aeac", size = 1664754, upload-time = "2026-12-23T13:45:15.493Z" },
 ]
